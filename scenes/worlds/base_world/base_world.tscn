@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://s5sr2471qpoi"]
+
+[ext_resource type="Script" uid="uid://brrov6ihae1nq" path="res://testing/world_mesh.gd" id="1_brdkt"]
+
+[sub_resource type="Environment" id="Environment_vn54o"]
+background_mode = 1
+background_color = Color(0.7641762, 0.91535425, 0.9652749, 1)
+
+[node name="BaseWorld" type="Node3D" unique_id=2011435803]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1402158801]
+environment = SubResource("Environment_vn54o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1891084034]
+script = ExtResource("1_brdkt")
