@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b0724d80bp67i"]
+
+[ext_resource type="Script" uid="uid://ttq0tkcsbpav" path="res://entities/player/player.gd" id="1_symyc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_klosm"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_klosm"]
+
+[node name="Player" type="CharacterBody3D" unique_id=169714778]
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("1_symyc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=978085086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_klosm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1745010540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_klosm")
