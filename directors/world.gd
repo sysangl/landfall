@@ -1,10 +1,10 @@
-extends Resource
+extends Node
 class_name WorldDirector
 
 var width:=1000
 var depth:=1000
-var subdivides=1000
-var height_scale = 100
+var subdivides=100
+var height_scale = 20
 
 var biome_map       : Image
 var height_map      : Image
@@ -52,7 +52,7 @@ func _generate_terrain_mesh()->ArrayMesh:
 		var pixel_x = clamp(int(vertex_x_normalised * height_map_size.x),0,height_map_size.x-1)
 		var pixel_y = clamp(int(vertex_z_normalised * height_map_size.y),0,height_map_size.y-1)
 		var height_value = height_map.get_pixel(pixel_x, pixel_y).v
-		vertex.y = height_value * height_scale
+		vertex.y = clamp(height_value * height_scale, height_scale*0.4, height_scale + 1)
 		vertices[i] = vertex
 	
 	array_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh_data)

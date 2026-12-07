@@ -1,4 +1,4 @@
-extends Resource
+extends Node
 
 ## Game vars
 var current_stage:int = 0

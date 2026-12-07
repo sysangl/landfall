@@ -1,29 +1,57 @@
 class_name Player
 extends CharacterBody3D
 
+@onready var _camera_pivot: Node3D = $CameraPivot
+@onready var _camera: Camera3D = $CameraPivot/CameraArm/Camera3D
 
-const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
+@export var move_speed := 15.0
+@export var acceleration := 8.0
+@export var stopping_speed := 20.0
 
+
+var _camera_mode = true
+
+var _camera_input_direction:= Vector2.ZERO
+
+var mouse_sensitivity = 0.05
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("interact_mode"):
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else: 
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _unhandled_input(event: InputEvent) -> void:
+	var player_is_using_mouse := (
+		event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
+	)
+	if player_is_using_mouse:
+		_camera_input_direction.x = -event.relative.x * mouse_sensitivity
+		_camera_input_direction.y = -event.relative.y * mouse_sensitivity
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
 
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+	_camera_pivot.rotation.y += _camera_input_direction.x * delta
+	_camera_pivot.rotation.x += _camera_input_direction.y * delta
+	_camera_pivot.rotation.x = clamp(_camera_pivot.rotation.x, PI/(-5.5),PI / 3)
+	
+	_camera_input_direction = Vector2.ZERO
+	
+	var raw_input := Input.get_vector("left", "right", "forward","back")
+	var forward : Vector3 = _camera.global_basis.z
+	var right : Vector3 = _camera.global_basis.x
+	var move_direction := forward * raw_input.y + right * raw_input.x
+	move_direction.y = 0.0
+	move_direction = move_direction.normalized()
+	
+	
+	var y_velocity := velocity.y
+	velocity.y = 0.0
+	velocity = velocity.move_toward(move_direction * move_speed, acceleration * delta)
+	if is_equal_approx(move_direction.length_squared(), 0.0) and velocity.length_squared() < stopping_speed:
+		velocity = Vector3.ZERO
+	
+	velocity.y += y_velocity + get_gravity().y * delta * 4
 
 	move_and_slide()
