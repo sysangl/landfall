@@ -27,7 +27,7 @@ mesh = SubResource("BoxMesh_symyc")
 [node name="CameraArm" type="SpringArm3D" parent="CameraPivot" unique_id=13025594]
 transform = Transform3D(1, 0, 0, 0, 0.83641726, 0.5480932, 0, -0.5480932, 0.83641726, 0, 1.4488342, 0)
 shape = SubResource("SphereShape3D_abrql")
-spring_length = 10.0
+spring_length = 15.0
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/CameraArm" unique_id=1582319120]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 11)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
