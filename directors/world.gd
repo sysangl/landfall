@@ -3,8 +3,8 @@ class_name WorldDirector
 
 var width:=1000
 var depth:=1000
-var subdivides=50
-var height_scale = 20
+var subdivides=1000
+var height_scale = 100
 
 var biome_map       : Image
 var height_map      : Image
@@ -12,26 +12,29 @@ var temperature_map : Image
 var surface_tool    : SurfaceTool = SurfaceTool.new()
 
 
-func _ready() -> void:
-	pass
 
-func generate_maps():
+func _generate_maps():
+	var seed = randi()
+	print('Generating world maps')
 	var biome_noise = FastNoiseLite.new()
+	biome_noise.seed = seed
 	biome_noise.noise_type = FastNoiseLite.TYPE_CELLULAR
-	biome_map = biome_noise.get_image(width, depth)
+	biome_noise.cellular_return_type = FastNoiseLite.RETURN_CELL_VALUE
+	biome_map = await biome_noise.get_image(width, depth)
 	
 	var height_noise = FastNoiseLite.new()
+	height_noise.seed = seed
 	height_noise.noise_type = FastNoiseLite.TYPE_CELLULAR
-	height_map = height_noise.get_image(width, depth)
+	height_map = await height_noise.get_image(width, depth)
 	
 	var temperature_noise = FastNoiseLite.new()
+	temperature_noise.seed = seed
 	temperature_noise.noise_type = FastNoiseLite.TYPE_CELLULAR
-	temperature_map = temperature_noise.get_image(width, depth)
+	temperature_map = await temperature_noise.get_image(width, depth)
 
-
-
-
-func generate_terrain_mesh():
+func _generate_terrain_mesh()->ArrayMesh:
+	await _generate_maps()
+	print('Generating terrain')
 	var plane = PlaneMesh.new()
 	plane.subdivide_depth = subdivides
 	plane.subdivide_width = subdivides
