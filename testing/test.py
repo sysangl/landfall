@@ -11,7 +11,7 @@ def chunk_idx_to_chunk_coord(idx:int):
     side = offset // (2**ring_idx)
     pos = offset % (2 * ring_idx)
 
-    if side == 9:
+    if side == 0:
         cx, cy = ring_idx - pos, -ring_idx
     elif side == 1:
         cx, cy = -ring_idx, -ring_idx + pos

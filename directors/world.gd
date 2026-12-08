@@ -14,13 +14,13 @@ signal progressed(progress:float)
 var chunk_count : int
 var world_size : Vector2i
 ## Maximum height possible for terrain
-@export var height_scale: float = 50.0
+@export var height_scale: float = 100.0
 
 ## Size of one chunk X by X
-@export var chunk_side_length: int = 100
+@export var chunk_side_length: int = 20
 var chunk_size: Vector2i
 ## Terrain resolution per chunk (higher means smoother but may be resource intensive)
-@export var subdivides: int = 10
+@export var subdivides: int = 25
 
 var noise_width:= 1000
 var noise_depth:= 1000
@@ -46,6 +46,15 @@ func _ready() -> void:
 	world_size = world_chunk_size * chunk_side_length
 
 func run() -> void:
+	var colours = [
+		Color.RED,
+		Color.ORANGE,
+		Color.YELLOW,
+		Color.GREEN,
+		Color.BLUE,
+		Color.PURPLE,
+		Color.PINK,
+		]
 	await _generate_maps()
 	#world_mesh.mesh = await generate_terrain_mesh()
 	for i in range(chunk_count):
@@ -56,7 +65,19 @@ func run() -> void:
 		chunk_mesh_instance.create_trimesh_collision()
 		Global.world_root.add_child(chunk_mesh_instance)
 		chunk_mesh_instance.global_position = Vector3(coords.x, 0, coords.y) * chunk_side_length
-			
+		
+		var label = Label3D.new()
+		label.text = "(" + str(coords[0]) + "," + str(coords[1]) + ")"
+		label.font_size = 32
+		chunk_mesh_instance.add_child(label)
+		label.position.y += 5
+		
+		var material = StandardMaterial3D.new()
+		material.albedo_color = colours.pick_random()
+		chunk_mesh_instance.set_surface_override_material(0, material)
+		
+	finished.emit()
+	print('Finished')
 	#var world_material = StandardMaterial3D.new()
 	#world_material.albedo_texture = biome_colour_map
 	#world_mesh.set_surface_override_material(0, world_material)
@@ -75,7 +96,7 @@ func chunk_idx_to_chunk_coord(idx:int)->Vector2i:
 	var cx:int
 	var cy:int
 
-	if side == 9:
+	if side == 0:
 		cx = ring_idx - pos
 		cy = -ring_idx
 	elif side == 1:
@@ -90,16 +111,7 @@ func chunk_idx_to_chunk_coord(idx:int)->Vector2i:
 	
 	return Vector2i(cx,cy)
 	
-	
 
-func get_chunk_idx_from_chunk_coord(cx:int, cy:int):
-	if abs(cx) > world_chunk_size.x/2:
-		return null
-	if abs(cy) > world_chunk_size.y/2:
-		return null
-	
-	cx += world_chunk_size.x/2
-		
 
 func _generate_maps():
 	print('Generating world maps')
@@ -135,8 +147,6 @@ func _generate_maps():
 	#temperature_map = temperature_noise.get_image(noise_width, noise_depth)
 
 func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
-
-
 	var plane = PlaneMesh.new()
 	plane.subdivide_depth = subdivides
 	plane.subdivide_width = subdivides
@@ -145,7 +155,6 @@ func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
 	var array_mesh = ArrayMesh.new()
 	var mesh_data = plane.get_mesh_arrays()
 	var vertices = mesh_data[Mesh.ARRAY_VERTEX]
-
 	
 	var vertex_count = vertices.size()
 	for i in range(vertex_count):
@@ -164,8 +173,7 @@ func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
 	st.create_from(array_mesh,0)
 	st.generate_normals()
 	var result_mesh = st.commit()
-	finished.emit(result_mesh)
-	print('Finished')
+
 	return result_mesh
 	
 
