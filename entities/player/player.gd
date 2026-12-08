@@ -60,7 +60,7 @@ func _physics_process(delta: float) -> void:
 	
 	velocity.y += y_velocity + get_gravity().y * delta * 4
 
-	var target_angle = Vector3.BACK.signed_angle_to(_last_input_direction, Vector3.UP)
+	var target_angle = Vector3.FORWARD.signed_angle_to(_last_input_direction, Vector3.UP)
 	_model.global_rotation.y = lerp_angle(_model.rotation.y, target_angle, rotation_speed * delta)
 
 	move_and_slide()

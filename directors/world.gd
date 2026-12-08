@@ -24,19 +24,43 @@ var world_mesh := MeshInstance3D.new()
 
 var height_map_size = Vector2(noise_width, noise_depth)
 
+var biome_colour_map
+
 func run() -> void:
+	await _generate_maps()
 	world_mesh.mesh = await generate_terrain_mesh()
 	world_mesh.create_trimesh_collision()
+
+	var world_material = StandardMaterial3D.new()
+	world_material.albedo_texture = biome_colour_map
+	world_mesh.set_surface_override_material(0, world_material)
 	Global.world_root.add_child(world_mesh)
+
 
 
 func _generate_maps():
 	print('Generating world maps')
-	var biome_noise = FastNoiseLite.new()
+	var biome_noise := FastNoiseLite.new()
 	#biome_noise.seed = seed
 	biome_noise.noise_type = FastNoiseLite.TYPE_CELLULAR
 	biome_noise.cellular_return_type = FastNoiseLite.RETURN_CELL_VALUE
-	biome_map = biome_noise.get_image(noise_width, noise_depth)
+	var biome_colour_ramp := Gradient.new()
+	biome_colour_ramp.add_point(0.0, Color.RED)
+	biome_colour_ramp.add_point(0.125, Color.ORANGE)
+	biome_colour_ramp.add_point(0.250, Color.YELLOW)
+	biome_colour_ramp.add_point(0.375, Color.GREEN)
+	biome_colour_ramp.add_point(0.500, Color.BLUE)
+	biome_colour_ramp.add_point(0.625, Color.PURPLE)
+	biome_colour_ramp.add_point(0.750, Color.FLORAL_WHITE)
+	biome_colour_ramp.add_point(0.875, Color.BLACK)
+	
+	biome_colour_map = NoiseTexture2D.new()
+	biome_colour_map.width = world_size.x
+	biome_colour_map.height = world_size.y
+	biome_colour_map.color_ramp = biome_colour_ramp
+	biome_colour_map.noise = biome_noise
+
+	biome_map = biome_noise.get_image(world_size.x, world_size.y)
 	
 	var height_noise = FastNoiseLite.new()
 	#height_noise.seed = seed
@@ -49,7 +73,6 @@ func _generate_maps():
 	temperature_map = temperature_noise.get_image(noise_width, noise_depth)
 
 func generate_terrain_mesh()->ArrayMesh:
-	await _generate_maps()
 	print('Generating terrain')
 	var plane = PlaneMesh.new()
 	plane.subdivide_depth = subdivides
