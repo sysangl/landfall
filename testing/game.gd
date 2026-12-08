@@ -23,6 +23,6 @@ func _wd_finished(mesh):
 	world.add_child(world_mesh)
 	world.process_mode = Node.PROCESS_MODE_INHERIT
 	
-func _wd_progressed(value):
+func _wd_progressed(value:float):
 	$ProgressBar.value = value
 	

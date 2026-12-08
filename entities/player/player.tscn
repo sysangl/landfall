@@ -31,3 +31,4 @@ spring_length = 15.0
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/CameraArm" unique_id=1582319120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
+current = true

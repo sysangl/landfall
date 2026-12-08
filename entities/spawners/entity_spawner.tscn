@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://drqiqanbs6rat"]
+
+[ext_resource type="Script" uid="uid://c4lw1evtkif8j" path="res://entities/spawners/entity_spawner.gd" id="1_lpjny"]
+
+[node name="EntitySpawner" type="Marker3D" unique_id=456715820]
+script = ExtResource("1_lpjny")

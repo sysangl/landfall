@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://ugt8ymfqsb82"]
 
 [ext_resource type="PackedScene" uid="uid://s5sr2471qpoi" path="res://scenes/worlds/base_world/base_world.tscn" id="1_80nbo"]
-[ext_resource type="Script" uid="uid://bpj0h6pjdgnuj" path="res://testing/game.gd" id="1_e2o6t"]
 
 [node name="Game" type="Control" unique_id=1991795886]
 layout_mode = 3
@@ -10,7 +9,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_e2o6t")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=389926531]
 layout_mode = 1

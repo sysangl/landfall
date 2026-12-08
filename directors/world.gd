@@ -1,12 +1,11 @@
-extends Node
+extends Node3D
 class_name WorldDirector
 
 signal finished(mesh:ArrayMesh)
 signal progressed(progress:float)
 
-var width:=10000
-var depth:=10000
-var subdivides=1000
+@export var world_size: Vector2i = Vector2i(10000,10000)
+@export var subdivides: int = 1000
 var height_scale = 50
 
 var noise_width:= 1000
@@ -17,8 +16,12 @@ var height_map      : Image
 var temperature_map : Image
 var surface_tool    : SurfaceTool = SurfaceTool.new()
 
-## World generation progress %
-var progress:float = 0.0
+var world_mesh := MeshInstance3D.new()
+
+func run() -> void:
+	world_mesh.mesh = await generate_terrain_mesh()
+	
+
 
 func _generate_maps():
 	print('Generating world maps')
@@ -54,8 +57,8 @@ func generate_terrain_mesh()->ArrayMesh:
 	var vertex_count = vertices.size()
 	for i in range(vertex_count):
 		if i % 100 == 0:
-			self.progress = i / vertex_count
-			progressed.emit(i / vertex_count)
+			var progress = 100 * i / vertex_count
+			progressed.emit(progress)
 		var vertex = vertices[i]
 		var vertex_x_normalised = (vertex.x / plane.size.x) + 0.5
 		var vertex_z_normalised = (vertex.z / plane.size.y) + 0.5
@@ -73,3 +76,6 @@ func generate_terrain_mesh()->ArrayMesh:
 	finished.emit(result_mesh)
 	print('Finished')
 	return result_mesh
+
+func generate_biomes():
+	pass

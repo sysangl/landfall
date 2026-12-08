@@ -1,12 +1,23 @@
 [gd_scene format=3 uid="uid://s5sr2471qpoi"]
 
+[ext_resource type="Script" uid="uid://bks305vxr15bp" path="res://directors/directors.gd" id="1_bje7a"]
+[ext_resource type="Script" uid="uid://q07q0qatgt46" path="res://directors/world.gd" id="1_marky"]
 [ext_resource type="PackedScene" uid="uid://b0724d80bp67i" path="res://entities/player/player.tscn" id="2_marky"]
+[ext_resource type="Script" uid="uid://c4lw1evtkif8j" path="res://entities/spawners/entity_spawner.gd" id="2_oikaf"]
 
 [sub_resource type="Environment" id="Environment_vn54o"]
 background_mode = 1
 background_color = Color(0.7641762, 0.91535425, 0.9652749, 1)
 
 [node name="BaseWorld" type="Node3D" unique_id=2011435803]
+
+[node name="Directors" type="Node3D" parent="." unique_id=207601092]
+script = ExtResource("1_bje7a")
+
+[node name="WorldDirector" type="Node3D" parent="Directors" unique_id=1317630204]
+script = ExtResource("1_marky")
+world_size = null
+metadata/_custom_type_script = "uid://q07q0qatgt46"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1402158801]
 environment = SubResource("Environment_vn54o")
@@ -15,5 +26,8 @@ environment = SubResource("Environment_vn54o")
 transform = Transform3D(1, 0, 0, 0, -0.9691884, 0.24632087, 0, -0.24632087, -0.9691884, 0, 8, 0)
 shadow_enabled = true
 
-[node name="Player" parent="." unique_id=169714778 instance=ExtResource("2_marky")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25, 0)
+[node name="PlayerSpawner" type="Marker3D" parent="." unique_id=1728155345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 33, 0)
+script = ExtResource("2_oikaf")
+entity = ExtResource("2_marky")
+metadata/_custom_type_script = "uid://c4lw1evtkif8j"

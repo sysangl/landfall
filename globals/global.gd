@@ -20,6 +20,7 @@ var player_node: Player
 
 ## World Vars
 var world_root: Node3D
+var world_director: WorldDirector
 
 
 ## 
