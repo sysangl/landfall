@@ -6,7 +6,7 @@ signal progressed(progress:float)
 
 @export var world_size: Vector2i = Vector2i(10000,10000)
 @export var subdivides: int = 1000
-var height_scale = 50
+@export var height_scale: float = 50.0
 
 var noise_width:= 1000
 var noise_depth:= 1000
@@ -17,6 +17,8 @@ var temperature_map : Image
 var surface_tool    : SurfaceTool = SurfaceTool.new()
 
 var world_mesh := MeshInstance3D.new()
+
+var height_map_size = Vector2(noise_width, noise_depth)
 
 func run() -> void:
 	world_mesh.mesh = await generate_terrain_mesh()
@@ -47,12 +49,12 @@ func generate_terrain_mesh()->ArrayMesh:
 	var plane = PlaneMesh.new()
 	plane.subdivide_depth = subdivides
 	plane.subdivide_width = subdivides
-	plane.size = Vector2(width, depth)
+	plane.size = world_size
 	
 	var array_mesh = ArrayMesh.new()
 	var mesh_data = plane.get_mesh_arrays()
 	var vertices = mesh_data[Mesh.ARRAY_VERTEX]
-	var height_map_size = height_map.get_size()
+
 	
 	var vertex_count = vertices.size()
 	for i in range(vertex_count):
@@ -76,6 +78,14 @@ func generate_terrain_mesh()->ArrayMesh:
 	finished.emit(result_mesh)
 	print('Finished')
 	return result_mesh
+
+func get_height_at_coordinate(x:float, z:float) -> float:
+	var vertex_x_normalised = (x / world_size.x) + 0.5
+	var vertex_z_normalised = (z / world_size.y) + 0.5
+	var pixel_x = clamp(int(vertex_x_normalised * height_map_size.x),0,height_map_size.x-1)
+	var pixel_y = clamp(int(vertex_z_normalised * height_map_size.y),0,height_map_size.y-1)
+	var height_value = height_map.get_pixel(pixel_x, pixel_y).v
+	return clamp(height_value * height_scale, height_scale*0.5, height_scale + 1)
 
 func generate_biomes():
 	pass
