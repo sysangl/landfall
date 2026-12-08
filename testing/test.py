@@ -15,9 +15,9 @@ def chunk_idx_to_chunk_coord(idx:int):
         cx, cy = ring_idx - pos, -ring_idx
     elif side == 1:
         cx, cy = -ring_idx, -ring_idx + pos
-    elif side == 2:     # Top edge, moving left to right
+    elif side == 2:
         cx, cy = -ring_idx + pos, ring_idx
-    else:               # Right edge, moving down
+    else:
         cx, cy = ring_idx, ring_idx - pos
 
 

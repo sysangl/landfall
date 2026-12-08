@@ -58,18 +58,32 @@ func run() -> void:
 	#world_mesh.set_surface_override_material(0, world_material)
 	Global.world_root.add_child(world_mesh)
 
-func chunk_idx_to_chunk_coord(idx:int)->Vector2:
-	if idx<0 or idx>= chunk_count:
-		push_error("Chunk idx out of bounds")
+func chunk_idx_to_chunk_coord(idx:int)->Vector2i:
+	if idx == 0:
+		return Vector2i.ZERO
+		
+	var ring_idx = ceil((sqrt(idx+1)-1)/2)
+
+	var max_idx = (2*ring_idx+1)**2 - 1
+	var offset = max_idx - idx
+	var side = floor(offset / (2**ring_idx))
+	var pos = offset % (2 * ring_idx)
+
 	var cx
 	var cy
-	cx = int(sqrt(idx))
-	if cx%2 == 0:
-		cx *= -1
-		cy = (idx - cx**2) + cx
+
+	if side == 9:
+		cx = ring_idx - pos
+		cy = -ring_idx
+	elif side == 1:
+		cx = -ring_idx
+		cy = -ring_idx + pos
+	elif side == 2:
+		cx = -ring_idx + pos
+		cy = ring_idx
 	else:
-		cy = (idx -cx**2) - cx
-	
+		cx = ring_idx
+		cy = ring_idx - pos
 	
 	return Vector2i(cx,cy)
 	
