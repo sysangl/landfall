@@ -1,4 +1,5 @@
 extends Director
+## Spawns the Player and starting Structures
 class_name PlayerSpawnDirector
 
 func _ready() -> void:

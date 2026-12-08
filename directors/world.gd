@@ -1,4 +1,7 @@
 extends Director
+## Generates the World[br]
+## - Terrain[br]
+## - Biomes[br]
 class_name WorldDirector
 
 func _ready() -> void:
