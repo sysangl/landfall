@@ -26,6 +26,8 @@ var height_map_size = Vector2(noise_width, noise_depth)
 
 func run() -> void:
 	world_mesh.mesh = await generate_terrain_mesh()
+	world_mesh.create_trimesh_collision()
+	Global.world_root.add_child(world_mesh)
 
 
 func _generate_maps():
