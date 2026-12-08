@@ -3,9 +3,13 @@ class_name Directors
 
 signal loaded
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	for director in self.get_children():
-		director.run()
+
+func initialise() -> void:
+	Global.directors = self
+	var director_list = self.get_children()
+	director_list.sort_custom(func(a,b): return a.priority > b.priority)
+	print(director_list)
+	for director in director_list:
+		await director.run()
 	
 	loaded.emit()

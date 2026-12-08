@@ -1,5 +1,9 @@
-extends Node3D
+extends Director
 class_name WorldDirector
+
+func _ready() -> void:
+	priority = 10
+	Global.world_director = self
 
 signal finished(mesh:ArrayMesh)
 signal progressed(progress:float)
@@ -22,7 +26,6 @@ var height_map_size = Vector2(noise_width, noise_depth)
 
 func run() -> void:
 	world_mesh.mesh = await generate_terrain_mesh()
-	
 
 
 func _generate_maps():
