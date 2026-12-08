@@ -48,29 +48,32 @@ func _ready() -> void:
 func run() -> void:
 	await _generate_maps()
 	#world_mesh.mesh = await generate_terrain_mesh()
-	world_mesh.create_trimesh_collision()
 	for i in range(chunk_count):
-		var chunk_idx = i - chunk_count/2
-		
+		var coords = chunk_idx_to_chunk_coord(i)
+		var chunk_mesh = generate_terrain_mesh(coords.x, coords.y)
+		var chunk_mesh_instance = MeshInstance3D.new()
+		chunk_mesh_instance.mesh = chunk_mesh
+		chunk_mesh_instance.create_trimesh_collision()
+		Global.world_root.add_child(chunk_mesh_instance)
+		chunk_mesh_instance.global_position = Vector3(coords.x, 0, coords.y) * chunk_side_length
 			
 	#var world_material = StandardMaterial3D.new()
 	#world_material.albedo_texture = biome_colour_map
 	#world_mesh.set_surface_override_material(0, world_material)
-	Global.world_root.add_child(world_mesh)
 
 func chunk_idx_to_chunk_coord(idx:int)->Vector2i:
 	if idx == 0:
 		return Vector2i.ZERO
 		
-	var ring_idx = ceil((sqrt(idx+1)-1)/2)
+	var ring_idx:int = ceili((sqrt(idx+1)-1)/2)
 
-	var max_idx = (2*ring_idx+1)**2 - 1
-	var offset = max_idx - idx
-	var side = floor(offset / (2**ring_idx))
-	var pos = offset % (2 * ring_idx)
+	var max_idx:int = (2*ring_idx+1)**2 - 1
+	var offset:int = max_idx - idx
+	var side:int = floori(offset / (2**ring_idx))
+	var pos:int = offset % (2 * ring_idx)
 
-	var cx
-	var cy
+	var cx:int
+	var cy:int
 
 	if side == 9:
 		cx = ring_idx - pos
