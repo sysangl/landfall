@@ -10,7 +10,7 @@ signal finished(mesh:ArrayMesh)
 signal progressed(progress:float)
 
 ## World Size in chunks
-@export var world_chunk_size: Vector2i = Vector2i(100,100)
+@export var world_chunk_size: Vector2i = Vector2i(10,10)
 var chunk_count : int
 var world_size : Vector2i
 ## Maximum height possible for terrain
@@ -20,7 +20,7 @@ var world_size : Vector2i
 @export var chunk_side_length: int = 100
 var chunk_size: Vector2i
 ## Terrain resolution per chunk (higher means smoother but may be resource intensive)
-@export var subdivides: int = 100
+@export var subdivides: int = 10
 
 var noise_width:= 1000
 var noise_depth:= 1000
