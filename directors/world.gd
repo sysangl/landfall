@@ -27,6 +27,7 @@ var noise_depth:= 1000
 
 var biome_map       : Image
 #var height_map      : Image
+var height_noise	: FastNoiseLite
 var temperature_map : Image
 var surface_tool    : SurfaceTool = SurfaceTool.new()
 
@@ -57,9 +58,24 @@ func run() -> void:
 	#world_mesh.set_surface_override_material(0, world_material)
 	Global.world_root.add_child(world_mesh)
 
-func get_chunk_idx_from_coord(cx, cy):
-	pass
+func chunk_idx_to_chunk_coord(idx:int)->Vector2:
+	if idx<0 or idx>= chunk_count:
+		push_error("Chunk idx out of bounds")
+	var cx
+	var cy
+	
+	return Vector2i(cx,cy)
+	
+	
 
+func get_chunk_idx_from_chunk_coord(cx:int, cy:int):
+	if abs(cx) > world_chunk_size.x/2:
+		return null
+	if abs(cy) > world_chunk_size.y/2:
+		return null
+	
+	cx += world_chunk_size.x/2
+		
 
 func _generate_maps():
 	print('Generating world maps')
@@ -85,10 +101,9 @@ func _generate_maps():
 #
 	#biome_map = biome_noise.get_image(world_size.x, world_size.y)
 	
-	#var height_noise = FastNoiseLite.new()
-	##height_noise.seed = seed
-	#height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
-	#height_map = height_noise.get_image(chunk_size.x, chunk_size.y)
+	height_noise = FastNoiseLite.new()
+	#height_noise.seed = seed
+	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
 	
 	#var temperature_noise = FastNoiseLite.new()
 	##temperature_noise.seed = seed
@@ -96,10 +111,7 @@ func _generate_maps():
 	#temperature_map = temperature_noise.get_image(noise_width, noise_depth)
 
 func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
-	var height_noise = FastNoiseLite.new()
-	#height_noise.seed = seed
-	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
-	var height_map = height_noise.get_image(chunk_size.x, chunk_size.y)
+
 
 	var plane = PlaneMesh.new()
 	plane.subdivide_depth = subdivides
@@ -141,7 +153,7 @@ func get_height_at_coordinate(x:float, z:float) -> float:
 	var vertex_z_normalised = (z / world_size.y) + 0.5
 	var pixel_x = clamp(int(vertex_x_normalised * height_map_size.x),0,height_map_size.x-1)
 	var pixel_y = clamp(int(vertex_z_normalised * height_map_size.y),0,height_map_size.y-1)
-	var height_value = height_map.get_pixel(pixel_x, pixel_y).v
+	var height_value = height_noise.get_noise_2d(pixel_x, pixel_y)
 	return clamp(height_value * height_scale, height_scale*0.5, height_scale + 1)
 
 
