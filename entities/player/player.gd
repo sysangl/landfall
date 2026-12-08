@@ -4,16 +4,20 @@ extends CharacterBody3D
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _camera: Camera3D = $CameraPivot/CameraArm/Camera3D
 
-@export var move_speed := 15.0
-@export var acceleration := 8.0
-@export var stopping_speed := 20.0
+@onready var _model: Node3D = $Model
 
+@export var move_speed := 15.0
+@export var acceleration := 15.0
+@export var stopping_speed := 20.0
+@export var rotation_speed := 2.0
+
+@onready var _last_input_direction := global_basis.z
 
 var _camera_mode = true
 
 var _camera_input_direction:= Vector2.ZERO
 
-var mouse_sensitivity = 0.05
+var mouse_sensitivity = 0.1
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact_mode"):
@@ -45,6 +49,8 @@ func _physics_process(delta: float) -> void:
 	move_direction.y = 0.0
 	move_direction = move_direction.normalized()
 	
+	if move_direction.length() > 0.2:
+		_last_input_direction = move_direction.normalized()
 	
 	var y_velocity := velocity.y
 	velocity.y = 0.0
@@ -53,5 +59,8 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector3.ZERO
 	
 	velocity.y += y_velocity + get_gravity().y * delta * 4
+
+	var target_angle = Vector3.BACK.signed_angle_to(_last_input_direction, Vector3.UP)
+	_model.global_rotation.y = lerp_angle(_model.rotation.y, target_angle, rotation_speed * delta)
 
 	move_and_slide()
