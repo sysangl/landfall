@@ -63,6 +63,13 @@ func chunk_idx_to_chunk_coord(idx:int)->Vector2:
 		push_error("Chunk idx out of bounds")
 	var cx
 	var cy
+	cx = int(sqrt(idx))
+	if cx%2 == 0:
+		cx *= -1
+		cy = (idx - cx**2) + cx
+	else:
+		cy = (idx -cx**2) - cx
+	
 	
 	return Vector2i(cx,cy)
 	
