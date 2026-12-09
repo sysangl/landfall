@@ -33,7 +33,7 @@ var mutex: Mutex
 var semaphore: Semaphore
 
 var chunk_queue:Array[Vector2i]
-var generated_chunk:Chunk
+var generated_chunk:Chunk = Chunk.new()
 var coords_to_generate : Vector2i
 
 func _ready() -> void:
@@ -46,7 +46,7 @@ func _ready() -> void:
 	
 	_generate_maps()
 	
-	
+	self.connect('chunk_generated', _on_chunk_generated)
 
 func run() -> void:
 	mutex = Mutex.new()
@@ -104,7 +104,8 @@ func _terrain_generator():
 		mutex.lock()
 		generated_chunk = chunk
 		mutex.unlock()
-		chunk_generated.emit(chunk)
+		#chunk_generated.call_deferred('emit')
+		print('Generate ', coords)
 
 func _generate_maps():
 	print('Generating world maps')
@@ -113,7 +114,9 @@ func _generate_maps():
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
 
 func _process(delta: float) -> void:
-	if chunk_queue.size() > 0 and semaphore.get_reference_count() == 0:
+	if chunk_queue.size() > 0 and generated_chunk:
+
+		print('attempting generate')
 		coords_to_generate = chunk_queue.pop_front()
 		semaphore.post()
 		
@@ -144,12 +147,14 @@ func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
 	return result_mesh
 	
 func queue_generate_chunk(coords:Vector2i):
+	print('Queued ', coords)
 	chunk_queue.append(coords)
-	while true:
-		await self.chunk_generated
-		var gc = get_generated_chunk()
-		if gc.coordinates == coords:
-			return gc
+	#while true:
+		#await self.chunk_generated
+		#var gc = get_generated_chunk()
+		#if gc.coordinates == coords:
+			#print('Generated ', coords)
+			#return gc
 			
 
 func get_generated_chunk():
@@ -166,7 +171,10 @@ func generate_chunk(coords:Vector2i = Vector2i.ZERO, i:int=-1)->Chunk:
 	var chunk = thread.wait_to_finish()
 	Global.world_root.add_child(chunk)
 	return chunk
-
+	
+func _on_chunk_generated():
+	Global.world_root.add_child(generated_chunk)
+	generated_chunk = null
 
 func _threaded_generate_chunk(coords:Vector2i, i:int)->Chunk:
 	var chunk_mesh = generate_terrain_mesh(coords.x, coords.y)

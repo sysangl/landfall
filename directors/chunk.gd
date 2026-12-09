@@ -23,18 +23,20 @@ func render_chunks(chunk_coord:Vector2i, load_radius:int = 4, prime_radius:int= 
 	for i in range(loaded_chunk_count):
 		var chunk = Global.chunk_idx_to_chunk_coord(i) + chunk_coord
 		if chunk not in primed_chunks and chunk not in loaded_chunks:
-			await Global.world_director.queue_generate_chunk(chunk)
+			Global.world_director.queue_generate_chunk(chunk)
 		new_loaded_chunks.append(chunk)
 	load_chunks.emit(new_loaded_chunks)
 	loaded_chunks = new_loaded_chunks
 	
 	update_chunks.emit()
 
+var player_spawn = true
 
 func _process(delta: float) -> void:
 	if Global.player_node:
 		var new_player_chunk_position = Vector2i(round(Global.player_node.global_position.x / Global.world_director.chunk_size.x), round(Global.player_node.global_position.z / Global.world_director.chunk_size.y))
-		if player_chunk_position != new_player_chunk_position:
+		if player_chunk_position != new_player_chunk_position and not player_spawn:
+			player_spawn = false
 			player_chunk_position = new_player_chunk_position
 			print('Moved into ', player_chunk_position)
 			render_chunks(player_chunk_position)

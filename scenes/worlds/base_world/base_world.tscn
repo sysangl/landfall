@@ -24,6 +24,11 @@ script = ExtResource("1_bje7a")
 
 [node name="WorldDirector" type="Node3D" parent="Directors" unique_id=1317630204]
 script = ExtResource("1_marky")
+world_chunk_size = null
+height_scale = null
+chunk_side_length = null
+subdivides = null
+disabled = null
 metadata/_custom_type_script = "uid://q07q0qatgt46"
 
 [node name="PlayerSpawnDirector" type="Node3D" parent="Directors" unique_id=150818078]

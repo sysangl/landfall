@@ -21,7 +21,6 @@ var world_root: Node3D
 var world_director: WorldDirector
 var chunk_director: ChunkDirector
 
-
 ## Functions
 
 func chunk_idx_to_chunk_coord(idx:int)->Vector2i:
