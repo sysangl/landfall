@@ -10,7 +10,7 @@ signal finished(mesh:ArrayMesh)
 signal progressed(progress:float)
 
 ## World Size in chunks
-@export var world_chunk_size: Vector2i = Vector2i(3,3)
+@export var world_chunk_size: Vector2i = Vector2i(20,20)
 var chunk_count : int
 var world_size : Vector2i
 ## Maximum height possible for terrain
@@ -72,8 +72,6 @@ func run() -> void:
 		Global.world_root.add_child(label)
 		label.global_position = Vector3(coords.x* chunk_side_length, 5, coords.y* chunk_side_length) 
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		
-		print(label, label.position)
 		
 		var material = StandardMaterial3D.new()
 		material.albedo_color = colours.pick_random()
@@ -164,10 +162,10 @@ func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
 		var vertex = vertices[i]
 		var vertex_x_normalised = (vertex.x / plane.size.x) + 0.5
 		var vertex_z_normalised = (vertex.z / plane.size.y) + 0.5
-		var pixel_x = clamp(int(vertex_x_normalised * height_map_size.x),0,height_map_size.x-1)
-		var pixel_y = clamp(int(vertex_z_normalised * height_map_size.y),0,height_map_size.y-1)
+		var pixel_x = clamp(int(chunk_side_length*cx + vertex_x_normalised * height_map_size.x),0,height_map_size.x-1)
+		var pixel_y = clamp(int(chunk_side_length*cy + vertex_z_normalised * height_map_size.y),0,height_map_size.y-1)
 		#var height_value = height_map.get_pixel(pixel_x, pixel_y).v
-		var height_value = height_noise.get_noise_2d(pixel_x + chunk_side_length*cx, pixel_y + chunk_side_length*cy)
+		var height_value = height_noise.get_noise_2d(pixel_x , pixel_y)
 		vertex.y = clamp(height_value * height_scale, 0, height_scale + 1)
 		vertices[i] = vertex
 	
