@@ -52,6 +52,32 @@ func chunk_idx_to_chunk_coord(idx:int)->Vector2i:
 	
 	return Vector2i(cx,cy)
 
+func chunk_coord_to_chunk_idx(coord:Vector2i):
+	if coord == Vector2i.ZERO:
+		return 0
+	
+	var ring_idx: int = max(abs(coord.x),abs(coord.y))
+	var side:int
+	var pos: int
+	
+	if coord.y == -ring_idx:
+		side = 0
+		pos = ring_idx -coord.x
+	elif coord.x == -ring_idx:
+		side = 1
+		pos = coord.y + ring_idx
+	elif coord.y == ring_idx:
+		side = 2
+		pos = coord.y + ring_idx
+	else:
+		side = 3
+		pos = ring_idx -coord.y
+	
+	var max_idx:int = (2*ring_idx + 1)**2 - 1
+	var offset:int = side * (2*ring_idx) + pos
+	
+	return max_idx - offset
+
 func global_to_chunk_coord(coord:Vector3)->Vector2i:
 	var cx = int(coord.x / Global.world_director.chunk_side_length)
 	var cy = int(coord.z / Global.world_director.chunk_side_length)

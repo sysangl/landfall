@@ -29,6 +29,17 @@ var height_noise	: FastNoiseLite = FastNoiseLite.new()
 
 var height_map_size = Vector2(noise_width, noise_depth)
 
+var colours = [
+	Color.RED,
+	Color.ORANGE,
+	Color.YELLOW,
+	Color.GREEN,
+	Color.BLUE,
+	Color.PURPLE,
+	Color.PINK,
+	]
+
+
 func _ready() -> void:
 	priority = 9
 	Global.world_director = self
@@ -36,18 +47,10 @@ func _ready() -> void:
 	chunk_count = world_chunk_size.x * world_chunk_size.y
 	chunk_size = Vector2i(chunk_side_length, chunk_side_length)
 	world_size = world_chunk_size * chunk_side_length
+	await _generate_maps()
 
 func run() -> void:
-	var colours = [
-		Color.RED,
-		Color.ORANGE,
-		Color.YELLOW,
-		Color.GREEN,
-		Color.BLUE,
-		Color.PURPLE,
-		Color.PINK,
-		]
-	await _generate_maps()
+
 	#world_mesh.mesh = await generate_terrain_mesh()
 	print("Generating terrain")
 	for i in range(chunk_count):
@@ -125,6 +128,28 @@ func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
 
 	return result_mesh
 	
+
+func generate_chunk(coords:Vector2i):
+	var i = Global.chunk_coord_to_chunk_idx(coords)
+	var chunk_mesh = generate_terrain_mesh(coords.x, coords.y)
+	var chunk = Chunk.new()
+	chunk.coordinates = coords
+	chunk.mesh = chunk_mesh
+	chunk.create_trimesh_collision()
+	Global.world_root.add_child(chunk)
+	chunk.global_position = Vector3(coords.x * chunk_side_length, 0, coords.y * chunk_side_length)
+	
+	var label = Label3D.new()
+	label.text = "(" + str(coords[0]) + "," + str(coords[1]) + ")"
+	label.font_size = 32
+	Global.world_root.add_child(label)
+	label.global_position = Vector3(coords.x* chunk_side_length, 5, coords.y* chunk_side_length) 
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	
+	var material = StandardMaterial3D.new()
+	seed(Global.terrain_seed + i)
+	material.albedo_color = colours.pick_random()
+	chunk.set_surface_override_material(0, material)
 
 
 func get_height_at_coordinate(x:float, z:float) -> float:

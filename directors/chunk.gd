@@ -28,6 +28,8 @@ func render_chunks(chunk_coord:Vector2i, load_radius:int = 5, prime_radius:int= 
 		if chunk not in loaded_chunks:
 			new_loaded_chunks.append(chunk)
 			loaded_chunks.append(chunk)
+		else:
+			Global.world_director.generate_chunk(chunk)
 		
 	load_chunks.emit(new_loaded_chunks)
 	
