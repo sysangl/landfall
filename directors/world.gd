@@ -22,8 +22,8 @@ var chunk_size: Vector2i
 ## Terrain resolution per chunk (higher means smoother but may be resource intensive)
 @export var subdivides: int = 25
 
-var noise_width:= 1000
-var noise_depth:= 1000
+var noise_width:= 50
+var noise_depth:= 50
 
 var height_noise	: FastNoiseLite = FastNoiseLite.new()
 
@@ -53,11 +53,13 @@ func run() -> void:
 	for i in range(chunk_count):
 		var coords = chunk_idx_to_chunk_coord(i)
 		var chunk_mesh = generate_terrain_mesh(coords.x, coords.y)
-		var chunk_mesh_instance = MeshInstance3D.new()
-		chunk_mesh_instance.mesh = chunk_mesh
-		chunk_mesh_instance.create_trimesh_collision()
-		Global.world_root.add_child(chunk_mesh_instance)
-		chunk_mesh_instance.global_position = Vector3(coords.x * chunk_side_length, 0, coords.y * chunk_side_length)
+		var chunk = Chunk.new()
+		chunk.id = i
+		chunk.coordinates = coords
+		chunk.mesh = chunk_mesh
+		chunk.create_trimesh_collision()
+		Global.world_root.add_child(chunk)
+		chunk.global_position = Vector3(coords.x * chunk_side_length, 0, coords.y * chunk_side_length)
 		
 		var label = Label3D.new()
 		label.text = "(" + str(coords[0]) + "," + str(coords[1]) + ")"
@@ -69,7 +71,7 @@ func run() -> void:
 		var material = StandardMaterial3D.new()
 		seed(Global.terrain_seed + i)
 		material.albedo_color = colours.pick_random()
-		chunk_mesh_instance.set_surface_override_material(0, material)
+		chunk.set_surface_override_material(0, material)
 		
 	finished.emit()
 	print('Finished')
@@ -105,7 +107,18 @@ func chunk_idx_to_chunk_coord(idx:int)->Vector2i:
 		cy = ring_idx - pos
 	
 	return Vector2i(cx,cy)
-	
+
+
+func chunk_coord_to_chunk_idx(cx:int, cy:int)->int:
+	if abs(cx) > world_chunk_size.x/2:
+		return -1
+	if abs(cy) > world_chunk_size.y/2:
+		return -1
+
+	var idx = 0
+	return idx
+
+
 
 
 func _generate_maps():
