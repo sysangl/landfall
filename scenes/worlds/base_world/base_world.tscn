@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://q07q0qatgt46" path="res://directors/world.gd" id="1_marky"]
 [ext_resource type="Script" uid="uid://bny4hbk4td6al" path="res://directors/player_spawn.gd" id="3_oikaf"]
 [ext_resource type="Script" uid="uid://dem1qqidf5me" path="res://directors/chunk.gd" id="5_62g2d"]
+[ext_resource type="Script" uid="uid://bqh62j50bii2d" path="res://directors/environment.gd" id="6_m0m00"]
 
 [node name="BaseWorld" type="Node3D" unique_id=2011435803]
 script = ExtResource("1_62g2d")
@@ -23,3 +24,7 @@ metadata/_custom_type_script = "uid://bny4hbk4td6al"
 [node name="ChunkDirector" type="Node3D" parent="Directors" unique_id=856026157]
 script = ExtResource("5_62g2d")
 metadata/_custom_type_script = "uid://dem1qqidf5me"
+
+[node name="EnvironmentDirector" type="Node3D" parent="Directors" unique_id=568540989]
+script = ExtResource("6_m0m00")
+metadata/_custom_type_script = "uid://bqh62j50bii2d"
