@@ -10,6 +10,7 @@ var objectives_current:int = 0
 
 
 ## Player vars
+signal player_loaded
 var player_node: Player
 
 

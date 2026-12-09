@@ -23,6 +23,7 @@ var mouse_sensitivity = 0.1
 
 func _ready() -> void:
 	Global.player_node = self
+	Global.player_loaded.emit()
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact_mode"):

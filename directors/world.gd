@@ -120,7 +120,7 @@ func generate_chunk(coords:Vector2i = Vector2i.ZERO, i:int=-1)->Chunk:
 	chunk.current_state = Chunk.STATE.LOADED
 	Global.world_root.add_child(chunk)
 	chunk.global_position = Vector3(coords.x * chunk_side_length, 0, coords.y * chunk_side_length)
-	chunk.generate_area()
+	#chunk.generate_area()
 	Global.chunk_director.register_chunk(chunk)
 	
 	var label = Label3D.new()

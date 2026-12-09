@@ -21,6 +21,7 @@ func _ready() -> void:
 	Global.chunk_director.connect('update_chunks', _on_update)
 	Global.chunk_director.connect('load_chunks', _on_load)
 
+
 func generate_area()->Area3D:
 	var area := Area3D.new()
 	var collision_shape := CollisionShape3D.new()
@@ -38,6 +39,7 @@ func generate_area()->Area3D:
 	return area
 	
 func _on_body_enter(body):
+	return
 	if body == Global.player_node:
 		print('Moved into ', coordinates)
 		player_enter.emit(self.coordinates)
