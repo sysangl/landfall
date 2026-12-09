@@ -8,7 +8,7 @@ class_name WorldDirector
 signal progressed(progress:float)
 
 ## World Size in chunks
-@export var world_chunk_size: Vector2i = Vector2i(20,20)
+@export var world_chunk_size: Vector2i = Vector2i(3,3)
 var chunk_count : int
 var world_size : Vector2i
 ## Maximum height possible for terrain
@@ -53,26 +53,7 @@ func run() -> void:
 	print("Generating terrain")
 	for i in range(chunk_count):
 		var coords = Global.chunk_idx_to_chunk_coord(i)
-		var chunk_mesh = generate_terrain_mesh(coords.x, coords.y)
-		var chunk = Chunk.new()
-		chunk.id = i
-		chunk.coordinates = coords
-		chunk.mesh = chunk_mesh
-		chunk.create_trimesh_collision()
-		Global.world_root.add_child(chunk)
-		chunk.global_position = Vector3(coords.x * chunk_side_length, 0, coords.y * chunk_side_length)
-		
-		var label = Label3D.new()
-		label.text = "(" + str(coords[0]) + "," + str(coords[1]) + ")"
-		label.font_size = 32
-		Global.world_root.add_child(label)
-		label.global_position = Vector3(coords.x* chunk_side_length, 5, coords.y* chunk_side_length) 
-		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		
-		var material = StandardMaterial3D.new()
-		seed(Global.terrain_seed + i)
-		material.albedo_color = colours.pick_random()
-		chunk.set_surface_override_material(0, material)
+		generate_chunk(coords,i)
 		
 	finished.emit()
 	print('Finished')
@@ -127,9 +108,10 @@ func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
 	return result_mesh
 	
 
-func generate_chunk(coords:Vector2i):
+func generate_chunk(coords:Vector2i = Vector2i.ZERO, i:int=-1):
 	print('Generating chunk at ', coords)
-	var i = Global.chunk_coord_to_chunk_idx(coords)
+	if i < 0:
+		i = Global.chunk_coord_to_chunk_idx(coords)
 	var chunk_mesh = generate_terrain_mesh(coords.x, coords.y)
 	var chunk = Chunk.new()
 	chunk.coordinates = coords
@@ -138,6 +120,8 @@ func generate_chunk(coords:Vector2i):
 	chunk.current_state = Chunk.STATE.LOADED
 	Global.world_root.add_child(chunk)
 	chunk.global_position = Vector3(coords.x * chunk_side_length, 0, coords.y * chunk_side_length)
+	chunk.generate_area()
+	Global.chunk_director.register_chunk(chunk)
 	
 	var label = Label3D.new()
 	label.text = "(" + str(coords[0]) + "," + str(coords[1]) + ")"

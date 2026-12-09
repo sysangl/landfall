@@ -43,3 +43,7 @@ func render_chunks(chunk_coord:Vector2i, load_radius:int = 5, prime_radius:int= 
 	#prime_chunks.emit(new_primed_chunks)
 	
 	update_chunks.emit()
+
+func register_chunk(chunk:Chunk):
+	chunk.generate_area()
+	chunk.connect('player_enter', func(coords): render_chunks(coords))

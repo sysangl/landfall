@@ -8,7 +8,7 @@ extends CharacterBody3D
 
 @export var ghost_mode: bool = false
 
-@export var move_speed := 15.0
+@export var move_speed := 20.0
 @export var acceleration := 15.0
 @export var stopping_speed := 20.0
 @export var rotation_speed := 2.0
@@ -20,6 +20,9 @@ var _camera_mode = true
 var _camera_input_direction:= Vector2.ZERO
 
 var mouse_sensitivity = 0.1
+
+func _ready() -> void:
+	Global.player_node = self
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact_mode"):
