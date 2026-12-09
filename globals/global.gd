@@ -51,3 +51,9 @@ func chunk_idx_to_chunk_coord(idx:int)->Vector2i:
 		cy = ring_idx - pos
 	
 	return Vector2i(cx,cy)
+
+func global_to_chunk_coord(coord:Vector3)->Vector2i:
+	var cx = int(coord.x / Global.world_director.chunk_side_length)
+	var cy = int(coord.z / Global.world_director.chunk_side_length)
+	return Vector2i(cx,cy)
+	

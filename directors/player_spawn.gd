@@ -27,6 +27,10 @@ func run():
 	
 	print('Spawning player at ', spawn_coordinates)
 	
+	var spawn_chunk = Global.global_to_chunk_coord(spawn_coordinates)
+	
+	Global.chunk_director.render_chunks(spawn_chunk,2,3,4)
+	
 	var player = load("res://entities/player/player.tscn").instantiate()
 	Global.world_root.add_child(player)
 	player.global_position = spawn_coordinates
