@@ -3,6 +3,8 @@ extends Node3D
 ## Base Director Class [br]
 class_name Director
 
+signal finished
+
 var priority :int = -1
 
 func run():

@@ -5,8 +5,6 @@ extends Director
 class_name WorldDirector
 
 
-
-signal finished(mesh:ArrayMesh)
 signal progressed(progress:float)
 
 ## World Size in chunks
@@ -130,12 +128,14 @@ func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
 	
 
 func generate_chunk(coords:Vector2i):
+	print('Generating chunk at ', coords)
 	var i = Global.chunk_coord_to_chunk_idx(coords)
 	var chunk_mesh = generate_terrain_mesh(coords.x, coords.y)
 	var chunk = Chunk.new()
 	chunk.coordinates = coords
 	chunk.mesh = chunk_mesh
 	chunk.create_trimesh_collision()
+	chunk.current_state = Chunk.STATE.LOADED
 	Global.world_root.add_child(chunk)
 	chunk.global_position = Vector3(coords.x * chunk_side_length, 0, coords.y * chunk_side_length)
 	

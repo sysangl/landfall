@@ -6,6 +6,8 @@ extends CharacterBody3D
 
 @onready var _model: Node3D = $Model
 
+@export var ghost_mode: bool = false
+
 @export var move_speed := 15.0
 @export var acceleration := 15.0
 @export var stopping_speed := 20.0
@@ -63,7 +65,8 @@ func _physics_process(delta: float) -> void:
 	if is_equal_approx(move_direction.length_squared(), 0.0) and velocity.length_squared() < stopping_speed:
 		velocity = Vector3.ZERO
 	
-	velocity.y += y_velocity + get_gravity().y * delta * 4
+	if not ghost_mode:
+		velocity.y += y_velocity + get_gravity().y * delta * 4
 
 	var target_angle = Vector3.FORWARD.signed_angle_to(_last_input_direction, Vector3.UP)
 	_model.global_rotation.y = lerp_angle(_model.rotation.y, target_angle, rotation_speed * delta)
