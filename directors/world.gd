@@ -139,7 +139,7 @@ func _generate_maps():
 	#biome_map = biome_noise.get_image(world_size.x, world_size.y)
 	
 	height_noise = FastNoiseLite.new()
-	#height_noise.seed = seed
+	height_noise.seed = Global.terrain_seed
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
 	
 	#var temperature_noise = FastNoiseLite.new()
@@ -161,7 +161,7 @@ func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
 	for i in range(vertex_count):
 		var vertex = vertices[i]
 		var height_value = height_noise.get_noise_2d(chunk_side_length*cx +vertex.x ,chunk_side_length*cy+ vertex.z)
-		vertex.y = clamp(height_value * height_scale, 0, height_scale + 1)
+		vertex.y = clamp(height_value * height_scale, 0, height_scale)
 		vertices[i] = vertex
 	
 	array_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh_data)
