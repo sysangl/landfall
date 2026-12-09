@@ -23,7 +23,7 @@ func render_chunks(chunk_coord:Vector2i, load_radius:int = 4, prime_radius:int= 
 	for i in range(loaded_chunk_count):
 		var chunk = Global.chunk_idx_to_chunk_coord(i) + chunk_coord
 		if chunk not in primed_chunks and chunk not in loaded_chunks:
-			Global.world_director.generate_chunk(chunk)
+			await Global.world_director.queue_generate_chunk(chunk)
 		new_loaded_chunks.append(chunk)
 	load_chunks.emit(new_loaded_chunks)
 	loaded_chunks = new_loaded_chunks

@@ -37,7 +37,7 @@ var generated_chunk:Chunk
 var coords_to_generate : Vector2i
 
 func _ready() -> void:
-	priority = 9
+	priority = 11
 	Global.world_director = self
 	
 	chunk_count = world_chunk_size.x * world_chunk_size.y
@@ -45,16 +45,16 @@ func _ready() -> void:
 	world_size = world_chunk_size * chunk_side_length
 	
 	_generate_maps()
-	mutex = Mutex.new()
-	semaphore = Semaphore.new()
-	thread = Thread.new()
 	
 	
 
 func run() -> void:
+	mutex = Mutex.new()
+	semaphore = Semaphore.new()
+	thread = Thread.new()
 	print('Starting terrain generator')
 	thread.start(_terrain_generator)
-	_generate_terrain()
+	#_generate_terrain()
 
 func _generate_terrain()->void:
 	#world_mesh.mesh = await generate_terrain_mesh()
@@ -74,7 +74,28 @@ func _terrain_generator():
 		mutex.lock()
 		var coords:Vector2i = coords_to_generate
 		mutex.unlock()
-		var chunk_mesh = generate_terrain_mesh(coords.x, coords.y)
+		var plane = PlaneMesh.new()
+		plane.subdivide_depth = subdivides
+		plane.subdivide_width = subdivides
+		plane.size = chunk_size
+		
+		var array_mesh = ArrayMesh.new()
+		var mesh_data = plane.get_mesh_arrays()
+		var vertices = mesh_data[Mesh.ARRAY_VERTEX]
+		
+		var vertex_count = vertices.size()
+		for i in range(vertex_count):
+			var vertex = vertices[i]
+			var height_value = height_noise.get_noise_2d(chunk_side_length*coords.x +vertex.x ,chunk_side_length*coords.y+ vertex.z)
+			vertex.y = clamp(height_value * height_scale, 0, height_scale)
+			vertices[i] = vertex
+		
+		array_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh_data)
+		var st = SurfaceTool.new()
+		st.create_from(array_mesh,0)
+		st.generate_normals()
+		var chunk_mesh = st.commit()
+		
 		var chunk = Chunk.new()
 		chunk.coordinates = coords
 		chunk.mesh = chunk_mesh

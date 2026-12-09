@@ -7,6 +7,15 @@
 [ext_resource type="Script" uid="uid://dem1qqidf5me" path="res://directors/chunk.gd" id="5_62g2d"]
 [ext_resource type="Script" uid="uid://bqh62j50bii2d" path="res://directors/environment.gd" id="6_m0m00"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qxims"]
+
+[sub_resource type="Sky" id="Sky_ambiy"]
+sky_material = SubResource("ProceduralSkyMaterial_qxims")
+
+[sub_resource type="Environment" id="Environment_klosm"]
+background_mode = 2
+sky = SubResource("Sky_ambiy")
+
 [node name="BaseWorld" type="Node3D" unique_id=2011435803]
 script = ExtResource("1_62g2d")
 
@@ -27,4 +36,14 @@ metadata/_custom_type_script = "uid://dem1qqidf5me"
 
 [node name="EnvironmentDirector" type="Node3D" parent="Directors" unique_id=568540989]
 script = ExtResource("6_m0m00")
+disabled = true
 metadata/_custom_type_script = "uid://bqh62j50bii2d"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1713114134]
+transform = Transform3D(1, 0, 0, 0, 0.8445906, 0.53541267, 0, -0.53541267, 0.8445906, 0, 14.167597, 16.0792)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=667268717]
+environment = SubResource("Environment_klosm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=647545179]
+transform = Transform3D(1, 0, 0, 0, 0.3403587, 0.9402957, 0, -0.9402957, 0.3403587, 0, 0, 0)

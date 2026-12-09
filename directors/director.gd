@@ -7,6 +7,8 @@ signal finished
 
 var priority :int = -1
 
+@export var disabled:= false
+
 func _ready() -> void:
 	print('Initialise ', get_script().get_global_name())
 	pass
@@ -14,3 +16,8 @@ func _ready() -> void:
 
 func run():
 	pass
+
+func disable():
+	self.disabled = true
+func enable():
+	self.disabled = false
