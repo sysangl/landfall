@@ -5,11 +5,15 @@ extends Director
 ## - Temperature
 class_name EnvironmentDirector
 
-# Called when the node enters the scene tree for the first time.
+var environment := WorldEnvironment.new()
+var sun_moon := DirectionalLight3D.new()
+
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	priority = 0
+	
+func run():
+	environment.environment = load('res://scenes/worlds/base_world/base_environment.tres')
+	sun_moon.shadow_enabled = true
+	sun_moon.rotation_degrees.x = -165
+	add_child(environment)
+	add_child(sun_moon)

@@ -1,0 +1,8 @@
+[gd_resource type="Environment" format=3 uid="uid://0sb2o5p2fls4"]
+
+[resource]
+background_mode = 1
+background_color = Color(0.7641762, 0.91535425, 0.9652749, 1)
+volumetric_fog_enabled = true
+volumetric_fog_density = 1.0
+volumetric_fog_albedo = Color(0.6279267, 0.6279267, 0.6279267, 1)

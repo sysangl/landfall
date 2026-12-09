@@ -6,13 +6,6 @@
 [ext_resource type="Script" uid="uid://bny4hbk4td6al" path="res://directors/player_spawn.gd" id="3_oikaf"]
 [ext_resource type="Script" uid="uid://dem1qqidf5me" path="res://directors/chunk.gd" id="5_62g2d"]
 
-[sub_resource type="Environment" id="Environment_vn54o"]
-background_mode = 1
-background_color = Color(0.7641762, 0.91535425, 0.9652749, 1)
-volumetric_fog_enabled = true
-volumetric_fog_density = 1.0
-volumetric_fog_albedo = Color(0.6279267, 0.6279267, 0.6279267, 1)
-
 [node name="BaseWorld" type="Node3D" unique_id=2011435803]
 script = ExtResource("1_62g2d")
 
@@ -30,15 +23,3 @@ metadata/_custom_type_script = "uid://bny4hbk4td6al"
 [node name="ChunkDirector" type="Node3D" parent="Directors" unique_id=856026157]
 script = ExtResource("5_62g2d")
 metadata/_custom_type_script = "uid://dem1qqidf5me"
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1402158801]
-environment = SubResource("Environment_vn54o")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2059817460]
-transform = Transform3D(1, 0, 0, 0, -0.9691884, 0.24632087, 0, -0.24632087, -0.9691884, 0, 8, 0)
-shadow_enabled = true
-
-[node name="Label3D" type="Label3D" parent="." unique_id=1438498675]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.952721, 0)
-billboard = 1
-text = "CENTER"
