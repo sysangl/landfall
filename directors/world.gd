@@ -6,7 +6,7 @@ class_name WorldDirector
 
 
 signal progressed(progress:float)
-signal chunk_generated(chunk:Chunk)
+signal chunk_generated()
 
 ## World Size in chunks
 @export var world_chunk_size: Vector2i = Vector2i(3,3)
@@ -104,8 +104,8 @@ func _terrain_generator():
 		mutex.lock()
 		generated_chunk = chunk
 		mutex.unlock()
-		#chunk_generated.call_deferred('emit')
-		print('Generate ', coords)
+		call_deferred('emit_signal','chunk_generated')
+
 
 func _generate_maps():
 	print('Generating world maps')
@@ -173,8 +173,11 @@ func generate_chunk(coords:Vector2i = Vector2i.ZERO, i:int=-1)->Chunk:
 	return chunk
 	
 func _on_chunk_generated():
-	Global.world_root.add_child(generated_chunk)
-	generated_chunk = null
+	var gc = get_generated_chunk()
+	if gc:
+		print('Generate ', gc)
+		Global.world_root.add_child(gc)
+		generated_chunk = null
 
 func _threaded_generate_chunk(coords:Vector2i, i:int)->Chunk:
 	var chunk_mesh = generate_terrain_mesh(coords.x, coords.y)
