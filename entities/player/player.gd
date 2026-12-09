@@ -27,6 +27,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact_mode"):
+		print(_camera_pivot.rotation.x)
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else: 
@@ -49,7 +50,7 @@ func _physics_process(delta: float) -> void:
 
 	_camera_pivot.rotation.y += _camera_input_direction.x * delta
 	_camera_pivot.rotation.x += _camera_input_direction.y * delta
-	_camera_pivot.rotation.x = clamp(_camera_pivot.rotation.x, PI/(-5.5),PI / 3)
+	_camera_pivot.rotation.x = clamp(_camera_pivot.rotation.x, PI/(-5.5), -0.12)
 	
 	_camera_input_direction = Vector2.ZERO
 	
