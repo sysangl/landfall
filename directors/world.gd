@@ -108,7 +108,7 @@ func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
 	return result_mesh
 	
 
-func generate_chunk(coords:Vector2i = Vector2i.ZERO, i:int=-1):
+func generate_chunk(coords:Vector2i = Vector2i.ZERO, i:int=-1)->Chunk:
 	print('Generating chunk at ', coords)
 	if i < 0:
 		i = Global.chunk_coord_to_chunk_idx(coords)
@@ -134,6 +134,7 @@ func generate_chunk(coords:Vector2i = Vector2i.ZERO, i:int=-1):
 	seed(Global.terrain_seed + i)
 	material.albedo_color = colours.pick_random()
 	chunk.set_surface_override_material(0, material)
+	return chunk
 
 
 func get_height_at_coordinate(x:float, z:float) -> float:
