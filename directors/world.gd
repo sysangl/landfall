@@ -25,17 +25,9 @@ var chunk_size: Vector2i
 var noise_width:= 1000
 var noise_depth:= 1000
 
-var biome_map       : Image
-#var height_map      : Image
-var height_noise	: FastNoiseLite
-var temperature_map : Image
-var surface_tool    : SurfaceTool = SurfaceTool.new()
-
-var world_mesh := MeshInstance3D.new()
+var height_noise	: FastNoiseLite = FastNoiseLite.new()
 
 var height_map_size = Vector2(noise_width, noise_depth)
-
-var biome_colour_map
 
 func _ready() -> void:
 	priority = 10
@@ -57,6 +49,7 @@ func run() -> void:
 		]
 	await _generate_maps()
 	#world_mesh.mesh = await generate_terrain_mesh()
+	print("Generating terrain")
 	for i in range(chunk_count):
 		var coords = chunk_idx_to_chunk_coord(i)
 		var chunk_mesh = generate_terrain_mesh(coords.x, coords.y)
@@ -74,6 +67,7 @@ func run() -> void:
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		
 		var material = StandardMaterial3D.new()
+		seed(Global.terrain_seed + i)
 		material.albedo_color = colours.pick_random()
 		chunk_mesh_instance.set_surface_override_material(0, material)
 		
@@ -91,7 +85,7 @@ func chunk_idx_to_chunk_coord(idx:int)->Vector2i:
 
 	var max_idx:int = (2*ring_idx+1)**2 - 1
 	var offset:int = max_idx - idx
-	var side:int = floori(offset / (2**ring_idx))
+	var side:int = floori(offset / (2*ring_idx))
 	var pos:int = offset % (2 * ring_idx)
 
 	var cx:int
@@ -116,36 +110,9 @@ func chunk_idx_to_chunk_coord(idx:int)->Vector2i:
 
 func _generate_maps():
 	print('Generating world maps')
-	#var biome_noise := FastNoiseLite.new()
-	##biome_noise.seed = seed
-	#biome_noise.noise_type = FastNoiseLite.TYPE_CELLULAR
-	#biome_noise.cellular_return_type = FastNoiseLite.RETURN_CELL_VALUE
-	#var biome_colour_ramp := Gradient.new()
-	#biome_colour_ramp.add_point(0.0, Color.RED)
-	#biome_colour_ramp.add_point(0.125, Color.ORANGE)
-	#biome_colour_ramp.add_point(0.250, Color.YELLOW)
-	#biome_colour_ramp.add_point(0.375, Color.GREEN)
-	#biome_colour_ramp.add_point(0.500, Color.BLUE)
-	#biome_colour_ramp.add_point(0.625, Color.PURPLE)
-	#biome_colour_ramp.add_point(0.750, Color.FLORAL_WHITE)
-	#biome_colour_ramp.add_point(0.875, Color.BLACK)
-	
-	#biome_colour_map = NoiseTexture2D.new()
-	#biome_colour_map.width = world_size.x
-	#biome_colour_map.height = world_size.y
-	#biome_colour_map.color_ramp = biome_colour_ramp
-	#biome_colour_map.noise = biome_noise
-#
-	#biome_map = biome_noise.get_image(world_size.x, world_size.y)
-	
-	height_noise = FastNoiseLite.new()
+
 	height_noise.seed = Global.terrain_seed
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
-	
-	#var temperature_noise = FastNoiseLite.new()
-	##temperature_noise.seed = seed
-	#temperature_noise.noise_type = FastNoiseLite.TYPE_CELLULAR
-	#temperature_map = temperature_noise.get_image(noise_width, noise_depth)
 
 func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
 	var plane = PlaneMesh.new()
@@ -173,8 +140,6 @@ func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
 	return result_mesh
 	
 
-func get_height_at_chunk_coordinate(cx: int, cy:int, x:float, z:float):
-	pass	
 
 func get_height_at_coordinate(x:float, z:float) -> float:
 	var vertex_x_normalised = (x / world_size.x) + 0.5
