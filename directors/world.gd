@@ -6,6 +6,7 @@ class_name WorldDirector
 
 
 signal progressed(progress:float)
+signal chunk_generated(chunk:Chunk)
 
 ## World Size in chunks
 @export var world_chunk_size: Vector2i = Vector2i(3,3)
@@ -31,6 +32,9 @@ var thread: Thread
 var mutex: Mutex
 var semaphore: Semaphore
 
+var chunk_queue:Array[Vector2i]
+var generated_chunk:Chunk
+var coords_to_generate : Vector2i
 
 func _ready() -> void:
 	priority = 9
@@ -40,24 +44,25 @@ func _ready() -> void:
 	chunk_size = Vector2i(chunk_side_length, chunk_side_length)
 	world_size = world_chunk_size * chunk_side_length
 	
+	_generate_maps()
 	mutex = Mutex.new()
 	semaphore = Semaphore.new()
 	thread = Thread.new()
-	await _generate_maps()
 	
 	
 
 func run() -> void:
+	print('Starting terrain generator')
 	thread.start(_terrain_generator)
+	_generate_terrain()
 
 func _generate_terrain()->void:
 	#world_mesh.mesh = await generate_terrain_mesh()
 	print("Generating terrain")
 	for i in range(chunk_count):
 		var coords = Global.chunk_idx_to_chunk_coord(i)
-		generate_chunk(coords,i)
+		queue_generate_chunk(coords)
 		
-
 	print('Finished')
 	#var world_material = StandardMaterial3D.new()
 	#world_material.albedo_texture = biome_colour_map
@@ -65,19 +70,32 @@ func _generate_terrain()->void:
 
 func _terrain_generator():
 	while true:
-		var coords:Vector2i
+		semaphore.wait()
+		mutex.lock()
+		var coords:Vector2i = coords_to_generate
+		mutex.unlock()
 		var chunk_mesh = generate_terrain_mesh(coords.x, coords.y)
 		var chunk = Chunk.new()
 		chunk.coordinates = coords
 		chunk.mesh = chunk_mesh
 		chunk.create_trimesh_collision()
 		chunk.current_state = Chunk.STATE.LOADED
+		mutex.lock()
+		generated_chunk = chunk
+		mutex.unlock()
+		chunk_generated.emit(chunk)
 
 func _generate_maps():
 	print('Generating world maps')
 
 	height_noise.seed = Global.terrain_seed
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
+
+func _process(delta: float) -> void:
+	if chunk_queue.size() > 0 and semaphore.get_reference_count() == 0:
+		coords_to_generate = chunk_queue.pop_front()
+		semaphore.post()
+		
 
 func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
 	var plane = PlaneMesh.new()
@@ -104,14 +122,30 @@ func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
 
 	return result_mesh
 	
+func queue_generate_chunk(coords:Vector2i):
+	chunk_queue.append(coords)
+	while true:
+		await self.chunk_generated
+		var gc = get_generated_chunk()
+		if gc.coordinates == coords:
+			return gc
+			
+
+func get_generated_chunk():
+	mutex.lock()
+	var gc = generated_chunk
+	mutex.unlock()
+	return gc
+	
 func generate_chunk(coords:Vector2i = Vector2i.ZERO, i:int=-1)->Chunk:
 	print('Generating chunk at ', coords)
 	if i < 0:
 		i = Global.chunk_coord_to_chunk_idx(coords)
-	thread.start(_threaded_generate_chunk.bind(coords, i))
+	semaphore.post()
 	var chunk = thread.wait_to_finish()
 	Global.world_root.add_child(chunk)
 	return chunk
+
 
 func _threaded_generate_chunk(coords:Vector2i, i:int)->Chunk:
 	var chunk_mesh = generate_terrain_mesh(coords.x, coords.y)
