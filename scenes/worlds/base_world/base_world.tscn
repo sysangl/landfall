@@ -9,6 +9,8 @@
 [sub_resource type="Environment" id="Environment_vn54o"]
 background_mode = 1
 background_color = Color(0.7641762, 0.91535425, 0.9652749, 1)
+volumetric_fog_enabled = true
+volumetric_fog_density = 1.0
 
 [node name="BaseWorld" type="Node3D" unique_id=2011435803]
 script = ExtResource("1_62g2d")

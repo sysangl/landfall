@@ -9,6 +9,10 @@
 [sub_resource type="PrismMesh" id="PrismMesh_symyc"]
 size = Vector3(0.47, 0.7, 2)
 
+[sub_resource type="FogMaterial" id="FogMaterial_klosm"]
+density = -8.0
+edge_fade = 0.18660618
+
 [node name="Player" type="CharacterBody3D" unique_id=169714778]
 collision_layer = 2
 collision_mask = 13
@@ -21,7 +25,7 @@ shape = SubResource("CapsuleShape3D_klosm")
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1862250237]
 
 [node name="CameraArm" type="SpringArm3D" parent="CameraPivot" unique_id=13025594]
-transform = Transform3D(1, 0, 0, 0, 0.83641726, 0.5480932, 0, -0.5480932, 0.83641726, 0, 1.4488342, 0)
+transform = Transform3D(1, 0, 0, 0, 0.83641726, 0.5480932, 0, -0.5480932, 0.83641726, 0, 0, 0)
 shape = SubResource("SphereShape3D_abrql")
 spring_length = 15.0
 
@@ -34,3 +38,9 @@ current = true
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Model" unique_id=1745010540]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1, 0)
 mesh = SubResource("PrismMesh_symyc")
+
+[node name="FogVolume" type="FogVolume" parent="." unique_id=1842622989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, 0)
+size = Vector3(100, 100, 100)
+shape = 2
+material = SubResource("FogMaterial_klosm")

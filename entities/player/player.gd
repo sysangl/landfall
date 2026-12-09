@@ -35,8 +35,10 @@ func _process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("zoom_in"):
 		_camera.position.z = clampf(_camera.position.z - 0.4, 4.0, 36.0)
+		$CameraPivot/CameraArm.spring_length = _camera.position.z
 	elif Input.is_action_just_pressed("zoom_out"):
 		_camera.position.z = clampf(_camera.position.z + 0.4, 4.0, 36.0)
+		$CameraPivot/CameraArm.spring_length = _camera.position.z
 
 func _unhandled_input(event: InputEvent) -> void:
 	var player_is_using_mouse := (
