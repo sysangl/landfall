@@ -17,19 +17,42 @@ var new_state: STATE = STATE.UNLOADED
 
 var area: Area3D
 
+var colours = [
+	Color.RED,
+	Color.ORANGE,
+	Color.YELLOW,
+	Color.GREEN,
+	Color.BLUE,
+	Color.PURPLE,
+	Color.PINK,
+	]
+
 func _ready() -> void:
 	Global.chunk_director.connect('update_chunks', _on_update)
 	Global.chunk_director.connect('load_chunks', _on_load)
+	self.global_position = Vector3(coordinates.x * Global.world_director.chunk_side_length, 0, coordinates.y * Global.world_director.chunk_side_length)
+
+	var label = Label3D.new()
+	label.text = "(" + str(coordinates[0]) + "," + str(coordinates[1]) + ")"
+	label.font_size = 32
+	Global.world_root.add_child(label)
+	label.position.y = 5
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	
+	var material = StandardMaterial3D.new()
+	seed(Global.terrain_seed + id)
+	material.albedo_color = colours.pick_random()
+	self.set_surface_override_material(0, material)
 
 	
 func _on_load(coords:Array[Vector2i]):
 	if self.coordinates in coords:
-		self.show()
+		call_deferred('show')
 		new_state = STATE.LOADED
 		
 func _on_prime(coords:Array[Vector2i]):
 	if self.coordinates in coords:
-		self.hide()
+		call_deferred('hide')
 		new_state = STATE.PRIMED
 
 func _on_update():

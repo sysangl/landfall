@@ -27,15 +27,9 @@ var height_noise	: FastNoiseLite = FastNoiseLite.new()
 
 var height_map_size = Vector2(noise_width, noise_depth)
 
-var colours = [
-	Color.RED,
-	Color.ORANGE,
-	Color.YELLOW,
-	Color.GREEN,
-	Color.BLUE,
-	Color.PURPLE,
-	Color.PINK,
-	]
+var thread: Thread
+var mutex: Mutex
+var semaphore: Semaphore
 
 
 func _ready() -> void:
@@ -45,36 +39,39 @@ func _ready() -> void:
 	chunk_count = world_chunk_size.x * world_chunk_size.y
 	chunk_size = Vector2i(chunk_side_length, chunk_side_length)
 	world_size = world_chunk_size * chunk_side_length
+	
+	mutex = Mutex.new()
+	semaphore = Semaphore.new()
+	thread = Thread.new()
 	await _generate_maps()
+	
+	
 
 func run() -> void:
+	thread.start(_terrain_generator)
 
+func _generate_terrain()->void:
 	#world_mesh.mesh = await generate_terrain_mesh()
 	print("Generating terrain")
 	for i in range(chunk_count):
 		var coords = Global.chunk_idx_to_chunk_coord(i)
 		generate_chunk(coords,i)
 		
-	finished.emit()
+
 	print('Finished')
 	#var world_material = StandardMaterial3D.new()
 	#world_material.albedo_texture = biome_colour_map
 	#world_mesh.set_surface_override_material(0, world_material)
 
-
-
-
-func chunk_coord_to_chunk_idx(cx:int, cy:int)->int:
-	if abs(cx) > world_chunk_size.x/2:
-		return -1
-	if abs(cy) > world_chunk_size.y/2:
-		return -1
-
-	var idx = 0
-	return idx
-
-
-
+func _terrain_generator():
+	while true:
+		var coords:Vector2i
+		var chunk_mesh = generate_terrain_mesh(coords.x, coords.y)
+		var chunk = Chunk.new()
+		chunk.coordinates = coords
+		chunk.mesh = chunk_mesh
+		chunk.create_trimesh_collision()
+		chunk.current_state = Chunk.STATE.LOADED
 
 func _generate_maps():
 	print('Generating world maps')
@@ -107,33 +104,22 @@ func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
 
 	return result_mesh
 	
-
 func generate_chunk(coords:Vector2i = Vector2i.ZERO, i:int=-1)->Chunk:
 	print('Generating chunk at ', coords)
 	if i < 0:
 		i = Global.chunk_coord_to_chunk_idx(coords)
+	thread.start(_threaded_generate_chunk.bind(coords, i))
+	var chunk = thread.wait_to_finish()
+	Global.world_root.add_child(chunk)
+	return chunk
+
+func _threaded_generate_chunk(coords:Vector2i, i:int)->Chunk:
 	var chunk_mesh = generate_terrain_mesh(coords.x, coords.y)
 	var chunk = Chunk.new()
 	chunk.coordinates = coords
 	chunk.mesh = chunk_mesh
 	chunk.create_trimesh_collision()
 	chunk.current_state = Chunk.STATE.LOADED
-	Global.world_root.add_child(chunk)
-	chunk.global_position = Vector3(coords.x * chunk_side_length, 0, coords.y * chunk_side_length)
-	#chunk.generate_area()
-	#Global.chunk_director.register_chunk(chunk)
-	
-	var label = Label3D.new()
-	label.text = "(" + str(coords[0]) + "," + str(coords[1]) + ")"
-	label.font_size = 32
-	Global.world_root.add_child(label)
-	label.global_position = Vector3(coords.x* chunk_side_length, 5, coords.y* chunk_side_length) 
-	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	
-	var material = StandardMaterial3D.new()
-	seed(Global.terrain_seed + i)
-	material.albedo_color = colours.pick_random()
-	chunk.set_surface_override_material(0, material)
 	return chunk
 
 
@@ -147,4 +133,7 @@ func get_height_at_coordinate(x:float, z:float) -> float:
 
 
 func generate_biomes():
+	pass
+
+func generate_features(chunk):
 	pass

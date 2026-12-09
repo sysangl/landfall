@@ -34,11 +34,11 @@ func _process(delta: float) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 	if Input.is_action_just_pressed("zoom_in"):
-		_camera.position.z = clampf(_camera.position.z - 0.4, 4.0, 36.0)
-		$CameraPivot/CameraArm.spring_length = _camera.position.z
+		#_camera.position.z = clampf(_camera.position.z - 0.4, 4.0, 36.0)
+		$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z - 0.4, 4.0, 36.0)
 	elif Input.is_action_just_pressed("zoom_out"):
-		_camera.position.z = clampf(_camera.position.z + 0.4, 4.0, 36.0)
-		$CameraPivot/CameraArm.spring_length = _camera.position.z
+		#_camera.position.z = clampf(_camera.position.z + 0.4, 4.0, 36.0)
+		$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z + 0.4, 4.0, 36.0)
 
 func _unhandled_input(event: InputEvent) -> void:
 	var player_is_using_mouse := (
@@ -52,7 +52,7 @@ func _physics_process(delta: float) -> void:
 
 	_camera_pivot.rotation.y += _camera_input_direction.x * delta
 	_camera_pivot.rotation.x += _camera_input_direction.y * delta
-	_camera_pivot.rotation.x = clamp(_camera_pivot.rotation.x, PI/(-5.5), -0.12)
+	_camera_pivot.rotation.x = clamp(_camera_pivot.rotation.x, PI/(-5.5), 0.1)
 	
 	_camera_input_direction = Vector2.ZERO
 	
