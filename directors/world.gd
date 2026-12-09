@@ -10,14 +10,14 @@ signal finished(mesh:ArrayMesh)
 signal progressed(progress:float)
 
 ## World Size in chunks
-@export var world_chunk_size: Vector2i = Vector2i(10,10)
+@export var world_chunk_size: Vector2i = Vector2i(3,3)
 var chunk_count : int
 var world_size : Vector2i
 ## Maximum height possible for terrain
-@export var height_scale: float = 100.0
+@export var height_scale: float = 5
 
 ## Size of one chunk X by X
-@export var chunk_side_length: int = 20
+@export var chunk_side_length: int = 100
 var chunk_size: Vector2i
 ## Terrain resolution per chunk (higher means smoother but may be resource intensive)
 @export var subdivides: int = 25
@@ -64,13 +64,16 @@ func run() -> void:
 		chunk_mesh_instance.mesh = chunk_mesh
 		chunk_mesh_instance.create_trimesh_collision()
 		Global.world_root.add_child(chunk_mesh_instance)
-		chunk_mesh_instance.global_position = Vector3(coords.x, 0, coords.y) * chunk_side_length
+		chunk_mesh_instance.global_position = Vector3(coords.x * chunk_side_length, 0, coords.y * chunk_side_length)
 		
 		var label = Label3D.new()
 		label.text = "(" + str(coords[0]) + "," + str(coords[1]) + ")"
 		label.font_size = 32
-		chunk_mesh_instance.add_child(label)
-		label.position.y += 5
+		Global.world_root.add_child(label)
+		label.global_position = Vector3(coords.x* chunk_side_length, 5, coords.y* chunk_side_length) 
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		
+		print(label, label.position)
 		
 		var material = StandardMaterial3D.new()
 		material.albedo_color = colours.pick_random()
@@ -164,8 +167,8 @@ func generate_terrain_mesh(cx:int, cy:int)->ArrayMesh:
 		var pixel_x = clamp(int(vertex_x_normalised * height_map_size.x),0,height_map_size.x-1)
 		var pixel_y = clamp(int(vertex_z_normalised * height_map_size.y),0,height_map_size.y-1)
 		#var height_value = height_map.get_pixel(pixel_x, pixel_y).v
-		var height_value =height_noise.get_noise_2d(pixel_x + chunk_side_length*cx, pixel_y + chunk_side_length*cy)
-		vertex.y = clamp(height_value * height_scale, height_scale*0.5, height_scale + 1)
+		var height_value = height_noise.get_noise_2d(pixel_x + chunk_side_length*cx, pixel_y + chunk_side_length*cy)
+		vertex.y = clamp(height_value * height_scale, 0, height_scale + 1)
 		vertices[i] = vertex
 	
 	array_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh_data)
