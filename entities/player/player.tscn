@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b0724d80bp67i"]
 
 [ext_resource type="Script" uid="uid://ttq0tkcsbpav" path="res://entities/player/player.gd" id="1_symyc"]
+[ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_sglur"]
+[ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_bls4j"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_klosm"]
 
@@ -12,6 +14,9 @@ size = Vector3(0.47, 0.7, 2)
 [sub_resource type="FogMaterial" id="FogMaterial_klosm"]
 density = -8.0
 edge_fade = 0.18660618
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+size = Vector3(1, 2, 1)
 
 [node name="Player" type="CharacterBody3D" unique_id=169714778]
 collision_layer = 2
@@ -53,6 +58,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=1991969400]
 layout_mode = 1
@@ -71,3 +77,16 @@ custom_minimum_size = Vector2(256, 32)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=514136897]
+script = ExtResource("2_sglur")
+metadata/_custom_type_script = "uid://c17h6qqplocbk"
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=810687925 node_paths=PackedStringArray("health_component")]
+script = ExtResource("3_bls4j")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://b7pv018jrri6x"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=526475364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_klosm")
