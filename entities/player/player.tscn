@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://fikw80l0q6x5" path="res://entities/player/gui.tscn" id="2_bls4j"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_sglur"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_bls4j"]
+[ext_resource type="Script" uid="uid://baf0k7lsjxdcq" path="res://entities/player/interact.gd" id="5_fkugw"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_klosm"]
 
@@ -57,7 +58,7 @@ current = true
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1, 0)
 mesh = SubResource("PrismMesh_symyc")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Model" unique_id=1582024240]
+[node name="MinimapPointer" type="MeshInstance3D" parent="Model" unique_id=1582024240]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 40, 0)
 layers = 512
 mesh = SubResource("PrismMesh_klosm")
@@ -82,3 +83,6 @@ metadata/_custom_type_script = "uid://b7pv018jrri6x"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=526475364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_klosm")
+
+[node name="Interact" type="Node3D" parent="." unique_id=1464948222]
+script = ExtResource("5_fkugw")

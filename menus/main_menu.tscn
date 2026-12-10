@@ -59,7 +59,7 @@ size = Vector2i(1280, 720)
 render_target_update_mode = 4
 
 [node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=396574336]
-transform = Transform3D(0.9555114, 0.044950772, 0.29150885, 0, 0.98831904, -0.15239915, -0.2949542, 0.14561912, 0.9443501, 0.012966156, 0.29190648, 3.5757585)
+transform = Transform3D(0.90307564, 0.065452635, 0.42446482, 3.5595575e-09, 0.98831904, -0.15239918, -0.42948157, 0.13762799, 0.89252687, 0.8942698, 0.52760005, 3.0926893)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport" unique_id=256492323]
 mesh = SubResource("PlaneMesh_klosm")
