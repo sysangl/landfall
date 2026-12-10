@@ -9,7 +9,7 @@ enum STATE {
 	LOADED
 }
 
-var id : int
+var idx : int
 var coordinates: Vector2i
 var distance_from_player: int
 var current_state : STATE = STATE.PRIMED
@@ -40,7 +40,7 @@ func _ready() -> void:
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	
 	var material = StandardMaterial3D.new()
-	seed(Global.terrain_seed + id)
+	seed(Global.terrain_seed + idx)
 	material.albedo_color = colours.pick_random()
 	self.set_surface_override_material(0, material)
 

@@ -30,13 +30,10 @@ func render_chunks(chunk_coord:Vector2i, load_radius:int = 4, prime_radius:int= 
 	
 	update_chunks.emit()
 
-var player_spawn = true
-
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Global.player_node:
 		var new_player_chunk_position = Vector2i(round(Global.player_node.global_position.x / Global.world_director.chunk_size.x), round(Global.player_node.global_position.z / Global.world_director.chunk_size.y))
-		if player_chunk_position != new_player_chunk_position and not player_spawn:
-			player_spawn = false
+		if player_chunk_position != new_player_chunk_position:
 			player_chunk_position = new_player_chunk_position
 			print('Moved into ', player_chunk_position)
 			render_chunks(player_chunk_position)

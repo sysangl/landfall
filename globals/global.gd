@@ -18,7 +18,7 @@ var player_node: Player
 var terrain_seed :int = "testing".hash()
 var structure_seed = 0
 var world_root: Node3D
-var world_director: WorldDirector
+var world_director: ThreadedWorldDirector
 var chunk_director: ChunkDirector
 
 ## Functions

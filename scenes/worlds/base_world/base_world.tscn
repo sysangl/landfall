@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://uml0mi6gekct" path="res://scenes/worlds/base_world/base_world.gd" id="1_62g2d"]
 [ext_resource type="Script" uid="uid://bks305vxr15bp" path="res://directors/directors.gd" id="1_bje7a"]
-[ext_resource type="Script" uid="uid://q07q0qatgt46" path="res://directors/world.gd" id="1_marky"]
+[ext_resource type="Script" uid="uid://csoiuc40obnd0" path="res://directors/world_threaded.gd" id="3_m0m00"]
 [ext_resource type="Script" uid="uid://bny4hbk4td6al" path="res://directors/player_spawn.gd" id="3_oikaf"]
 [ext_resource type="Script" uid="uid://dem1qqidf5me" path="res://directors/chunk.gd" id="5_62g2d"]
 [ext_resource type="Script" uid="uid://bqh62j50bii2d" path="res://directors/environment.gd" id="6_m0m00"]
@@ -22,9 +22,9 @@ script = ExtResource("1_62g2d")
 [node name="Directors" type="Node3D" parent="." unique_id=207601092]
 script = ExtResource("1_bje7a")
 
-[node name="WorldDirector" type="Node3D" parent="Directors" unique_id=1317630204]
-script = ExtResource("1_marky")
-metadata/_custom_type_script = "uid://q07q0qatgt46"
+[node name="WorldDirector" type="Node3D" parent="Directors" unique_id=654210994]
+script = ExtResource("3_m0m00")
+metadata/_custom_type_script = "uid://csoiuc40obnd0"
 
 [node name="PlayerSpawnDirector" type="Node3D" parent="Directors" unique_id=150818078]
 script = ExtResource("3_oikaf")
