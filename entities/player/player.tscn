@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b0724d80bp67i"]
 
 [ext_resource type="Script" uid="uid://ttq0tkcsbpav" path="res://entities/player/player.gd" id="1_symyc"]
+[ext_resource type="PackedScene" uid="uid://fikw80l0q6x5" path="res://entities/player/gui.tscn" id="2_bls4j"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_sglur"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_bls4j"]
 
@@ -10,6 +11,16 @@
 
 [sub_resource type="PrismMesh" id="PrismMesh_symyc"]
 size = Vector3(0.47, 0.7, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bls4j"]
+albedo_color = Color(1, 0.49803922, 0, 1)
+emission_enabled = true
+emission = Color(1, 0.0627451, 0, 1)
+emission_energy_multiplier = 3.32
+
+[sub_resource type="PrismMesh" id="PrismMesh_klosm"]
+material = SubResource("StandardMaterial3D_bls4j")
+size = Vector3(1, 1.35, 0.09)
 
 [sub_resource type="FogMaterial" id="FogMaterial_klosm"]
 density = -8.0
@@ -37,6 +48,7 @@ spring_length = 15.0
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/CameraArm" unique_id=1582319120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
+cull_mask = 1048063
 current = true
 
 [node name="Model" type="Node3D" parent="." unique_id=4308275]
@@ -45,38 +57,18 @@ current = true
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1, 0)
 mesh = SubResource("PrismMesh_symyc")
 
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Model" unique_id=1582024240]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 40, 0)
+layers = 512
+mesh = SubResource("PrismMesh_klosm")
+
 [node name="FogVolume" type="FogVolume" parent="." unique_id=1842622989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, 0)
 size = Vector3(100, 100, 100)
 shape = 2
 material = SubResource("FogMaterial_klosm")
 
-[node name="Control" type="Control" parent="." unique_id=2043243427]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-
-[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=1991969400]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 32
-
-[node name="ProgressBar" type="ProgressBar" parent="Control/MarginContainer" unique_id=109426843]
-custom_minimum_size = Vector2(256, 32)
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 8
+[node name="GUI" parent="." unique_id=283564835 instance=ExtResource("2_bls4j")]
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=514136897]
 script = ExtResource("2_sglur")

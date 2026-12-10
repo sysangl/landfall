@@ -36,7 +36,7 @@ func _ready() -> void:
 	label.text = "(" + str(coordinates[0]) + "," + str(coordinates[1]) + ")"
 	label.font_size = 32
 	Global.world_root.add_child(label)
-	label.position.y = 5
+	label.global_position = Vector3(coordinates.x * Global.world_director.chunk_side_length, 5, coordinates.y * Global.world_director.chunk_side_length)
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	
 	var material = StandardMaterial3D.new()
