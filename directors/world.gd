@@ -38,7 +38,7 @@ var coords_to_generate : Vector2i
 
 func _ready() -> void:
 	priority = 11
-	Global.world_director = self
+	#Global.world_director = self
 	
 	chunk_count = world_chunk_size.x * world_chunk_size.y
 	chunk_size = Vector2i(chunk_side_length, chunk_side_length)

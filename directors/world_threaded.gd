@@ -36,6 +36,7 @@ func run()->void:
 	height_noise.seed = Global.terrain_seed
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
 
+
 func _process(_delta:float)->void:
 	if not thread.is_alive() and chunk_queue.size() > 0:
 		if thread.is_started():
@@ -68,7 +69,7 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 	for i in range(vertex_count):
 		var vertex = vertices[i]
 		var height_value = height_noise.get_noise_2d(chunk_side_length*coords.x +vertex.x ,chunk_side_length*coords.y+ vertex.z)
-		vertex.y = clamp(height_value * height_scale, 0, height_scale)
+		vertex.y = height_value * height_scale
 		vertices[i] = vertex
 	
 	array_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh_data)

@@ -23,6 +23,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_klosm")
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1862250237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="CameraArm" type="SpringArm3D" parent="CameraPivot" unique_id=13025594]
 transform = Transform3D(1, 0, 0, 0, 0.83641726, 0.5480932, 0, -0.5480932, 0.83641726, 0, 0, 0)
@@ -44,3 +45,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, 0)
 size = Vector3(100, 100, 100)
 shape = 2
 material = SubResource("FogMaterial_klosm")
+
+[node name="Control" type="Control" parent="." unique_id=2043243427]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=1991969400]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="ProgressBar" type="ProgressBar" parent="Control/MarginContainer" unique_id=109426843]
+custom_minimum_size = Vector2(256, 32)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
