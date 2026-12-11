@@ -12,7 +12,7 @@ extends CharacterBody3D
 @export var move_speed := 15.0
 @export var acceleration := 15.0
 @export var stopping_speed := 40.0
-@export var rotation_speed := 4.0
+@export var rotation_speed := 5.0
 
 @onready var _last_input_direction := global_basis.z
 
@@ -22,28 +22,29 @@ var _camera_input_direction:= Vector2.ZERO
 
 var mouse_sensitivity = 0.1
 
+var _previous_mouse_position
+
 func _ready() -> void:
 	Global.player_node = self
 	Global.player_loaded.emit()
 
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	Global.update_view_mode(Global.ViewModes.NORMAL)
+	#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	#Global.update_view_mode(Global.ViewModes.NORMAL)
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("interact_mode"):
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-			Global.update_view_mode(Global.ViewModes.INTERACT)
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		else: 
-			Global.update_view_mode(Global.ViewModes.NORMAL)
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
 	if Input.is_action_just_pressed("zoom_in"):
 		#_camera.position.z = clampf(_camera.position.z - 0.4, 4.0, 36.0)
 		$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z - 0.4, 4.0, 36.0)
 	elif Input.is_action_just_pressed("zoom_out"):
 		#_camera.position.z = clampf(_camera.position.z + 0.4, 4.0, 36.0)
 		$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z + 0.4, 4.0, 36.0)
+
+	if Input.is_action_just_pressed("rotate_camera"):
+		_previous_mouse_position = get_viewport().get_mouse_position()
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if Input.is_action_just_released("rotate_camera"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		Input.warp_mouse(_previous_mouse_position)
 
 func _unhandled_input(event: InputEvent) -> void:
 	var player_is_using_mouse := (

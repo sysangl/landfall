@@ -188,3 +188,6 @@ structure_to_build = ExtResource("7_qiwj3")
 
 [node name="Marker3D" type="Marker3D" parent="Interact" unique_id=1738306689]
 top_level = true
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=621326155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2036568, 0)
