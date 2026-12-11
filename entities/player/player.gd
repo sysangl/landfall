@@ -6,6 +6,7 @@ signal updated_view_mode(mode:VIEW_MODES)
 enum VIEW_MODES {
 	NORMAL,
 	INTERACT,
+	BUILD,
 	MAP
 }
 
@@ -32,6 +33,9 @@ var mouse_sensitivity = 0.1
 func _ready() -> void:
 	Global.player_node = self
 	Global.player_loaded.emit()
+
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	updated_view_mode.emit(VIEW_MODES.NORMAL)
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact_mode"):

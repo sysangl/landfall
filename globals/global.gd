@@ -21,6 +21,14 @@ var world_root: Node3D
 var world_director: ThreadedWorldDirector
 var chunk_director: ChunkDirector
 
+## Gameplay
+enum FACTIONS {
+	PLAYER,
+	ENEMY_FACTION_1,
+	ENEMY_FACTION_2
+}
+
+
 ## Functions
 
 func chunk_idx_to_chunk_coord(idx:int)->Vector2i:
@@ -82,4 +90,23 @@ func global_to_chunk_coord(coord:Vector3)->Vector2i:
 	var cx = int(coord.x / Global.world_director.chunk_side_length)
 	var cy = int(coord.z / Global.world_director.chunk_side_length)
 	return Vector2i(cx,cy)
+	
+
+func get_selected_coords():
+	if get_viewport().gui_get_hovered_control() or not player_node:
+		return null
+	
+	var mouse_pos = get_viewport().get_mouse_position()
+	var from = player_node._camera.project_ray_origin(mouse_pos)
+	var to = from + player_node._camera.project_ray_normal(mouse_pos) * 1000
+	
+	var space_state = player_node.get_world_3d().direct_space_state
+	var query = PhysicsRayQueryParameters3D.create(from, to)
+	var collision = space_state.intersect_ray(query)
+	if collision:
+		var cx = int(snappedf(collision.position.x,0.5) * 2)
+		var cz = int(snappedf(collision.position.z,0.5) * 2)
+		return Vector3i(cx, 0, cz)
+	else:
+		return null
 	

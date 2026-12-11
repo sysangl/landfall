@@ -5,7 +5,7 @@ extends Director
 class_name ThreadedWorldDirector
 
 
-@export var height_scale: float = 10
+@export var height_scale: float = 5
 
 @export var chunk_side_length: int = 100
 var chunk_size: Vector2i
@@ -91,4 +91,4 @@ func chunk_generation_finished(chunk:Chunk):
 
 func get_height_at_coordinate(x:float, z:float) -> float:
 	var height_value = height_noise.get_noise_2d(x,z)
-	return clamp(height_value * height_scale, height_scale*0.5, height_scale + 1)
+	return height_value * height_scale

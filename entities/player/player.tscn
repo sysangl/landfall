@@ -73,6 +73,7 @@ material = SubResource("FogMaterial_klosm")
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=514136897]
 script = ExtResource("2_sglur")
+free_on_kill = false
 metadata/_custom_type_script = "uid://c17h6qqplocbk"
 
 [node name="HitboxComponent" type="Area3D" parent="." unique_id=810687925 node_paths=PackedStringArray("health_component")]

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://ba65kyom8y4bh"]
+
+[ext_resource type="Script" uid="uid://kvjnvidvtyh3" path="res://structures/structure.gd" id="1_iq182"]
+[ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_0c5ja"]
+[ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_g8mll"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0c5ja"]
+size = Vector3(0.5, 1, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+size = Vector3(0.5, 0.5, 0.25)
+
+[node name="WallBasic" type="MeshInstance3D" unique_id=1625901911 node_paths=PackedStringArray("health_component", "hitbox_component")]
+mesh = SubResource("BoxMesh_0c5ja")
+script = ExtResource("1_iq182")
+health_component = NodePath("HealthComponent")
+hitbox_component = NodePath("HitboxComponent")
+metadata/_custom_type_script = "uid://kvjnvidvtyh3"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=952484138]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1783593334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_klosm")
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=1968942312]
+script = ExtResource("2_0c5ja")
+max_health = 50.0
+metadata/_custom_type_script = "uid://c17h6qqplocbk"
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=2023127036 node_paths=PackedStringArray("health_component")]
+script = ExtResource("3_g8mll")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://b7pv018jrri6x"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=66195586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_klosm")
