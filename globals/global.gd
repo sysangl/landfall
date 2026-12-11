@@ -7,7 +7,21 @@ var directors: Directors
 var objectives_target:int = -1
 var objectives_current:int = 0
 
+enum ViewModes {
+	NORMAL,
+	INTERACT,
+	BUILD,
+	PAUSE_MENU,
+	MAP
+}
 
+signal updated_view_modes(mode: ViewModes)
+
+var previous_mouse_mode : Input.MouseMode
+func update_view_mode(mode: ViewModes):
+	previous_mouse_mode = Input.mouse_mode
+	#if mode != ViewModes.PAUSE_MENU:
+	updated_view_modes.emit(mode)
 
 ## Player vars
 signal player_loaded

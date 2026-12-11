@@ -9,7 +9,7 @@ var player: Player
 var build:= false
 
 func _ready() -> void:
-	get_parent().connect('updated_view_mode',_view_mode_changed)
+	Global.connect('updated_view_modes',_view_mode_changed)
 	interact_timer.autostart = false
 	interact_timer.one_shot = false
 	interact_timer.wait_time = 0.01
@@ -17,16 +17,20 @@ func _ready() -> void:
 	add_child(interact_timer)
 	player = self.get_parent()
 
-func _view_mode_changed(mode:Player.VIEW_MODES):
-	if mode == Player.VIEW_MODES.INTERACT:
+func _view_mode_changed(mode:Global.ViewModes):
+	if mode == Global.ViewModes.INTERACT:
 		active = true
 		build = false
 		print('interact mode')
-	elif mode == Player.VIEW_MODES.BUILD:
+	elif mode == Global.ViewModes.BUILD:
 		active = true
 		build = true
 		print('build mode')
+	elif mode == Global.ViewModes.PAUSE_MENU:
+		# only set to false, don't exit out
+		active = false
 	else:
+		# exit out
 		#interact_timer.stop()
 		active = false
 
@@ -48,7 +52,7 @@ func _handle_click():
 	
 func _toggle_build_mode():
 	if build:
-		player.updated_view_mode.emit(Player.VIEW_MODES.INTERACT)
+		Global.update_view_mode(Global.ViewModes.INTERACT)
 	else:
-		player.updated_view_mode.emit(Player.VIEW_MODES.BUILD)
+		Global.update_view_mode(Global.ViewModes.BUILD)
 	

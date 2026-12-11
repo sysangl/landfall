@@ -1,14 +1,6 @@
 class_name Player
 extends CharacterBody3D
 
-signal updated_view_mode(mode:VIEW_MODES)
-
-enum VIEW_MODES {
-	NORMAL,
-	INTERACT,
-	BUILD,
-	MAP
-}
 
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _camera: Camera3D = $CameraPivot/CameraArm/Camera3D
@@ -35,16 +27,16 @@ func _ready() -> void:
 	Global.player_loaded.emit()
 
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	updated_view_mode.emit(VIEW_MODES.NORMAL)
+	Global.update_view_mode(Global.ViewModes.NORMAL)
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact_mode"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			Global.update_view_mode(Global.ViewModes.INTERACT)
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-			updated_view_mode.emit(VIEW_MODES.INTERACT)
 		else: 
+			Global.update_view_mode(Global.ViewModes.NORMAL)
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-			updated_view_mode.emit(VIEW_MODES.NORMAL)
 
 	if Input.is_action_just_pressed("zoom_in"):
 		#_camera.position.z = clampf(_camera.position.z - 0.4, 4.0, 36.0)

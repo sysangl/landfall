@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://fikw80l0q6x5"]
+
+[ext_resource type="Script" uid="uid://dbu4m7ehm7jg7" path="res://entities/player/ui.gd" id="1_8svfj"]
+[ext_resource type="Script" uid="uid://v5dfso0jvl15" path="res://entities/player/minimap_camera.gd" id="1_oeqfp"]
+
+[node name="UI" type="Control" unique_id=283564835 node_paths=PackedStringArray("pause_menu")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_8svfj")
+pause_menu = NodePath("PauseMenu")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2026935466]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer" unique_id=1667096220]
+custom_minimum_size = Vector2(256, 32)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MarginContainer" unique_id=25077015]
+custom_minimum_size = Vector2(256, 192)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+focus_mode = 0
+
+[node name="SubViewport" type="SubViewport" parent="MarginContainer/SubViewportContainer" unique_id=970438226]
+handle_input_locally = false
+size = Vector2i(256, 192)
+size_2d_override = Vector2i(128, 96)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="MarginContainer/SubViewportContainer/SubViewport" unique_id=758122953]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 70, 0)
+projection = 1
+size = 15.0
+script = ExtResource("1_oeqfp")
+
+[node name="PauseMenu" type="ColorRect" parent="." unique_id=1769061678]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6627451)
+
+[node name="CenterContainer" type="CenterContainer" parent="PauseMenu" unique_id=2034496509]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/CenterContainer" unique_id=1019531487]
+layout_mode = 2
+
+[node name="Continue" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=1066840943]
+layout_mode = 2
+text = "Continue"
+
+[node name="Settings" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=265417348]
+layout_mode = 2
+text = "Settings"
+
+[node name="Database" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=533184696]
+layout_mode = 2
+text = "Database"
+
+[node name="SaveGame" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=1234988854]
+layout_mode = 2
+text = "Save Game"
+
+[node name="MainMenu" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=90404015]
+layout_mode = 2
+text = "Exit to Main Menu"
+
+[node name="Desktop" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=673397677]
+layout_mode = 2
+text = "Exit to Desktop"
