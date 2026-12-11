@@ -10,6 +10,10 @@ var player: Player
 
 var build:= false
 
+const CW_90 = PI/2
+const ACW_90 = -CW_90
+
+
 @export var structure_to_build : PackedScene
 var stb
 
@@ -39,21 +43,24 @@ func _process(_delta: float) -> void:
 		var coords = Global.get_selected_coords()
 		if coords:
 			marker.global_position=coords
+		
+		if Input.is_action_just_pressed("build_rotate_acw"):
+			marker.rotate_y(ACW_90)
+		if Input.is_action_just_pressed("build_rotate_cw"):
+			marker.rotate_y(CW_90)
 	
 func _handle_click():
 	if build:
 		var structure = structure_to_build.instantiate()
 		Global.world_root.add_child(structure)
-		structure.global_position = marker.global_position
+		structure.global_transform = marker.global_transform
 	
 func _toggle_build_mode():
 	if build:
-		print('enter build')
 		Global.update_view_mode(Global.ViewModes.NORMAL)
 		marker.hide()
 		build = false
 	else:
-		print('exit build')
 		Global.update_view_mode(Global.ViewModes.BUILD)
 		marker.show()
 		build = true

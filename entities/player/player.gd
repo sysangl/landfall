@@ -30,12 +30,13 @@ func _ready() -> void:
 	#Global.update_view_mode(Global.ViewModes.NORMAL)
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("zoom_in"):
-		#_camera.position.z = clampf(_camera.position.z - 0.4, 4.0, 36.0)
-		$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z - 0.4, 4.0, 36.0)
-	elif Input.is_action_just_pressed("zoom_out"):
-		#_camera.position.z = clampf(_camera.position.z + 0.4, 4.0, 36.0)
-		$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z + 0.4, 4.0, 36.0)
+	if Global.current_view_mode == Global.ViewModes.NORMAL:
+		if Input.is_action_just_pressed("zoom_in"):
+			#_camera.position.z = clampf(_camera.position.z - 0.4, 4.0, 36.0)
+			$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z - 0.4, 4.0, 36.0)
+		elif Input.is_action_just_pressed("zoom_out"):
+			#_camera.position.z = clampf(_camera.position.z + 0.4, 4.0, 36.0)
+			$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z + 0.4, 4.0, 36.0)
 
 
 
