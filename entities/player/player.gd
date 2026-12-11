@@ -33,10 +33,10 @@ func _process(delta: float) -> void:
 	if Global.current_view_mode == Global.ViewModes.NORMAL:
 		if Input.is_action_just_pressed("zoom_in"):
 			#_camera.position.z = clampf(_camera.position.z - 0.4, 4.0, 36.0)
-			$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z - 0.4, 4.0, 36.0)
+			$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z - 0.5, 5.0, 20.0)
 		elif Input.is_action_just_pressed("zoom_out"):
 			#_camera.position.z = clampf(_camera.position.z + 0.4, 4.0, 36.0)
-			$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z + 0.4, 4.0, 36.0)
+			$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z + 0.5, 5.0, 20.0)
 
 
 
@@ -52,7 +52,7 @@ func _physics_process(delta: float) -> void:
 
 	_camera_pivot.rotation.y += _camera_input_direction.x * delta
 	_camera_pivot.rotation.x += _camera_input_direction.y * delta
-	_camera_pivot.rotation.x = clamp(_camera_pivot.rotation.x, PI/(-5.5), 0.1)
+	_camera_pivot.rotation.x = clamp(_camera_pivot.rotation.x, PI/(-5.5), 0)
 	
 	_camera_input_direction = Vector2.ZERO
 	
