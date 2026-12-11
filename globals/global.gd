@@ -25,6 +25,8 @@ func update_view_mode(mode: ViewModes):
 	current_view_mode = mode
 	updated_view_modes.emit(mode)
 
+var previous_mouse_position: Vector2 = Vector2.ZERO
+
 ## Player vars
 signal player_loaded
 var player_node: Player
@@ -112,7 +114,11 @@ func get_selected_coords():
 	if get_viewport().gui_get_hovered_control() or not player_node:
 		return null
 	
-	var mouse_pos = get_viewport().get_mouse_position()
+	var mouse_pos: Vector2
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		mouse_pos = previous_mouse_position
+	else:
+		mouse_pos = get_viewport().get_mouse_position()
 	var from = player_node._camera.project_ray_origin(mouse_pos)
 	var to = from + player_node._camera.project_ray_normal(mouse_pos) * 1000
 	

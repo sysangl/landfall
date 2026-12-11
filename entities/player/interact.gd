@@ -23,7 +23,7 @@ func _ready() -> void:
 	stb = structure_to_build.instantiate()
 	stb.hologram = true
 	marker.add_child(stb)
-	stb.hide()
+	marker.hide()
 
 func _interaction_check():
 	var coords = Global.get_selected_coords()
@@ -48,9 +48,13 @@ func _handle_click():
 	
 func _toggle_build_mode():
 	if build:
+		print('enter build')
 		Global.update_view_mode(Global.ViewModes.NORMAL)
 		marker.hide()
+		build = false
 	else:
+		print('exit build')
 		Global.update_view_mode(Global.ViewModes.BUILD)
 		marker.show()
+		build = true
 	

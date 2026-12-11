@@ -41,7 +41,7 @@ func _ready() -> void:
 	
 	var material = StandardMaterial3D.new()
 	seed(Global.terrain_seed + idx)
-	material.albedo_color = colours.pick_random()
+	material.albedo_color = Color.DARK_OLIVE_GREEN
 	self.set_surface_override_material(0, material)
 
 	

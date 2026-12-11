@@ -29,8 +29,22 @@ size = Vector3(1, 1.35, 0.09)
 density = -8.0
 edge_fade = 0.18660618
 
+[sub_resource type="Gradient" id="Gradient_qiwj3"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.50517243, 0.67068964)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qiwj3"]
+gradient = SubResource("Gradient_qiwj3")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+metadata/_snap_enabled = true
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(1, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_klosm"]
+size = Vector3(0.19, 0.17, 0.685)
 
 [node name="Player" type="CharacterBody3D" unique_id=169714778]
 collision_layer = 2
@@ -71,7 +85,7 @@ size = Vector3(100, 100, 100)
 shape = 2
 material = SubResource("FogMaterial_klosm")
 
-[node name="GUI" type="Control" parent="." unique_id=283564835 node_paths=PackedStringArray("pause_menu", "_player")]
+[node name="GUI" type="Control" parent="." unique_id=283564835 node_paths=PackedStringArray("pause_menu", "_player", "cursor")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -82,6 +96,7 @@ mouse_filter = 2
 script = ExtResource("2_8fjmc")
 pause_menu = NodePath("PauseMenu")
 _player = NodePath("..")
+cursor = NodePath("Cursor")
 
 [node name="MarginContainer" type="MarginContainer" parent="GUI" unique_id=2026935466]
 layout_mode = 1
@@ -167,6 +182,16 @@ text = "Exit to Main Menu"
 layout_mode = 2
 text = "Exit to Desktop"
 
+[node name="Cursor" type="TextureRect" parent="GUI" unique_id=1887675051]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.5, -0.5)
+texture = SubResource("GradientTexture2D_qiwj3")
+
 [node name="HealthComponent" type="Node3D" parent="." unique_id=514136897]
 script = ExtResource("2_sglur")
 free_on_kill = false
@@ -189,5 +214,9 @@ structure_to_build = ExtResource("7_qiwj3")
 [node name="Marker3D" type="Marker3D" parent="Interact" unique_id=1738306689]
 top_level = true
 
-[node name="Marker3D" type="Marker3D" parent="." unique_id=621326155]
+[node name="Attack" type="Marker3D" parent="." unique_id=621326155]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2036568, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Attack" unique_id=1398235363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24203753)
+mesh = SubResource("BoxMesh_klosm")
