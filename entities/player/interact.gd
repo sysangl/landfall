@@ -1,12 +1,17 @@
 extends Node3D
 
 @export var _camera: Camera3D
+@export var marker: Marker3D
+
 
 var interact_timer := Timer.new()
 var active := false
 var player: Player
 
 var build:= false
+
+@export var structure_to_build : PackedScene
+var stb
 
 func _ready() -> void:
 	Global.connect('updated_view_modes',_view_mode_changed)
@@ -16,6 +21,10 @@ func _ready() -> void:
 	interact_timer.connect('timeout', _interaction_check)
 	add_child(interact_timer)
 	player = self.get_parent()
+	stb = structure_to_build.instantiate()
+	stb.hologram = true
+	marker.add_child(stb)
+	stb.hide()
 
 func _view_mode_changed(mode:Global.ViewModes):
 	if mode == Global.ViewModes.INTERACT:
@@ -45,14 +54,22 @@ func _process(delta: float) -> void:
 			_toggle_build_mode()
 		if Input.is_action_just_pressed('left_click'):
 			_handle_click()
+		if build:
+			var coords = Global.get_selected_coords()
+			if coords:
+				marker.global_position=coords
 	
 func _handle_click():
-	print(Global.get_selected_coords())
-
+	if build:
+		var structure = structure_to_build.instantiate()
+		Global.world_root.add_child(structure)
+		structure.global_position = marker.global_position
 	
 func _toggle_build_mode():
 	if build:
 		Global.update_view_mode(Global.ViewModes.INTERACT)
+		marker.hide()
 	else:
 		Global.update_view_mode(Global.ViewModes.BUILD)
+		marker.show()
 	

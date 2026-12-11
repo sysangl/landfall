@@ -115,12 +115,12 @@ func get_selected_coords():
 	var to = from + player_node._camera.project_ray_normal(mouse_pos) * 1000
 	
 	var space_state = player_node.get_world_3d().direct_space_state
-	var query = PhysicsRayQueryParameters3D.create(from, to)
+	var query = PhysicsRayQueryParameters3D.create(from, to,1)
 	var collision = space_state.intersect_ray(query)
 	if collision:
-		var cx = int(snappedf(collision.position.x,0.5) * 2)
-		var cz = int(snappedf(collision.position.z,0.5) * 2)
-		return Vector3i(cx, 0, cz)
+		#var cx = snappedi(collision.position.x,1)
+		#var cz = snappedi(collision.position.z,1)
+		return snapped(Vector3i(collision.position.x, 0, collision.position.z),Vector3i(1,1,1))
 	else:
 		return null
 	

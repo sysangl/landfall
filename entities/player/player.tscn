@@ -6,13 +6,14 @@
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_bls4j"]
 [ext_resource type="Script" uid="uid://v5dfso0jvl15" path="res://entities/player/minimap_camera.gd" id="3_qiwj3"]
 [ext_resource type="Script" uid="uid://baf0k7lsjxdcq" path="res://entities/player/interact.gd" id="5_fkugw"]
+[ext_resource type="PackedScene" uid="uid://ba65kyom8y4bh" path="res://structures/structural/wall_basic.tscn" id="7_qiwj3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_klosm"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_abrql"]
 
-[sub_resource type="PrismMesh" id="PrismMesh_symyc"]
-size = Vector3(0.47, 0.7, 2)
+[sub_resource type="BoxMesh" id="BoxMesh_qiwj3"]
+size = Vector3(1, 1, 0.42871094)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bls4j"]
 albedo_color = Color(1, 0.49803922, 0, 1)
@@ -56,8 +57,8 @@ current = true
 [node name="Model" type="Node3D" parent="." unique_id=4308275]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Model" unique_id=1745010540]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1, 0)
-mesh = SubResource("PrismMesh_symyc")
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.6142044, 1.2485919e-08)
+mesh = SubResource("BoxMesh_qiwj3")
 
 [node name="MinimapPointer" type="MeshInstance3D" parent="Model" unique_id=1582024240]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 40, 0)
@@ -180,5 +181,10 @@ metadata/_custom_type_script = "uid://b7pv018jrri6x"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_klosm")
 
-[node name="Interact" type="Node3D" parent="." unique_id=1464948222]
+[node name="Interact" type="Node3D" parent="." unique_id=1464948222 node_paths=PackedStringArray("marker")]
 script = ExtResource("5_fkugw")
+marker = NodePath("Marker3D")
+structure_to_build = ExtResource("7_qiwj3")
+
+[node name="Marker3D" type="Marker3D" parent="Interact" unique_id=1738306689]
+top_level = true

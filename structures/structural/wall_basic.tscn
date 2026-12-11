@@ -5,10 +5,10 @@
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_g8mll"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0c5ja"]
-size = Vector3(0.5, 1, 0.25)
+size = Vector3(1, 2, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
-size = Vector3(0.5, 0.5, 0.25)
+size = Vector3(1, 1, 0.5)
 
 [node name="WallBasic" type="MeshInstance3D" unique_id=1625901911 node_paths=PackedStringArray("health_component", "hitbox_component")]
 mesh = SubResource("BoxMesh_0c5ja")
@@ -18,9 +18,11 @@ hitbox_component = NodePath("HitboxComponent")
 metadata/_custom_type_script = "uid://kvjnvidvtyh3"
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=952484138]
+collision_layer = 8
+collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1783593334]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_klosm")
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=1968942312]
@@ -34,5 +36,5 @@ health_component = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://b7pv018jrri6x"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=66195586]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_klosm")
