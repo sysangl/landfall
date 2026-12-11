@@ -1,10 +1,17 @@
 [gd_resource type="Environment" format=3 uid="uid://0sb2o5p2fls4"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_e18rm"]
+
+[sub_resource type="Sky" id="Sky_db6mk"]
+sky_material = SubResource("ProceduralSkyMaterial_e18rm")
+
 [resource]
-background_mode = 1
+background_mode = 2
 background_color = Color(0.7641762, 0.91535425, 0.9652749, 1)
-fog_enabled = true
-fog_height = -206.01
-fog_height_density = -16.0
+sky = SubResource("Sky_db6mk")
+fog_mode = 1
+fog_density = 1.0
+fog_sky_affect = 0.0
+volumetric_fog_enabled = true
 volumetric_fog_density = 1.0
-volumetric_fog_albedo = Color(0.6279267, 0.6279267, 0.6279267, 1)
+volumetric_fog_sky_affect = 0.0
