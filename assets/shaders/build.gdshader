@@ -16,6 +16,6 @@ void fragment() {
 	float threshold = smoothstep(noise_texture.x-dissolve_size_step, noise_texture.x, dissolve_value);
 	float border = smoothstep(noise_texture.x, noise_texture.x+dissolve_size_step, dissolve_value);
 	
-	ALPHA *= threshold;
+	ALPHA = main_texture.a * threshold;
 	ALBEDO = mix(dissolve_colour.rgb, main_texture.rgb, border);
 }

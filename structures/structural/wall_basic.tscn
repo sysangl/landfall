@@ -14,6 +14,8 @@ size = Vector3(1, 2, 0.5)
 noise = SubResource("FastNoiseLite_jf8t4")
 
 [sub_resource type="Gradient" id="Gradient_g8mll"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 1, 1, 0.45490196)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_g8mll"]
 gradient = SubResource("Gradient_g8mll")
@@ -21,12 +23,12 @@ gradient = SubResource("Gradient_g8mll")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qiwj3"]
 render_priority = 0
 shader = ExtResource("1_g8mll")
-shader_parameter/albedo = Color(0.8924462, 0.8924463, 0.8924462, 1)
+shader_parameter/albedo = Color(0, 1, 0.6313726, 1)
 shader_parameter/texture_albedo = SubResource("GradientTexture1D_g8mll")
 shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_4xkdp")
-shader_parameter/dissolve_value = 1.0
-shader_parameter/dissolve_size = 0.0
-shader_parameter/dissolve_colour = Color(0, 0, 0, 1)
+shader_parameter/dissolve_value = 0.506000024035
+shader_parameter/dissolve_size = 0.0999999977648
+shader_parameter/dissolve_colour = Color(1, 0.42380294, 0.21173194, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(1, 1, 0.5)
