@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://baf0k7lsjxdcq" path="res://entities/player/interact.gd" id="5_fkugw"]
 [ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="7_26q78"]
 [ext_resource type="PackedScene" uid="uid://ba65kyom8y4bh" path="res://structures/structural/wall_basic.tscn" id="7_qiwj3"]
+[ext_resource type="Script" uid="uid://del2pjlymsyqs" path="res://entities/player/attack_origin.gd" id="9_bectd"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_klosm"]
 
@@ -209,19 +210,28 @@ metadata/_custom_type_script = "uid://b7pv018jrri6x"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_klosm")
 
-[node name="Interact" type="Node3D" parent="." unique_id=1464948222 node_paths=PackedStringArray("marker", "attack")]
+[node name="Interact" type="Node3D" parent="." unique_id=1464948222 node_paths=PackedStringArray("marker")]
 script = ExtResource("5_fkugw")
 marker = NodePath("Marker3D")
-attack = NodePath("Attack")
-bullet = ExtResource("7_26q78")
 structure_to_build = ExtResource("7_qiwj3")
 
 [node name="Marker3D" type="Marker3D" parent="Interact" unique_id=1738306689]
 top_level = true
 
 [node name="Attack" type="Marker3D" parent="Interact" unique_id=621326155]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2036568, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 1.204, 0)
+script = ExtResource("9_bectd")
+bullet = ExtResource("7_26q78")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Interact/Attack" unique_id=1398235363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24203753)
+mesh = SubResource("BoxMesh_klosm")
+
+[node name="Attack2" type="Marker3D" parent="Interact" unique_id=1849186007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 1.204, 0)
+script = ExtResource("9_bectd")
+bullet = ExtResource("7_26q78")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interact/Attack2" unique_id=417966891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24203753)
 mesh = SubResource("BoxMesh_klosm")

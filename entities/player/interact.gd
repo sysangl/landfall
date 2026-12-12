@@ -2,9 +2,8 @@ extends Node3D
 
 @export var _camera: Camera3D
 @export var marker: Marker3D
-@export var attack: Marker3D
+signal attack
 
-@export var bullet: PackedScene
 
 var interact_timer := Timer.new()
 var active := false
@@ -50,11 +49,6 @@ func _process(_delta: float) -> void:
 			marker.rotate_y(ACW_90)
 		if Input.is_action_just_pressed("build_rotate_cw"):
 			marker.rotate_y(CW_90)
-	else:
-		var coords = Global.get_selected_world_coords()
-		if coords:
-			coords.y = attack.global_position.y
-			attack.look_at(coords, Vector3.UP, true)
 	
 func _handle_click():
 	if build:
@@ -62,10 +56,8 @@ func _handle_click():
 		Global.world_root.add_child(structure)
 		structure.global_transform = marker.global_transform
 	else:
-		var b = bullet.instantiate()
-		Global.world_root.add_child(b)
-		b.transform = attack.global_transform
-	
+		attack.emit()
+
 func _toggle_build_mode():
 	if build:
 		Global.update_view_mode(Global.ViewModes.NORMAL)
