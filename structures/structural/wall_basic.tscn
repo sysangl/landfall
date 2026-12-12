@@ -10,6 +10,9 @@ size = Vector3(1, 1, 0.5)
 [sub_resource type="BoxMesh" id="BoxMesh_0c5ja"]
 size = Vector3(1, 1, 0.5)
 
+[sub_resource type="FogMaterial" id="FogMaterial_klosm"]
+density = -8.0
+
 [node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("health_component", "hitbox_component")]
 collision_layer = 8
 collision_mask = 0
@@ -39,3 +42,7 @@ metadata/_custom_type_script = "uid://b7pv018jrri6x"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=66195586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_klosm")
+
+[node name="FogVolume" type="FogVolume" parent="." unique_id=593971706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material = SubResource("FogMaterial_klosm")

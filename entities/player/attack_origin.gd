@@ -3,8 +3,19 @@ extends Marker3D
 
 @export var bullet: PackedScene
 
+@export_range(1,20,1) var burst:int = 1
+@export_range(0.0, 1.0,0.01) var burst_wait: float = 0.1
+
+@export var cooldown: float = 1.5
+
+var cooldown_timer := Timer.new()
+
 func _ready():
 	get_parent().connect('attack', _attack)
+	cooldown_timer.wait_time = cooldown
+	cooldown_timer.autostart = false
+	cooldown_timer.one_shot = true
+	add_child(cooldown_timer)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -14,6 +25,10 @@ func _process(_delta: float) -> void:
 		look_at(coords, Vector3.UP, true)
 
 func _attack():
-	var b = bullet.instantiate()
-	Global.world_root.add_child(b)
-	b.transform = global_transform
+	if cooldown_timer.time_left == 0.0:
+		for i in range(burst):
+			var b = bullet.instantiate()
+			Global.world_root.add_child(b)
+			b.transform = global_transform
+			cooldown_timer.start()
+			await get_tree().create_timer(burst_wait).timeout

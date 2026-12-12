@@ -38,7 +38,7 @@ func _interaction_check():
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed('build_mode'):
 		_toggle_build_mode()
-	if Input.is_action_just_pressed('left_click'):
+	if Input.is_action_pressed('left_click'):
 		_handle_click()
 	if build:
 		var coords = Global.get_selected_coords()
@@ -51,7 +51,7 @@ func _process(_delta: float) -> void:
 			marker.rotate_y(CW_90)
 	
 func _handle_click():
-	if build:
+	if build and Input.is_action_just_pressed("left_click"):
 		var structure = structure_to_build.instantiate()
 		Global.world_root.add_child(structure)
 		structure.global_transform = marker.global_transform

@@ -10,7 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://ba65kyom8y4bh" path="res://structures/structural/wall_basic.tscn" id="7_qiwj3"]
 [ext_resource type="Script" uid="uid://del2pjlymsyqs" path="res://entities/player/attack_origin.gd" id="9_bectd"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_klosm"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_bectd"]
+radius = 0.7271378
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_abrql"]
 
@@ -43,7 +44,7 @@ fill_from = Vector2(0.5, 0.5)
 metadata/_snap_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
-size = Vector3(1, 2, 1)
+size = Vector3(1, 0.6269531, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_klosm"]
 size = Vector3(0.19, 0.17, 0.685)
@@ -54,8 +55,8 @@ collision_mask = 13
 script = ExtResource("1_symyc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=978085086]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CapsuleShape3D_klosm")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6862491, 0)
+shape = SubResource("SphereShape3D_bectd")
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1862250237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -73,7 +74,7 @@ current = true
 [node name="Model" type="Node3D" parent="." unique_id=4308275]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Model" unique_id=1745010540]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.6142044, 1.2485919e-08)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.21498775, 1.2485919e-08)
 mesh = SubResource("BoxMesh_qiwj3")
 
 [node name="MinimapPointer" type="MeshInstance3D" parent="Model" unique_id=1582024240]
@@ -207,7 +208,7 @@ health_component = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://b7pv018jrri6x"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=526475364]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20926821, 0)
 shape = SubResource("BoxShape3D_klosm")
 
 [node name="Interact" type="Node3D" parent="." unique_id=1464948222 node_paths=PackedStringArray("marker")]
@@ -219,18 +220,20 @@ structure_to_build = ExtResource("7_qiwj3")
 top_level = true
 
 [node name="Attack" type="Marker3D" parent="Interact" unique_id=621326155]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 1.204, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.5460701, 0)
 script = ExtResource("9_bectd")
 bullet = ExtResource("7_26q78")
+cooldown = 0.05
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Interact/Attack" unique_id=1398235363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24203753)
 mesh = SubResource("BoxMesh_klosm")
 
 [node name="Attack2" type="Marker3D" parent="Interact" unique_id=1849186007]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 1.204, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.5460701, 0)
 script = ExtResource("9_bectd")
 bullet = ExtResource("7_26q78")
+cooldown = 0.05
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Interact/Attack2" unique_id=417966891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24203753)
