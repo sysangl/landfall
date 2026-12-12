@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://blt8mfmhxdadm"]
+
+[ext_resource type="Script" uid="uid://kvjnvidvtyh3" path="res://structures/structure.gd" id="1_jr7do"]
+[ext_resource type="Shader" uid="uid://c2p10b8n5u8pu" path="res://assets/shaders/build.gdshader" id="2_04klc"]
+[ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="3_0utuf"]
+[ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="4_j8hhg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jr7do"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_04klc"]
+noise = SubResource("FastNoiseLite_jr7do")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0utuf"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_04klc")
+shader_parameter/albedo = Color(0, 0, 0, 1)
+shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_04klc")
+shader_parameter/dissolve_value = 1.0
+shader_parameter/dissolve_size = 0.0499999988824
+shader_parameter/dissolve_colour = Color(0, 0.7052353, 0.7507937, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j8hhg"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_0utuf")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+size = Vector3(1, 1, 0.5)
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("health_component", "hitbox_component", "mesh")]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_jr7do")
+health_component = NodePath("HealthComponent")
+hitbox_component = NodePath("HitboxComponent")
+mesh = NodePath("MeshInstance3D")
+metadata/_custom_type_script = "uid://kvjnvidvtyh3"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783593334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_jr7do")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1420073514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_j8hhg")
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=1968942312]
+script = ExtResource("3_0utuf")
+max_health = 50.0
+metadata/_custom_type_script = "uid://c17h6qqplocbk"
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=2023127036 node_paths=PackedStringArray("health_component")]
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("4_j8hhg")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://b7pv018jrri6x"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=66195586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_klosm")

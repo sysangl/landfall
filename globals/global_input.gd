@@ -15,9 +15,7 @@ var show_cursor
 func _process(_delta:float)->void:
 	var hovering_control = get_viewport().gui_get_hovered_control() != null
 	
-	if Input.is_action_just_pressed("escape"):
-		toggle_pause_menu.emit()
-		
+	## Universal actions
 	if Input.is_action_just_pressed("rotate_camera"):
 		Global.previous_mouse_position = get_window().get_mouse_position()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -27,6 +25,10 @@ func _process(_delta:float)->void:
 		Input.warp_mouse(Global.previous_mouse_position)
 		show_cursor = true
 	
+
+	## View Mode toggles
+	if Input.is_action_just_pressed("escape"):
+		toggle_pause_menu.emit()
 	if Input.is_action_just_pressed('build_mode'):
 		toggle_build_mode.emit()
 
@@ -41,6 +43,7 @@ func _process(_delta:float)->void:
 			if Input.is_action_pressed("left_click"):
 				interact_left_click.emit()
 
+	## In Build Mode
 	elif Global.view_mode == Global.ViewModes.BUILD:
 		if not hovering_control:
 			if Input.is_action_just_pressed('left_click'):
