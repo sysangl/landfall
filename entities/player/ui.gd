@@ -14,6 +14,7 @@ func _ready() -> void:
 	
 	_continue_btn.connect('pressed', _toggle_pause_menu)
 	_main_menu_btn.connect('pressed', _exit_to_main_menu)
+	
 
 func _process(delta: float) -> void:
 	if GlobalInput.show_cursor:

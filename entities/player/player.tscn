@@ -253,7 +253,6 @@ shape = SubResource("BoxShape3D_klosm")
 [node name="Interact" type="Node3D" parent="." unique_id=1464948222 node_paths=PackedStringArray("marker")]
 script = ExtResource("5_fkugw")
 marker = NodePath("Marker3D")
-structure_to_build = ExtResource("7_qiwj3")
 
 [node name="Marker3D" type="Marker3D" parent="Interact" unique_id=1738306689]
 top_level = true

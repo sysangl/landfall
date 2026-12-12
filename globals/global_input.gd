@@ -9,6 +9,7 @@ signal camera_zoom(zoom_in:bool)
 signal build_rotate(cw:bool)
 signal interact_left_click
 signal build_left_click
+signal b_selected_structure(structure)
 
 var show_cursor
 

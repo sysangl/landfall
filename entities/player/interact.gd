@@ -15,8 +15,8 @@ const CW_90 = PI/2
 const ACW_90 = -CW_90
 
 
-@export var structure_to_build : PackedScene
-var stb
+var structure_to_build : PackedScene
+var stb : Structure
 
 func _ready() -> void:
 	interact_timer.autostart = false
@@ -25,15 +25,14 @@ func _ready() -> void:
 	interact_timer.connect('timeout', _interaction_check)
 	add_child(interact_timer)
 	player = self.get_parent()
-	stb = structure_to_build.instantiate()
-	stb.hologram = true
-	marker.add_child(stb)
+
 	marker.hide()
 	
 	GlobalInput.connect("toggle_build_mode", _toggle_build_mode)
 	GlobalInput.connect("build_rotate", _rotate_structure)
 	GlobalInput.connect("interact_left_click", _interact_left_click)
 	GlobalInput.connect("build_left_click", _build_left_click)
+	GlobalInput.connect("b_selected_structure", _selected_structure)
 
 func _interaction_check():
 	var coords = Global.get_selected_coords()
@@ -63,7 +62,16 @@ func _toggle_build_mode():
 		Global.update_view_mode(Global.ViewModes.BUILD)
 		marker.show()
 		build = true
-	
+
+func _selected_structure(btn: BuildMenuStructureButton):
+	if stb:
+		stb.free()
+	structure_to_build= btn.structure
+	stb = structure_to_build.instantiate()
+	stb.hologram = true
+	marker.add_child(stb)
+
+
 func _rotate_structure(cw: bool):
 	if cw:
 		marker.rotate_y(CW_90)
