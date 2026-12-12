@@ -223,7 +223,8 @@ top_level = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.5460701, 0)
 script = ExtResource("9_bectd")
 bullet = ExtResource("7_26q78")
-cooldown = 0.05
+burst = 3
+cooldown = 1.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Interact/Attack" unique_id=1398235363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24203753)
@@ -233,7 +234,8 @@ mesh = SubResource("BoxMesh_klosm")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.5460701, 0)
 script = ExtResource("9_bectd")
 bullet = ExtResource("7_26q78")
-cooldown = 0.05
+burst = 3
+cooldown = 1.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Interact/Attack2" unique_id=417966891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24203753)

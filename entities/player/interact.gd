@@ -55,7 +55,7 @@ func _handle_click():
 		var structure = structure_to_build.instantiate()
 		Global.world_root.add_child(structure)
 		structure.global_transform = marker.global_transform
-	else:
+	elif not build:
 		attack.emit()
 
 func _toggle_build_mode():

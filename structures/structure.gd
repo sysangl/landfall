@@ -7,6 +7,8 @@ class_name Structure
 @export var health_component: HealthComponent
 @export var hitbox_component: HitboxComponent
 
+@export var mesh: MeshInstance3D
+
 var hologram:=false
 
 func _ready() -> void:
@@ -14,3 +16,8 @@ func _ready() -> void:
 		$CollisionShape3D.disabled = true
 		health_component.free()
 		hitbox_component.free()
+	else:
+		health_component.connect('damaged', _damaged)
+		
+func _damaged():
+	mesh.mesh.material.set_shader_parameter('dissolve_value', health_component.health/health_component.max_health)
