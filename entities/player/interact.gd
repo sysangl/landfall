@@ -29,6 +29,11 @@ func _ready() -> void:
 	stb.hologram = true
 	marker.add_child(stb)
 	marker.hide()
+	
+	GlobalInput.connect("toggle_build_mode", _toggle_build_mode)
+	GlobalInput.connect("build_rotate", _rotate_structure)
+	GlobalInput.connect("interact_left_click", _interact_left_click)
+	GlobalInput.connect("build_left_click", _build_left_click)
 
 func _interaction_check():
 	var coords = Global.get_selected_coords()
@@ -36,28 +41,18 @@ func _interaction_check():
 		return
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed('build_mode'):
-		_toggle_build_mode()
-	if not get_viewport().gui_get_hovered_control():
-		if Input.is_action_pressed('left_click'):
-			_handle_click()
-		if build:
-			var coords = Global.get_selected_coords()
-			if coords:
-				marker.global_position=coords
-			
-			if Input.is_action_just_pressed("build_rotate_acw"):
-				marker.rotate_y(ACW_90)
-			if Input.is_action_just_pressed("build_rotate_cw"):
-				marker.rotate_y(CW_90)
+	if build:
+		var coords = Global.get_selected_coords()
+		if coords:
+			marker.global_position=coords
 	
-func _handle_click():
-	if build and Input.is_action_just_pressed("left_click"):
-		var structure = structure_to_build.instantiate()
-		Global.world_root.add_child(structure)
-		structure.global_transform = marker.global_transform
-	elif not build:
-		attack.emit()
+func _interact_left_click():
+	attack.emit()
+
+func _build_left_click():
+	var structure = structure_to_build.instantiate()
+	Global.world_root.add_child(structure)
+	structure.global_transform = marker.global_transform
 
 func _toggle_build_mode():
 	if build:
@@ -69,3 +64,8 @@ func _toggle_build_mode():
 		marker.show()
 		build = true
 	
+func _rotate_structure(cw: bool):
+	if cw:
+		marker.rotate_y(CW_90)
+	else:
+		marker.rotate_y(ACW_90)

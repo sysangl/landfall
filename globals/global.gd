@@ -14,7 +14,7 @@ enum ViewModes {
 	PAUSE_MENU,
 	MAP
 }
-var current_view_mode: ViewModes
+var view_mode: ViewModes
 
 signal updated_view_modes(mode: ViewModes)
 
@@ -22,7 +22,7 @@ var previous_mouse_mode : Input.MouseMode
 func update_view_mode(mode: ViewModes):
 	previous_mouse_mode = Input.mouse_mode
 	#if mode != ViewModes.PAUSE_MENU:
-	current_view_mode = mode
+	view_mode = mode
 	updated_view_modes.emit(mode)
 
 var previous_mouse_position: Vector2 = Vector2.ZERO

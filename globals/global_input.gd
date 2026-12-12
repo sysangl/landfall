@@ -4,7 +4,11 @@ extends Node
 
 signal build_menu(open:bool)
 signal toggle_pause_menu
+signal toggle_build_mode
 signal camera_zoom(zoom_in:bool)
+signal build_rotate(cw:bool)
+signal interact_left_click
+signal build_left_click
 
 var show_cursor
 
@@ -14,12 +18,6 @@ func _process(_delta:float)->void:
 	if Input.is_action_just_pressed("escape"):
 		toggle_pause_menu.emit()
 		
-	if Global.current_view_mode == Global.ViewModes.NORMAL and not hovering_control:
-		if Input.is_action_just_pressed("zoom_in"):
-			camera_zoom.emit(true)
-		elif Input.is_action_just_pressed("zoom_out"):
-			camera_zoom.emit(false)
-
 	if Input.is_action_just_pressed("rotate_camera"):
 		Global.previous_mouse_position = get_window().get_mouse_position()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -28,3 +26,27 @@ func _process(_delta:float)->void:
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 		Input.warp_mouse(Global.previous_mouse_position)
 		show_cursor = true
+	
+	if Input.is_action_just_pressed('build_mode'):
+		toggle_build_mode.emit()
+
+
+	## In interaction mode
+	if Global.view_mode == Global.ViewModes.NORMAL:
+		if not hovering_control:
+			if Input.is_action_just_pressed("zoom_in"):
+				camera_zoom.emit(true)
+			elif Input.is_action_just_pressed("zoom_out"):
+				camera_zoom.emit(false)
+			if Input.is_action_pressed("left_click"):
+				interact_left_click.emit()
+
+	elif Global.view_mode == Global.ViewModes.BUILD:
+		if not hovering_control:
+			if Input.is_action_just_pressed('left_click'):
+				build_left_click.emit()
+				
+			if Input.is_action_just_pressed("build_rotate_acw"):
+				build_rotate.emit(false)
+			if Input.is_action_just_pressed("build_rotate_cw"):
+				build_rotate.emit(true)
