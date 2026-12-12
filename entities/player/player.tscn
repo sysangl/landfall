@@ -146,6 +146,7 @@ custom_minimum_size = Vector2(620, 420)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
+mouse_filter = 0
 
 [node name="ScrollContainer" type="ScrollContainer" parent="GUI/MarginContainer/GridContainer" unique_id=53494422]
 layout_mode = 2
@@ -425,6 +426,7 @@ offset_right = 16.0
 offset_bottom = 16.0
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
+mouse_filter = 2
 texture = SubResource("GradientTexture2D_qiwj3")
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=514136897]

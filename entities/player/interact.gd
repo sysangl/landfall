@@ -38,17 +38,18 @@ func _interaction_check():
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed('build_mode'):
 		_toggle_build_mode()
-	if Input.is_action_pressed('left_click'):
-		_handle_click()
-	if build:
-		var coords = Global.get_selected_coords()
-		if coords:
-			marker.global_position=coords
-		
-		if Input.is_action_just_pressed("build_rotate_acw"):
-			marker.rotate_y(ACW_90)
-		if Input.is_action_just_pressed("build_rotate_cw"):
-			marker.rotate_y(CW_90)
+	if not get_viewport().gui_get_hovered_control():
+		if Input.is_action_pressed('left_click'):
+			_handle_click()
+		if build:
+			var coords = Global.get_selected_coords()
+			if coords:
+				marker.global_position=coords
+			
+			if Input.is_action_just_pressed("build_rotate_acw"):
+				marker.rotate_y(ACW_90)
+			if Input.is_action_just_pressed("build_rotate_cw"):
+				marker.rotate_y(CW_90)
 	
 func _handle_click():
 	if build and Input.is_action_just_pressed("left_click"):
