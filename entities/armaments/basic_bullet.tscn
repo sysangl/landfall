@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cg64vyw20tyju"]
+
+[ext_resource type="Script" uid="uid://tj6g256yc457" path="res://entities/armaments/basic_bullet.gd" id="1_vta1n"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+size = Vector3(0.03, 0.03, 0.355)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_klosm"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_imog8"]
+emission_enabled = true
+emission = Color(1, 0.5294118, 0, 1)
+emission_energy_multiplier = 16.0
+
+[node name="Area3D" type="Area3D" unique_id=2091946834]
+collision_layer = 0
+collision_mask = 12
+script = ExtResource("1_vta1n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=473481321]
+shape = SubResource("BoxShape3D_klosm")
+
+[node name="Bullet" type="MeshInstance3D" parent="." unique_id=1588857776]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_klosm")
+surface_material_override/0 = SubResource("StandardMaterial3D_imog8")

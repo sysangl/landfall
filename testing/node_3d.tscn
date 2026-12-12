@@ -7,6 +7,7 @@ size = Vector2(1000, 1000)
 
 [sub_resource type="FogMaterial" id="FogMaterial_klosm"]
 density = -8.0
+edge_fade = 1e-05
 
 [node name="Node3D" type="Node3D" unique_id=2049770075]
 
@@ -17,4 +18,5 @@ environment = ExtResource("1_xalmp")
 mesh = SubResource("PlaneMesh_klosm")
 
 [node name="FogVolume" type="FogVolume" parent="." unique_id=427112625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.61434, 0)
 material = SubResource("FogMaterial_klosm")

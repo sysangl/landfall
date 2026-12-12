@@ -1,53 +1,30 @@
 [gd_scene format=3 uid="uid://ba65kyom8y4bh"]
 
-[ext_resource type="Shader" uid="uid://c2p10b8n5u8pu" path="res://assets/shaders/build.gdshader" id="1_g8mll"]
 [ext_resource type="Script" uid="uid://kvjnvidvtyh3" path="res://structures/structure.gd" id="1_iq182"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_0c5ja"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_g8mll"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_0c5ja"]
-size = Vector3(1, 2, 0.5)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_jf8t4"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4xkdp"]
-noise = SubResource("FastNoiseLite_jf8t4")
-
-[sub_resource type="Gradient" id="Gradient_g8mll"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0, 1, 1, 0.45490196)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_g8mll"]
-gradient = SubResource("Gradient_g8mll")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qiwj3"]
-render_priority = 0
-shader = ExtResource("1_g8mll")
-shader_parameter/albedo = Color(0, 1, 0.6313726, 1)
-shader_parameter/texture_albedo = SubResource("GradientTexture1D_g8mll")
-shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_4xkdp")
-shader_parameter/dissolve_value = 0.506000024035
-shader_parameter/dissolve_size = 0.0999999977648
-shader_parameter/dissolve_colour = Color(1, 0.42380294, 0.21173194, 1)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(1, 1, 0.5)
 
-[node name="WallBasic" type="MeshInstance3D" unique_id=1625901911 node_paths=PackedStringArray("health_component", "hitbox_component")]
-mesh = SubResource("BoxMesh_0c5ja")
-surface_material_override/0 = SubResource("ShaderMaterial_qiwj3")
+[sub_resource type="BoxMesh" id="BoxMesh_0c5ja"]
+size = Vector3(1, 1, 0.5)
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("health_component", "hitbox_component")]
+collision_layer = 8
+collision_mask = 0
 script = ExtResource("1_iq182")
 health_component = NodePath("HealthComponent")
 hitbox_component = NodePath("HitboxComponent")
 metadata/_custom_type_script = "uid://kvjnvidvtyh3"
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=952484138]
-collision_layer = 8
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1783593334]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783593334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_klosm")
+
+[node name="WallBasic" type="MeshInstance3D" parent="." unique_id=1420073514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_0c5ja")
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=1968942312]
 script = ExtResource("2_0c5ja")

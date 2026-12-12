@@ -132,3 +132,24 @@ func get_selected_coords():
 	else:
 		return null
 	
+func get_selected_world_coords():
+	if get_viewport().gui_get_hovered_control() or not player_node:
+		return null
+	
+	var mouse_pos: Vector2
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		mouse_pos = previous_mouse_position
+	else:
+		mouse_pos = get_viewport().get_mouse_position()
+	var from = player_node._camera.project_ray_origin(mouse_pos)
+	var to = from + player_node._camera.project_ray_normal(mouse_pos) * 1000
+	
+	var space_state = player_node.get_world_3d().direct_space_state
+	var query = PhysicsRayQueryParameters3D.create(from, to,1)
+	var collision = space_state.intersect_ray(query)
+	if collision:
+		#var cx = snappedi(collision.position.x,1)
+		#var cz = snappedi(collision.position.z,1)
+		return collision.position
+	else:
+		return null
