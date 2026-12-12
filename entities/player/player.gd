@@ -27,18 +27,15 @@ func _ready() -> void:
 	Global.player_loaded.emit()
 
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	#Global.update_view_mode(Global.ViewModes.NORMAL)
 
-func _process(delta: float) -> void:
-	if Global.current_view_mode == Global.ViewModes.NORMAL and not get_viewport().gui_get_hovered_control():
-		if Input.is_action_just_pressed("zoom_in"):
-			#_camera.position.z = clampf(_camera.position.z - 0.4, 4.0, 36.0)
-			$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z - 0.5, 5.0, 20.0)
-		elif Input.is_action_just_pressed("zoom_out"):
-			#_camera.position.z = clampf(_camera.position.z + 0.4, 4.0, 36.0)
-			$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z + 0.5, 5.0, 20.0)
+	GlobalInput.connect("camera_zoom", _change_camera_zoom)
 
 
+func _change_camera_zoom(zoom_in:bool = true):
+	if zoom_in:
+		$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z - 0.5, 5.0, 20.0)
+	else:
+		$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z + 0.5, 5.0, 20.0)
 
 func _unhandled_input(event: InputEvent) -> void:
 	var player_is_using_mouse := (

@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Global="*uid://dtwbdcmuftkrh"
 Settings="*uid://codxt44pp4hqa"
+GlobalInput="*uid://cqiq8118jja2c"
 
 [display]
 

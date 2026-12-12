@@ -141,234 +141,234 @@ projection = 1
 size = 15.0
 script = ExtResource("3_qiwj3")
 
-[node name="GridContainer" type="VBoxContainer" parent="GUI/MarginContainer" unique_id=1472473135]
+[node name="BuildMenu" type="VBoxContainer" parent="GUI/MarginContainer" unique_id=1472473135]
 custom_minimum_size = Vector2(620, 420)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
 mouse_filter = 0
 
-[node name="ScrollContainer" type="ScrollContainer" parent="GUI/MarginContainer/GridContainer" unique_id=53494422]
+[node name="ScrollContainer" type="ScrollContainer" parent="GUI/MarginContainer/BuildMenu" unique_id=53494422]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="GridContainer" type="GridContainer" parent="GUI/MarginContainer/GridContainer/ScrollContainer" unique_id=863360425]
+[node name="GridContainer" type="GridContainer" parent="GUI/MarginContainer/BuildMenu/ScrollContainer" unique_id=863360425]
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 0
 columns = 6
 
-[node name="TextureButton" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=2069271790]
+[node name="TextureButton" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=2069271790]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton2" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=1720414847]
+[node name="TextureButton2" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1720414847]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton3" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=1383019831]
+[node name="TextureButton3" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1383019831]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton4" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=1226589403]
+[node name="TextureButton4" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1226589403]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton5" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=1287250292]
+[node name="TextureButton5" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1287250292]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton6" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=556947278]
+[node name="TextureButton6" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=556947278]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton7" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=294887325]
+[node name="TextureButton7" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=294887325]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton8" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=570810174]
+[node name="TextureButton8" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=570810174]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton9" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=1938888677]
+[node name="TextureButton9" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1938888677]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton10" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=363474478]
+[node name="TextureButton10" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=363474478]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton11" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=1791759401]
+[node name="TextureButton11" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1791759401]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton12" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=84241562]
+[node name="TextureButton12" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=84241562]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton13" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=1650780576]
+[node name="TextureButton13" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1650780576]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton14" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=1180544265]
+[node name="TextureButton14" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1180544265]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton15" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=2034545051]
+[node name="TextureButton15" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=2034545051]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton16" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=1485036021]
+[node name="TextureButton16" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1485036021]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton17" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=255226180]
+[node name="TextureButton17" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=255226180]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton18" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=702229317]
+[node name="TextureButton18" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=702229317]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton19" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=260932880]
+[node name="TextureButton19" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=260932880]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton20" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=711079168]
+[node name="TextureButton20" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=711079168]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton21" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=550989460]
+[node name="TextureButton21" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=550989460]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton22" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=1886417431]
+[node name="TextureButton22" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1886417431]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton23" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=1656022696]
+[node name="TextureButton23" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1656022696]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton24" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=253141564]
+[node name="TextureButton24" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=253141564]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton25" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=820510827]
+[node name="TextureButton25" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=820510827]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton26" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=235284199]
+[node name="TextureButton26" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=235284199]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton27" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=1561215258]
+[node name="TextureButton27" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1561215258]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton28" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=1020760200]
+[node name="TextureButton28" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1020760200]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton29" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=1597915703]
+[node name="TextureButton29" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1597915703]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="TextureButton30" type="TextureButton" parent="GUI/MarginContainer/GridContainer/ScrollContainer/GridContainer" unique_id=1447367008]
+[node name="TextureButton30" type="TextureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1447367008]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_wvtmh")
 stretch_mode = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="GUI/MarginContainer/GridContainer" unique_id=731702040]
+[node name="HBoxContainer" type="HBoxContainer" parent="GUI/MarginContainer/BuildMenu" unique_id=731702040]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 8
