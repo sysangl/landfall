@@ -11,7 +11,7 @@ signal interact_left_click
 signal build_left_click
 signal b_selected_structure(structure)
 
-var show_cursor
+var show_cursor := true
 
 func _process(_delta:float)->void:
 	var hovering_control = get_viewport().gui_get_hovered_control() != null

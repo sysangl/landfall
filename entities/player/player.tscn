@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://c4i334ul8w57j" path="res://assets/textures/icons/placeholder_wall_corner_basic.png" id="7_j3ovn"]
 [ext_resource type="PackedScene" uid="uid://ba65kyom8y4bh" path="res://structures/structural/wall_basic.tscn" id="7_qiwj3"]
 [ext_resource type="PackedScene" uid="uid://blt8mfmhxdadm" path="res://structures/structural/wall_corner_basic.tscn" id="8_afbqv"]
+[ext_resource type="Texture2D" uid="uid://dq7fhwwhfquec" path="res://assets/textures/cursors.png" id="9_afbqv"]
 [ext_resource type="Script" uid="uid://del2pjlymsyqs" path="res://entities/player/attack_origin.gd" id="9_bectd"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bectd"]
@@ -36,16 +37,9 @@ size = Vector3(1, 1.35, 0.09)
 density = -8.0
 edge_fade = 0.18660618
 
-[sub_resource type="Gradient" id="Gradient_qiwj3"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.50517243, 0.67068964)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_qiwj3"]
-gradient = SubResource("Gradient_qiwj3")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-metadata/_snap_enabled = true
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3ovn"]
+atlas = ExtResource("9_afbqv")
+region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(1, 0.6269531, 1)
@@ -232,7 +226,8 @@ offset_bottom = 16.0
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
 mouse_filter = 2
-texture = SubResource("GradientTexture2D_qiwj3")
+texture = SubResource("AtlasTexture_j3ovn")
+stretch_mode = 4
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=514136897]
 script = ExtResource("2_sglur")
