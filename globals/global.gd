@@ -46,6 +46,7 @@ enum FACTIONS {
 	ENEMY_FACTION_2
 }
 
+var objectives_director: ObjectivesDirector
 
 ## Functions
 
