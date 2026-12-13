@@ -3,6 +3,7 @@ extends Director
 class_name PlayerSpawnDirector
 
 var ignore_spawn_checks: bool =true
+var starter_base = load("res://structures/nexus/nexus_starter.tscn")
 
 func _ready() -> void:
 	priority = 8
@@ -14,8 +15,8 @@ func run():
 	collision_ray.collision_mask = 1
 	Global.world_director.add_child(collision_ray)
 	while true:
-		spawn_coordinates = Vector3.ZERO#(randi_range(-world_size.x/2,world_size.x/2),0.0,randi_range(-world_size.y/2, world_size.y/2))
-		spawn_coordinates.y = Global.world_director.get_height_at_coordinate(spawn_coordinates.x, spawn_coordinates.z) + 20
+		spawn_coordinates = Vector3(randi_range(-100,-100),0.0,randi_range(-100, 100))
+		#spawn_coordinates.y = Global.world_director.get_height_at_coordinate(spawn_coordinates.x, spawn_coordinates.z)
 		collision_ray.position = spawn_coordinates
 		collision_ray.position.y += 10.0
 		collision_ray.target_position = Vector3(0,-10,0)
@@ -35,6 +36,10 @@ func run():
 	
 	print('Player spawn chunk ', spawn_chunk)
 	
+	var sb = starter_base.instantiate()
+	Global.world_root.add_child(sb)
+	sb.global_position= spawn_coordinates
+	
 	var player = load("res://entities/player/player.tscn").instantiate()
 	Global.world_root.add_child(player)
-	player.global_position = spawn_coordinates
+	player.global_position = spawn_coordinates + Vector3(randi_range(4,6)*[-1,1].pick_random(), 2 ,randi_range(4,6)*[-1,1].pick_random())
