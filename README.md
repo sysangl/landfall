@@ -20,10 +20,10 @@ I made this game mostly to experiment with world generation and game systems.
 3. Wait for the world to load
 
 ## Keybinds
-B - Toggle between Build and Normal mode
-WASD - Move player relative to camera
-Middle click drag - Rotate camera
-ESC - Pause menu
+B - Toggle between Build and Normal mode<br>
+WASD - Move player relative to camera<br>
+Middle click drag - Rotate camera<br>
+ESC - Pause menu<br>
 
 ### Normal Mode
 Click - Interact/Shoot
