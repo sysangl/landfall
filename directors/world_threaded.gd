@@ -5,7 +5,7 @@ extends Director
 class_name ThreadedWorldDirector
 
 
-@export var height_scale: float = 10
+@export var height_scale: float = 1
 
 @export var chunk_side_length: int = 100
 var chunk_size: Vector2i
@@ -93,13 +93,14 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 	
 	# generate chunk features
 	for i in range(feature_count):
+		seed(Global.terrain_seed + idx * i)
 		var feature = feature_list.pick_random().instantiate()
 		chunk.add_child(feature)
-		seed(Global.terrain_seed + idx)
+		seed(Global.terrain_seed + idx * i)
 		var pos_x = randi_range(-chunk_side_length,chunk_side_length)/2
-		seed(Global.terrain_seed + idx)
+		seed(Global.terrain_seed - idx * i)
 		var pos_y = randi_range(-chunk_side_length,chunk_side_length)/2
-		feature.position = Vector3i(pos_x, 0, pos_y )
+		feature.position = Vector3i(pos_x, floori(get_height_at_coordinate(pos_x, pos_y)), pos_y )
 	
 	
 	call_deferred('chunk_generation_finished', chunk)
