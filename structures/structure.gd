@@ -17,6 +17,7 @@ func _ready() -> void:
 		health_component.free()
 		hitbox_component.free()
 	else:
+		add_to_group('savable_structures')
 		health_component.connect('damaged', _damaged)
 		
 func _damaged():

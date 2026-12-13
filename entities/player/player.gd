@@ -23,6 +23,7 @@ var _camera_input_direction:= Vector2.ZERO
 var mouse_sensitivity = 0.5
 
 func _ready() -> void:
+	add_to_group('savable_player')
 	Global.player_node = self
 	Global.player_loaded.emit()
 

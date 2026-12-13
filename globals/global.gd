@@ -37,7 +37,7 @@ var player_node: Player
 
 
 ## World Vars
-var terrain_seed :int = "testing".hash()
+var terrain_seed :int = randi()
 var structure_seed = 0
 var world_root: Node3D
 var world_director: ThreadedWorldDirector

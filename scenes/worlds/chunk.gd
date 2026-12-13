@@ -28,6 +28,8 @@ var colours = [
 	]
 
 func _ready() -> void:
+	self.add_to_group('savable_terrain')
+	
 	Global.chunk_director.connect('update_chunks', _on_update)
 	Global.chunk_director.connect('load_chunks', _on_load)
 	self.global_position = Vector3(coordinates.x * Global.world_director.chunk_side_length, 0, coordinates.y * Global.world_director.chunk_side_length)
