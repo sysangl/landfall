@@ -199,14 +199,17 @@ text = "Continue"
 
 [node name="Settings" type="Button" parent="GUI/PauseMenu/CenterContainer/VBoxContainer" unique_id=265417348]
 layout_mode = 2
+disabled = true
 text = "Settings"
 
 [node name="Database" type="Button" parent="GUI/PauseMenu/CenterContainer/VBoxContainer" unique_id=533184696]
 layout_mode = 2
+disabled = true
 text = "Database"
 
 [node name="SaveGame" type="Button" parent="GUI/PauseMenu/CenterContainer/VBoxContainer" unique_id=1234988854]
 layout_mode = 2
+disabled = true
 text = "Save Game"
 
 [node name="MainMenu" type="Button" parent="GUI/PauseMenu/CenterContainer/VBoxContainer" unique_id=90404015]

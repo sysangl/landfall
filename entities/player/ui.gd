@@ -6,6 +6,7 @@ extends Control
 
 @onready var _continue_btn = $PauseMenu/CenterContainer/VBoxContainer/Continue
 @onready var _main_menu_btn = $PauseMenu/CenterContainer/VBoxContainer/MainMenu
+@onready var _desktop_btn = $PauseMenu/CenterContainer/VBoxContainer/Desktop
 
 
 func _ready() -> void:
@@ -14,6 +15,7 @@ func _ready() -> void:
 	
 	_continue_btn.connect('pressed', _toggle_pause_menu)
 	_main_menu_btn.connect('pressed', _exit_to_main_menu)
+	_desktop_btn.connect('pressed', _exit_to_desktop)
 	
 
 func _process(delta: float) -> void:
@@ -32,3 +34,6 @@ func _toggle_pause_menu():
 
 func _exit_to_main_menu():
 	get_tree().change_scene_to_file("res://menus/main_menu.tscn")
+
+func _exit_to_desktop():
+	get_tree().quit()

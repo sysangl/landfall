@@ -55,7 +55,7 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1435029842]
 handle_input_locally = false
-size = Vector2i(1280, 720)
+size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
 [node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=396574336]
@@ -134,23 +134,25 @@ layout_mode = 2
 text = "Single Player"
 alignment = 0
 
-[node name="Button2" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1272606017]
+[node name="Multiplayer" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1272606017]
 layout_mode = 2
 disabled = true
 text = "Multi Player"
 alignment = 0
 
-[node name="Button3" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1145791517]
+[node name="Custom" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1145791517]
 layout_mode = 2
+disabled = true
 text = "Custom"
 alignment = 0
 
-[node name="Button4" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1617160472]
+[node name="Settings" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1617160472]
 layout_mode = 2
+disabled = true
 text = "Settings"
 alignment = 0
 
-[node name="Button5" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1509130994]
+[node name="Desktop" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1509130994]
 layout_mode = 2
 text = "Quit To Desktop"
 alignment = 0
