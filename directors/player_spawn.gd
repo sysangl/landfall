@@ -42,4 +42,7 @@ func run():
 	
 	var player = load("res://entities/player/player.tscn").instantiate()
 	Global.world_root.add_child(player)
-	player.global_position = spawn_coordinates + Vector3(randi_range(4,6)*[-1,1].pick_random(), 2 ,randi_range(4,6)*[-1,1].pick_random())
+	var p_spawn_x = randi_range(4,6)*[-1,1].pick_random()
+	var p_spawn_z = randi_range(4,6)*[-1,1].pick_random()
+	var p_spawn_y = Global.world_director.get_height_at_coordinate(p_spawn_x, p_spawn_z) + 10
+	player.global_position = spawn_coordinates + Vector3(p_spawn_x, p_spawn_y ,p_spawn_z)

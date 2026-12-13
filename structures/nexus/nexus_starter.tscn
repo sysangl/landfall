@@ -43,6 +43,9 @@ size = Vector3(3, 2, 3)
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(3, 2, 3)
 
+[sub_resource type="FogMaterial" id="FogMaterial_slou3"]
+density = -8.0
+
 [node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("health_component", "hitbox_component", "mesh")]
 collision_layer = 8
 collision_mask = 0
@@ -80,3 +83,8 @@ shape = SubResource("BoxShape3D_klosm")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7143638, 0)
 billboard = 1
 text = "Player Base"
+
+[node name="FogVolume" type="FogVolume" parent="." unique_id=148269935]
+size = Vector3(40, 100, 40)
+shape = 2
+material = SubResource("FogMaterial_slou3")
