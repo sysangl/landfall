@@ -101,6 +101,8 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 		seed(Global.terrain_seed - idx * i)
 		var pos_y = randi_range(-chunk_side_length,chunk_side_length)/2
 		feature.position = Vector3i(pos_x, floori(get_height_at_coordinate(pos_x, pos_y)), pos_y )
+		seed(Global.terrain_seed - i**2)
+		feature.rotation.y = PI/2 * randi_range(-3,3)
 	
 	
 	call_deferred('chunk_generation_finished', chunk)
