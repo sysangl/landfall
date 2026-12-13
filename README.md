@@ -1,0 +1,30 @@
+# Landfall
+
+An RTS where you land on an alien (?) planet. Build your factory and shore up defenses, as the planet's inhabitants dont seem to keen on sharing...
+
+# How to run
+
+1. Download the latest version from releases.
+2. Run the executable (windows only)
+3. Press singleplayer
+
+
+
+# Keybinds
+B - Toggle between Build and Normal mode
+WASD - Move player relative to camera
+Middle click drag - Rotate camera
+
+## Normal Mode
+Click - Interact/Shoot
+
+## Build Mode
+Click - Select structure/Build structure
+
+
+# Building 
+1. Switch to Build mode, default 'B'
+2. Select a structure from the bottom left corner
+3. Click where you want to build the structure
+
+
