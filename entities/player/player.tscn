@@ -41,6 +41,9 @@ edge_fade = 0.18660618
 font_size = 18
 outline_size = 1
 
+[sub_resource type="LabelSettings" id="LabelSettings_ambiy"]
+font_size = 64
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_j3ovn"]
 atlas = ExtResource("9_afbqv")
 region = Rect2(0, 0, 64, 64)
@@ -204,6 +207,12 @@ layout_mode = 2
 text = "Random somewhat lengthy description of a test objective"
 horizontal_alignment = 2
 autowrap_mode = 3
+
+[node name="ObjectivesBanner" type="Label" parent="GUI/MarginContainer" unique_id=873219248]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "OBJECTIVE UPDATED"
+label_settings = SubResource("LabelSettings_ambiy")
 
 [node name="PauseMenu" type="ColorRect" parent="GUI" unique_id=1769061678]
 visible = false

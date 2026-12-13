@@ -9,6 +9,7 @@ extends Control
 @onready var _desktop_btn = $PauseMenu/CenterContainer/VBoxContainer/Desktop
 @onready var o_title = $MarginContainer/Objectives/Title
 @onready var o_desc = $MarginContainer/Objectives/Description
+@onready var o_banner = $MarginContainer/ObjectivesBanner
 @onready var _coordinates_display = $MarginContainer/Coordinates
 
 func _ready() -> void:
@@ -18,6 +19,7 @@ func _ready() -> void:
 	_continue_btn.connect('pressed', _toggle_pause_menu)
 	_main_menu_btn.connect('pressed', _exit_to_main_menu)
 	_desktop_btn.connect('pressed', _exit_to_desktop)
+	o_banner.hide()
 	Global.objectives_director.connect('objective_updated', _update_objectives)
 	
 	
@@ -30,6 +32,9 @@ func _process(delta: float) -> void:
 func _update_objectives(title:String, desc: String):
 	o_title.text = title
 	o_desc.text = desc
+	o_banner.show()
+	await get_tree().create_timer(1).timeout
+	o_banner.hide()
 
 func _toggle_pause_menu():
 	if pause_menu.is_visible_in_tree():
