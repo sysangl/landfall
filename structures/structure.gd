@@ -22,3 +22,8 @@ func _ready() -> void:
 		
 func _damaged():
 	mesh.mesh.material.set_shader_parameter('dissolve_value', health_component.health/health_component.max_health)
+
+
+func save_data(save_file: FileAccess):
+	save_file.store_var(global_transform)
+	
