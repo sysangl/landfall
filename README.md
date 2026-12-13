@@ -1,6 +1,6 @@
 # Landfall
 
-An RTS where you land on an alien (?) planet. Build your factory and shore up defenses, as the planet's inhabitants dont seem to keen on sharing...
+An RTS where you land on an alien (?) planet. Build your factory and shore up defences, as the planet's inhabitants dont seem too keen on sharing...
 
 ![alt text](repo_assets/main_menu.png)
 ![alt text](repo_assets/hello.png)
