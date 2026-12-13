@@ -27,6 +27,8 @@ var colours = [
 	Color.PINK,
 	]
 
+var features = []
+
 func _ready() -> void:
 	self.add_to_group('savable_terrain')
 	

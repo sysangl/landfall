@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://drjhs3bspkf2x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+size = Vector3(4, 5, 4)
+
+[sub_resource type="PrismMesh" id="PrismMesh_klosm"]
+left_to_right = 0.2
+size = Vector3(4, 3, 4)
+
+[sub_resource type="PrismMesh" id="PrismMesh_eoq12"]
+left_to_right = 0.2
+size = Vector3(2.455, 4.645, 2.965)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ambiy"]
+size = Vector3(2.2358398, 4.65625, 1.5200195)
+
+[node name="Boulder1" type="StaticBody3D" unique_id=198568158]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1629316061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_klosm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2077082157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2365036, 0)
+mesh = SubResource("PrismMesh_klosm")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=728927572]
+transform = Transform3D(-0.41998535, 0, 0.9075309, 0, 1, 0, -0.9075309, 0, -0.41998535, 0, 1.7141731, 0)
+mesh = SubResource("PrismMesh_eoq12")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1447557203]
+transform = Transform3D(0.5407449, 0.106566355, 0.8344091, -0.12179014, 0.99140954, -0.04769058, -0.83232343, -0.07583436, 0.5490784, 0.27274466, 1.828125, -0.3390509)
+mesh = SubResource("BoxMesh_ambiy")

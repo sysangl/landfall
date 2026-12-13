@@ -33,7 +33,11 @@ func _ready() -> void:
 
 func _build_save_directory_data(save_identifier:String='0'):
 	var BASE_DIRECTORY = "user://saves/" + save_identifier
-
+	for key in DIRECTORY_STRUCTURE.keys():
+		var value = DIRECTORY_STRUCTURE[key]
+		while typeof(value) == TYPE_STRING:
+			pass
+	
 
 func _save_game_data(save_identifier:String=''):
 	if not save_identifier:

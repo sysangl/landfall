@@ -21,6 +21,12 @@ var semaphore: Semaphore
 
 var chunk_queue:Array[Vector2i]
 
+var feature_count:= 20 # per chunk
+var feature_list = [
+	preload("res://scenes/environment/rocky_outcrop_1.tscn"),
+	preload("res://scenes/environment/boulder_1.tscn")
+]
+
 func _ready() -> void:
 	priority = 11
 	chunk_size = Vector2i(chunk_side_length, chunk_side_length)
@@ -84,6 +90,18 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 	chunk.mesh = chunk_mesh
 	chunk.create_trimesh_collision()
 	chunk.current_state = Chunk.STATE.LOADED
+	
+	# generate chunk features
+	for i in range(feature_count):
+		var feature = feature_list.pick_random().instantiate()
+		chunk.add_child(feature)
+		seed(Global.terrain_seed + idx)
+		var pos_x = randi_range(-chunk_side_length,chunk_side_length)/2
+		seed(Global.terrain_seed + idx)
+		var pos_y = randi_range(-chunk_side_length,chunk_side_length)/2
+		feature.position = Vector3i(pos_x, 0, pos_y )
+	
+	
 	call_deferred('chunk_generation_finished', chunk)
 
 func chunk_generation_finished(chunk:Chunk):

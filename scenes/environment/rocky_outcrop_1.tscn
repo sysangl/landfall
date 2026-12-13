@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dry3qhdloswa2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_klosm"]
+size = Vector3(1, 3.9432373, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o3auc"]
+size = Vector3(0.8535156, 3.0818481, 0.62231445)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+size = Vector3(2, 5, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n66ec"]
+size = Vector3(0.8535156, 2.233963, 1.1646729)
+
+[sub_resource type="BoxMesh" id="BoxMesh_omhc1"]
+size = Vector3(0.55566406, 4.2829075, 0.7546997)
+
+[node name="RockyOutcrop1" type="StaticBody3D" unique_id=198568158]
+collision_layer = 16
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=481855695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4716187, 0)
+mesh = SubResource("BoxMesh_klosm")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1830873804]
+transform = Transform3D(0.99661875, -0.0821653, 0, 0.0821653, 0.99661875, 0, 0, 0, 1, -0.46907103, 1.0402563, 0.4837805)
+mesh = SubResource("BoxMesh_o3auc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1629316061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_klosm")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=2062807725]
+transform = Transform3D(-0.3547376, 0.058892593, 0.9331094, 0.1637736, 0.9864924, -5.9604645e-08, -0.92051035, 0.15281983, -0.35959315, 0.21517968, 0.07043642, 0.2623378)
+mesh = SubResource("BoxMesh_n66ec")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=725622259]
+transform = Transform3D(0.35239202, -0.08225917, -0.9322305, 0.18148735, 0.98322034, -0.018154414, 0.91808605, -0.16279167, 0.36141, 0.087778725, 0.8836395, -0.21513063)
+mesh = SubResource("BoxMesh_omhc1")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=986106016]
+transform = Transform3D(0.10743814, -0.017836817, -0.99405193, 0.067747585, 0.9976409, -0.010578714, 0.99190056, -0.066209905, 0.10839383, -0.31318045, 0.07043642, -0.39712703)
+mesh = SubResource("BoxMesh_n66ec")
