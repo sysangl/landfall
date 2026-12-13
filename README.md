@@ -2,6 +2,12 @@
 
 An RTS where you land on an alien (?) planet. Build your factory and shore up defenses, as the planet's inhabitants dont seem to keen on sharing...
 
+![alt text](repo_assets/main_menu.png)
+![alt text](repo_assets/hello.png)
+![alt text](repo_assets/objective.png)
+
+I made this game mostly to experiment with world generation and game systems.
+
 # How to run
 
 1. Download the latest version from releases.
