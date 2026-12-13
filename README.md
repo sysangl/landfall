@@ -23,6 +23,7 @@ I made this game mostly to experiment with world generation and game systems.
 B - Toggle between Build and Normal mode
 WASD - Move player relative to camera
 Middle click drag - Rotate camera
+ESC - Pause menu
 
 ### Normal Mode
 Click - Interact/Shoot
