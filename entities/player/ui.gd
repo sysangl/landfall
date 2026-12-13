@@ -7,7 +7,9 @@ extends Control
 @onready var _continue_btn = $PauseMenu/CenterContainer/VBoxContainer/Continue
 @onready var _main_menu_btn = $PauseMenu/CenterContainer/VBoxContainer/MainMenu
 @onready var _desktop_btn = $PauseMenu/CenterContainer/VBoxContainer/Desktop
-
+@onready var o_title = $MarginContainer/Objectives/Title
+@onready var o_desc = $MarginContainer/Objectives/Description
+@onready var _coordinates_display = $MarginContainer/Coordinates
 
 func _ready() -> void:
 	pause_menu.hide()
@@ -16,12 +18,18 @@ func _ready() -> void:
 	_continue_btn.connect('pressed', _toggle_pause_menu)
 	_main_menu_btn.connect('pressed', _exit_to_main_menu)
 	_desktop_btn.connect('pressed', _exit_to_desktop)
+	Global.objectives_director.connect('objective_updated', _update_objectives)
+	
 	
 
 func _process(delta: float) -> void:
 	if GlobalInput.show_cursor:
 		cursor.position = get_window().get_mouse_position()
+	_coordinates_display.text = str(round(Global.player_node.global_position))
 	
+func _update_objectives(title:String, desc: String):
+	o_title.text = title
+	o_desc.text = desc
 
 func _toggle_pause_menu():
 	if pause_menu.is_visible_in_tree():

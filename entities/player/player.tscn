@@ -37,6 +37,10 @@ size = Vector3(1, 1.35, 0.09)
 density = -8.0
 edge_fade = 0.18660618
 
+[sub_resource type="LabelSettings" id="LabelSettings_klosm"]
+font_size = 18
+outline_size = 1
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_j3ovn"]
 atlas = ExtResource("9_afbqv")
 region = Rect2(0, 0, 64, 64)
@@ -112,6 +116,14 @@ theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
+[node name="Coordinates" type="Label" parent="GUI/MarginContainer" unique_id=1140927890]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 40)
+text = "(100,0,100)"
+
 [node name="ProgressBar" type="ProgressBar" parent="GUI/MarginContainer" unique_id=1667096220]
 custom_minimum_size = Vector2(256, 32)
 layout_mode = 2
@@ -171,6 +183,27 @@ structure_name = "Basic Wall Corner"
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 8
+
+[node name="Objectives" type="VBoxContainer" parent="GUI/MarginContainer" unique_id=1080392347]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 200)
+
+[node name="Title" type="Label" parent="GUI/MarginContainer/Objectives" unique_id=1565487839]
+layout_mode = 2
+text = "Test Objective"
+label_settings = SubResource("LabelSettings_klosm")
+horizontal_alignment = 2
+
+[node name="Description" type="Label" parent="GUI/MarginContainer/Objectives" unique_id=157629277]
+custom_maximum_size = Vector2(256, -1)
+layout_mode = 2
+text = "Random somewhat lengthy description of a test objective"
+horizontal_alignment = 2
+autowrap_mode = 3
 
 [node name="PauseMenu" type="ColorRect" parent="GUI" unique_id=1769061678]
 visible = false

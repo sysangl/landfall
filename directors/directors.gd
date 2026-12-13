@@ -14,3 +14,4 @@ func initialise() -> void:
 			await director.run()
 	
 	loaded.emit()
+	Global.directors_loaded.emit()

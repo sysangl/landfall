@@ -1,9 +1,13 @@
 extends Node
 
+
+
 ## Game vars
 var current_stage:int = 0
 
+signal directors_loaded
 var directors: Directors
+var objectives_director: ObjectivesDirector
 var objectives_target:int = -1
 var objectives_current:int = 0
 
@@ -46,7 +50,6 @@ enum FACTIONS {
 	ENEMY_FACTION_2
 }
 
-var objectives_director: ObjectivesDirector
 
 ## Functions
 
