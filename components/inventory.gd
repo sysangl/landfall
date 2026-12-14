@@ -6,6 +6,7 @@ signal added_item
 @export var inventory : Dictionary[String, int] = {}
 
 func add_item(id:String, amount:int):
+	print('Adding ', id, ' [%s]' % amount)
 	if inventory.keys().has(id):
 		inventory[id] += amount
 	else:

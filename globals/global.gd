@@ -52,6 +52,12 @@ enum FACTIONS {
 
 signal loot_gained(entity, loot)
 
+func add_resource(entity:Node3D, resources:Dictionary[String, int]):
+	#if !entity.has_meta('inventory_component'):
+		#return
+	for item in resources.keys():
+		entity.inventory_component.add_item(item, resources[item])
+	print(entity, ' recieved ', resources)
 
 ## Functions
 

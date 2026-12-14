@@ -12,6 +12,8 @@ extends Control
 @onready var o_banner = $MarginContainer/ObjectivesBanner
 @onready var _coordinates_display = $MarginContainer/Coordinates
 
+@onready var _inventory = $MarginContainer/Inventory
+
 func _ready() -> void:
 	pause_menu.hide()
 	GlobalInput.connect('toggle_pause_menu', _toggle_pause_menu)

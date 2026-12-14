@@ -19,7 +19,8 @@ func _ready() -> void:
 		health.connect('destroyed', _on_destroyed)
 		
 func _on_hit(attack:Attack):
-	Global.loot_gained.emit(Global.player_node, resources)
+	#Global.loot_gained.emit(Global.player_node, resources)
+	Global.add_resource(attack.origin, resources)
 
 func _on_destroyed():
 	$Model.hide()

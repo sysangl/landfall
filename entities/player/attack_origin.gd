@@ -28,7 +28,7 @@ func _attack():
 	if cooldown_timer.time_left == 0.0:
 		for i in range(burst):
 			var b = bullet.instantiate()
-			b.attack.origin = Global.player_node
+			b.origin = Global.player_node
 			Global.world_root.add_child(b)
 			b.transform = global_transform
 			cooldown_timer.start()
