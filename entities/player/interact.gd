@@ -50,11 +50,19 @@ func _interact_left_click():
 
 func _build_left_click():
 	if structure_to_build:
-		if Global.player_node.inventory_component.has_enough('copper', 5):
-			var structure = structure_to_build.instantiate()
+		var can_build = true
+		var structure = structure_to_build.instantiate()
+		for resource_id in structure.material_cost.keys():
+			if !Global.player_node.inventory_component.has_enough(resource_id, structure.material_cost[resource_id]):
+				can_build = false
+		if can_build:
 			Global.world_root.add_child(structure)
 			structure.global_transform = marker.global_transform
-			Global.player_node.inventory_component.remove_item('copper', 5)
+			for resource_id in structure.material_cost.keys():
+				Global.player_node.inventory_component.remove_item(resource_id, structure.material_cost[resource_id])
+
+		else:
+			structure.queue_free()
 
 func _toggle_build_mode():
 	if build:
