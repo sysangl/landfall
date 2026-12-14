@@ -34,8 +34,7 @@ size = Vector3(1, 0.6269531, 1)
 size = Vector3(0.19, 0.17, 0.685)
 
 [sub_resource type="FogMaterial" id="FogMaterial_klosm"]
-density = -4.0
-edge_fade = 1e-05
+density = -8.0
 
 [node name="Player" type="CharacterBody3D" unique_id=169714778 node_paths=PackedStringArray("inventory_component")]
 collision_layer = 2
@@ -64,11 +63,12 @@ current = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Model" unique_id=1745010540]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.21498775, 1.2485919e-08)
+layers = 2
 mesh = SubResource("BoxMesh_qiwj3")
 
 [node name="MinimapPointer" type="MeshInstance3D" parent="Model" unique_id=1582024240]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 40, 0)
-layers = 512
+layers = 2
 mesh = SubResource("PrismMesh_klosm")
 
 [node name="GUI" parent="." unique_id=1317640193 node_paths=PackedStringArray("_player") instance=ExtResource("2_26q78")]
@@ -124,7 +124,15 @@ script = ExtResource("15_gx6sm")
 metadata/_custom_type_script = "uid://gsd05ieo8dme"
 
 [node name="FogVolume" type="FogVolume" parent="." unique_id=1842622989]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
-size = Vector3(100, 16, 100)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+size = Vector3(60, 20, 60)
 shape = 2
 material = SubResource("FogMaterial_klosm")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2125759220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25, 0)
+light_energy = 0.001
+light_volumetric_fog_energy = 0.0
+light_size = 1.0
+omni_range = 50.0
+omni_attenuation = -2.435

@@ -45,7 +45,7 @@ func _ready() -> void:
 	
 	var fog = FogVolume.new()
 	fog.shape = RenderingServer.FOG_VOLUME_SHAPE_BOX
-	fog.size = Vector3(Global.world_director.chunk_side_length,30,Global.world_director.chunk_side_length)
+	fog.size = Vector3(Global.world_director.chunk_side_length,20,Global.world_director.chunk_side_length)
 	fog.material = preload("res://assets/materials/fog_of_war.tres")
 	self.add_child(fog)
 	
