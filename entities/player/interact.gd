@@ -49,9 +49,12 @@ func _interact_left_click():
 	attack.emit()
 
 func _build_left_click():
-	var structure = structure_to_build.instantiate()
-	Global.world_root.add_child(structure)
-	structure.global_transform = marker.global_transform
+	if structure_to_build:
+		if Global.player_node.inventory_component.has_enough('copper', 5):
+			var structure = structure_to_build.instantiate()
+			Global.world_root.add_child(structure)
+			structure.global_transform = marker.global_transform
+			Global.player_node.inventory_component.remove_item('copper', 5)
 
 func _toggle_build_mode():
 	if build:
