@@ -13,6 +13,7 @@ func _ready() -> void:
 	
 func run():
 	environment.environment = load('res://scenes/worlds/base_world/base_environment.tres')
+	#environment.environment.volumetric_fog_enabled = false
 	sun_moon.shadow_enabled = true
 	sun_moon.rotation_degrees.x = -165
 	add_child(environment)

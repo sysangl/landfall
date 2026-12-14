@@ -1,9 +1,26 @@
 [gd_scene format=3 uid="uid://fikw80l0q6x5"]
 
-[ext_resource type="Script" uid="uid://dbu4m7ehm7jg7" path="res://entities/player/ui.gd" id="1_8svfj"]
-[ext_resource type="Script" uid="uid://v5dfso0jvl15" path="res://entities/player/minimap_camera.gd" id="1_oeqfp"]
+[ext_resource type="Script" uid="uid://dbu4m7ehm7jg7" path="res://entities/player/ui.gd" id="1_o0h8l"]
+[ext_resource type="Script" uid="uid://v5dfso0jvl15" path="res://entities/player/minimap_camera.gd" id="2_yvxyg"]
+[ext_resource type="PackedScene" uid="uid://cg3l7d6htyxr8" path="res://menus/build_menu/build_menu_structure_button.tscn" id="3_1redy"]
+[ext_resource type="Texture2D" uid="uid://dp8ic0etudrl7" path="res://assets/textures/icons/placeholder_wall_basic.png" id="4_us5t2"]
+[ext_resource type="PackedScene" uid="uid://ba65kyom8y4bh" path="res://structures/structural/wall_basic.tscn" id="5_7seos"]
+[ext_resource type="Texture2D" uid="uid://c4i334ul8w57j" path="res://assets/textures/icons/placeholder_wall_corner_basic.png" id="6_8blfd"]
+[ext_resource type="PackedScene" uid="uid://blt8mfmhxdadm" path="res://structures/structural/wall_corner_basic.tscn" id="7_p03de"]
+[ext_resource type="Texture2D" uid="uid://dq7fhwwhfquec" path="res://assets/textures/cursors.png" id="8_kqh8x"]
 
-[node name="UI" type="Control" unique_id=283564835 node_paths=PackedStringArray("pause_menu")]
+[sub_resource type="LabelSettings" id="LabelSettings_klosm"]
+font_size = 18
+outline_size = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_ambiy"]
+font_size = 64
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3ovn"]
+atlas = ExtResource("8_kqh8x")
+region = Rect2(0, 0, 64, 64)
+
+[node name="GUI" type="Control" unique_id=1317640193 node_paths=PackedStringArray("pause_menu", "_player", "cursor")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,10 +28,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("1_8svfj")
+script = ExtResource("1_o0h8l")
 pause_menu = NodePath("PauseMenu")
+_player = NodePath("")
+cursor = NodePath("Cursor")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2026935466]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=54942339]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,34 +46,112 @@ theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
-[node name="ProgressBar" type="ProgressBar" parent="MarginContainer" unique_id=1667096220]
+[node name="Coordinates" type="Label" parent="MarginContainer" unique_id=1993074120]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 40)
+text = "(100,0,100)"
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer" unique_id=2003060716]
 custom_minimum_size = Vector2(256, 32)
 layout_mode = 2
 size_flags_horizontal = 0
-size_flags_vertical = 8
 mouse_filter = 2
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="MarginContainer" unique_id=25077015]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MarginContainer" unique_id=929905376]
 custom_minimum_size = Vector2(256, 192)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
 focus_mode = 0
 
-[node name="SubViewport" type="SubViewport" parent="MarginContainer/SubViewportContainer" unique_id=970438226]
+[node name="SubViewport" type="SubViewport" parent="MarginContainer/SubViewportContainer" unique_id=157775156]
 handle_input_locally = false
 size = Vector2i(256, 192)
 size_2d_override = Vector2i(128, 96)
 size_2d_override_stretch = true
 render_target_update_mode = 4
 
-[node name="Camera3D" type="Camera3D" parent="MarginContainer/SubViewportContainer/SubViewport" unique_id=758122953]
+[node name="Camera3D" type="Camera3D" parent="MarginContainer/SubViewportContainer/SubViewport" unique_id=545996114]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 70, 0)
 projection = 1
-size = 15.0
-script = ExtResource("1_oeqfp")
+size = 40.0
+script = ExtResource("2_yvxyg")
 
-[node name="PauseMenu" type="ColorRect" parent="." unique_id=1769061678]
+[node name="BuildMenu" type="VBoxContainer" parent="MarginContainer" unique_id=358174944]
+custom_minimum_size = Vector2(620, 420)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mouse_filter = 0
+
+[node name="Label" type="Label" parent="MarginContainer/BuildMenu" unique_id=1141628014]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/BuildMenu" unique_id=1696757512]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/BuildMenu/ScrollContainer" unique_id=607774505]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+columns = 6
+
+[node name="BuildMenuStructureButton" parent="MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1016713897 instance=ExtResource("3_1redy")]
+layout_mode = 2
+texture_normal = ExtResource("4_us5t2")
+structure = ExtResource("5_7seos")
+structure_name = "Basic Wall"
+
+[node name="BuildMenuStructureButton2" parent="MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1482036474 instance=ExtResource("3_1redy")]
+layout_mode = 2
+texture_normal = ExtResource("6_8blfd")
+structure = ExtResource("7_p03de")
+structure_name = "Basic Wall Corner"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/BuildMenu" unique_id=537866091]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Objectives" type="VBoxContainer" parent="MarginContainer" unique_id=1231470898]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 200)
+
+[node name="Title" type="Label" parent="MarginContainer/Objectives" unique_id=696109947]
+layout_mode = 2
+text = "Test Objective"
+label_settings = SubResource("LabelSettings_klosm")
+horizontal_alignment = 2
+
+[node name="Description" type="Label" parent="MarginContainer/Objectives" unique_id=543911659]
+custom_maximum_size = Vector2(256, -1)
+layout_mode = 2
+text = "Random somewhat lengthy description of a test objective"
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="ObjectivesBanner" type="Label" parent="MarginContainer" unique_id=956296921]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "OBJECTIVE UPDATED"
+label_settings = SubResource("LabelSettings_ambiy")
+
+[node name="Inventory" type="GridContainer" parent="MarginContainer" unique_id=255891098]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+columns = 3
+
+[node name="PauseMenu" type="ColorRect" parent="." unique_id=1045629281]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -63,7 +160,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6627451)
 
-[node name="CenterContainer" type="CenterContainer" parent="PauseMenu" unique_id=2034496509]
+[node name="CenterContainer" type="CenterContainer" parent="PauseMenu" unique_id=172447551]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -71,29 +168,44 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/CenterContainer" unique_id=1019531487]
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/CenterContainer" unique_id=1985923009]
 layout_mode = 2
 
-[node name="Continue" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=1066840943]
+[node name="Continue" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=1458091416]
 layout_mode = 2
 text = "Continue"
 
-[node name="Settings" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=265417348]
+[node name="Settings" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=89257694]
 layout_mode = 2
+disabled = true
 text = "Settings"
 
-[node name="Database" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=533184696]
+[node name="Database" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=334559217]
 layout_mode = 2
+disabled = true
 text = "Database"
 
-[node name="SaveGame" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=1234988854]
+[node name="SaveGame" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=1923337136]
 layout_mode = 2
+disabled = true
 text = "Save Game"
 
-[node name="MainMenu" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=90404015]
+[node name="MainMenu" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=294589094]
 layout_mode = 2
 text = "Exit to Main Menu"
 
-[node name="Desktop" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=673397677]
+[node name="Desktop" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=2123848621]
 layout_mode = 2
 text = "Exit to Desktop"
+
+[node name="Cursor" type="TextureRect" parent="." unique_id=593627324]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.5, -0.5)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_j3ovn")
+stretch_mode = 4

@@ -1,18 +1,11 @@
 [gd_scene format=3 uid="uid://b0724d80bp67i"]
 
 [ext_resource type="Script" uid="uid://ttq0tkcsbpav" path="res://entities/player/player.gd" id="1_symyc"]
-[ext_resource type="Script" uid="uid://dbu4m7ehm7jg7" path="res://entities/player/ui.gd" id="2_8fjmc"]
+[ext_resource type="PackedScene" uid="uid://fikw80l0q6x5" path="res://entities/player/ui.tscn" id="2_26q78"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_sglur"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_bls4j"]
-[ext_resource type="Script" uid="uid://v5dfso0jvl15" path="res://entities/player/minimap_camera.gd" id="3_qiwj3"]
-[ext_resource type="PackedScene" uid="uid://cg3l7d6htyxr8" path="res://menus/build_menu/build_menu_structure_button.tscn" id="4_wvtmh"]
-[ext_resource type="Texture2D" uid="uid://dp8ic0etudrl7" path="res://assets/textures/icons/placeholder_wall_basic.png" id="5_7thud"]
 [ext_resource type="Script" uid="uid://baf0k7lsjxdcq" path="res://entities/player/interact.gd" id="5_fkugw"]
 [ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="7_26q78"]
-[ext_resource type="Texture2D" uid="uid://c4i334ul8w57j" path="res://assets/textures/icons/placeholder_wall_corner_basic.png" id="7_j3ovn"]
-[ext_resource type="PackedScene" uid="uid://ba65kyom8y4bh" path="res://structures/structural/wall_basic.tscn" id="7_qiwj3"]
-[ext_resource type="PackedScene" uid="uid://blt8mfmhxdadm" path="res://structures/structural/wall_corner_basic.tscn" id="8_afbqv"]
-[ext_resource type="Texture2D" uid="uid://dq7fhwwhfquec" path="res://assets/textures/cursors.png" id="9_afbqv"]
 [ext_resource type="Script" uid="uid://del2pjlymsyqs" path="res://entities/player/attack_origin.gd" id="9_bectd"]
 [ext_resource type="Script" uid="uid://gsd05ieo8dme" path="res://components/inventory.gd" id="15_gx6sm"]
 
@@ -34,26 +27,15 @@ emission_energy_multiplier = 3.32
 material = SubResource("StandardMaterial3D_bls4j")
 size = Vector3(1, 1.35, 0.09)
 
-[sub_resource type="FogMaterial" id="FogMaterial_klosm"]
-density = -8.0
-edge_fade = 0.18660618
-
-[sub_resource type="LabelSettings" id="LabelSettings_klosm"]
-font_size = 18
-outline_size = 1
-
-[sub_resource type="LabelSettings" id="LabelSettings_ambiy"]
-font_size = 64
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j3ovn"]
-atlas = ExtResource("9_afbqv")
-region = Rect2(0, 0, 64, 64)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(1, 0.6269531, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_klosm"]
 size = Vector3(0.19, 0.17, 0.685)
+
+[sub_resource type="FogMaterial" id="FogMaterial_klosm"]
+density = -4.0
+edge_fade = 1e-05
 
 [node name="Player" type="CharacterBody3D" unique_id=169714778 node_paths=PackedStringArray("inventory_component")]
 collision_layer = 2
@@ -89,201 +71,8 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4
 layers = 512
 mesh = SubResource("PrismMesh_klosm")
 
-[node name="FogVolume" type="FogVolume" parent="." unique_id=1842622989]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, 0)
-size = Vector3(100, 100, 100)
-shape = 2
-material = SubResource("FogMaterial_klosm")
-
-[node name="GUI" type="Control" parent="." unique_id=283564835 node_paths=PackedStringArray("pause_menu", "_player", "cursor")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("2_8fjmc")
-pause_menu = NodePath("PauseMenu")
+[node name="GUI" parent="." unique_id=1317640193 node_paths=PackedStringArray("_player") instance=ExtResource("2_26q78")]
 _player = NodePath("..")
-cursor = NodePath("Cursor")
-
-[node name="MarginContainer" type="MarginContainer" parent="GUI" unique_id=2026935466]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 32
-
-[node name="Coordinates" type="Label" parent="GUI/MarginContainer" unique_id=1140927890]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 40)
-text = "(100,0,100)"
-
-[node name="ProgressBar" type="ProgressBar" parent="GUI/MarginContainer" unique_id=1667096220]
-custom_minimum_size = Vector2(256, 32)
-layout_mode = 2
-size_flags_horizontal = 0
-mouse_filter = 2
-
-[node name="SubViewportContainer" type="SubViewportContainer" parent="GUI/MarginContainer" unique_id=25077015]
-custom_minimum_size = Vector2(256, 192)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-focus_mode = 0
-
-[node name="SubViewport" type="SubViewport" parent="GUI/MarginContainer/SubViewportContainer" unique_id=970438226]
-handle_input_locally = false
-size = Vector2i(256, 192)
-size_2d_override = Vector2i(128, 96)
-size_2d_override_stretch = true
-render_target_update_mode = 4
-
-[node name="Camera3D" type="Camera3D" parent="GUI/MarginContainer/SubViewportContainer/SubViewport" unique_id=758122953]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 70, 0)
-projection = 1
-size = 40.0
-script = ExtResource("3_qiwj3")
-
-[node name="BuildMenu" type="VBoxContainer" parent="GUI/MarginContainer" unique_id=1472473135]
-custom_minimum_size = Vector2(620, 420)
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 8
-mouse_filter = 0
-
-[node name="Label" type="Label" parent="GUI/MarginContainer/BuildMenu" unique_id=707244847]
-layout_mode = 2
-
-[node name="ScrollContainer" type="ScrollContainer" parent="GUI/MarginContainer/BuildMenu" unique_id=53494422]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="GridContainer" type="GridContainer" parent="GUI/MarginContainer/BuildMenu/ScrollContainer" unique_id=863360425]
-layout_mode = 2
-size_flags_horizontal = 2
-size_flags_vertical = 0
-columns = 6
-
-[node name="BuildMenuStructureButton" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1016713897 instance=ExtResource("4_wvtmh")]
-layout_mode = 2
-texture_normal = ExtResource("5_7thud")
-structure = ExtResource("7_qiwj3")
-structure_name = "Basic Wall"
-
-[node name="BuildMenuStructureButton2" parent="GUI/MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1300499216 instance=ExtResource("4_wvtmh")]
-layout_mode = 2
-texture_normal = ExtResource("7_j3ovn")
-structure = ExtResource("8_afbqv")
-structure_name = "Basic Wall Corner"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="GUI/MarginContainer/BuildMenu" unique_id=731702040]
-custom_minimum_size = Vector2(0, 64)
-layout_mode = 2
-size_flags_vertical = 8
-
-[node name="Objectives" type="VBoxContainer" parent="GUI/MarginContainer" unique_id=1080392347]
-custom_minimum_size = Vector2(256, 256)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 200)
-
-[node name="Title" type="Label" parent="GUI/MarginContainer/Objectives" unique_id=1565487839]
-layout_mode = 2
-text = "Test Objective"
-label_settings = SubResource("LabelSettings_klosm")
-horizontal_alignment = 2
-
-[node name="Description" type="Label" parent="GUI/MarginContainer/Objectives" unique_id=157629277]
-custom_maximum_size = Vector2(256, -1)
-layout_mode = 2
-text = "Random somewhat lengthy description of a test objective"
-horizontal_alignment = 2
-autowrap_mode = 3
-
-[node name="ObjectivesBanner" type="Label" parent="GUI/MarginContainer" unique_id=873219248]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "OBJECTIVE UPDATED"
-label_settings = SubResource("LabelSettings_ambiy")
-
-[node name="Inventory" type="GridContainer" parent="GUI/MarginContainer" unique_id=1349075409]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-columns = 3
-
-[node name="PauseMenu" type="ColorRect" parent="GUI" unique_id=1769061678]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.6627451)
-
-[node name="CenterContainer" type="CenterContainer" parent="GUI/PauseMenu" unique_id=2034496509]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="GUI/PauseMenu/CenterContainer" unique_id=1019531487]
-layout_mode = 2
-
-[node name="Continue" type="Button" parent="GUI/PauseMenu/CenterContainer/VBoxContainer" unique_id=1066840943]
-layout_mode = 2
-text = "Continue"
-
-[node name="Settings" type="Button" parent="GUI/PauseMenu/CenterContainer/VBoxContainer" unique_id=265417348]
-layout_mode = 2
-disabled = true
-text = "Settings"
-
-[node name="Database" type="Button" parent="GUI/PauseMenu/CenterContainer/VBoxContainer" unique_id=533184696]
-layout_mode = 2
-disabled = true
-text = "Database"
-
-[node name="SaveGame" type="Button" parent="GUI/PauseMenu/CenterContainer/VBoxContainer" unique_id=1234988854]
-layout_mode = 2
-disabled = true
-text = "Save Game"
-
-[node name="MainMenu" type="Button" parent="GUI/PauseMenu/CenterContainer/VBoxContainer" unique_id=90404015]
-layout_mode = 2
-text = "Exit to Main Menu"
-
-[node name="Desktop" type="Button" parent="GUI/PauseMenu/CenterContainer/VBoxContainer" unique_id=673397677]
-layout_mode = 2
-text = "Exit to Desktop"
-
-[node name="Cursor" type="TextureRect" parent="GUI" unique_id=1887675051]
-custom_minimum_size = Vector2(16, 16)
-custom_maximum_size = Vector2(16, 16)
-layout_mode = 0
-offset_right = 16.0
-offset_bottom = 16.0
-offset_transform_enabled = true
-offset_transform_position_ratio = Vector2(-0.5, -0.5)
-mouse_filter = 2
-texture = SubResource("AtlasTexture_j3ovn")
-stretch_mode = 4
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=514136897]
 script = ExtResource("2_sglur")
@@ -333,3 +122,9 @@ mesh = SubResource("BoxMesh_klosm")
 [node name="InventoryComponent" type="Node3D" parent="." unique_id=1909336742]
 script = ExtResource("15_gx6sm")
 metadata/_custom_type_script = "uid://gsd05ieo8dme"
+
+[node name="FogVolume" type="FogVolume" parent="." unique_id=1842622989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+size = Vector3(100, 16, 100)
+shape = 2
+material = SubResource("FogMaterial_klosm")

@@ -26,7 +26,7 @@ size = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_haxog"]
 material = SubResource("StandardMaterial3D_1m2ag")
-size = Vector3(1.231836, 2.694275, 1.0150391)
+size = Vector3(1.231836, 3.4501648, 1.0150391)
 
 [sub_resource type="BoxMesh" id="BoxMesh_vwb5g"]
 material = SubResource("StandardMaterial3D_1m2ag")
@@ -59,11 +59,11 @@ shape = SubResource("BoxShape3D_klosm")
 [node name="Model" type="Node3D" parent="." unique_id=966812592]
 
 [node name="Rock" type="MeshInstance3D" parent="Model" unique_id=620367458]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8549361, 1.0106812, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8549361, 1.4768589, 0)
 mesh = SubResource("BoxMesh_klosm")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Model" unique_id=1064543542]
-transform = Transform3D(0.81704867, -0.28538188, 0.50098765, 0.329748, 0.94406897, 0, -0.47296688, 0.16519968, 0.86545444, -1.2355875, 0.30086577, 0)
+transform = Transform3D(0.81704867, -0.28538188, 0.50098765, 0.329748, 0.94406897, 0, -0.47296688, 0.16519968, 0.86545444, -1.2355875, 0.7670435, 0)
 mesh = SubResource("BoxMesh_ambiy")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Model/MeshInstance3D2" unique_id=333094983]
@@ -91,23 +91,23 @@ transform = Transform3D(0.8170488, -0.28538188, 0.50098765, 0.32974815, 0.944068
 mesh = SubResource("BoxMesh_ambiy")
 
 [node name="Rock2" type="MeshInstance3D" parent="Model" unique_id=1823938100]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16519272, 1.1627998, 0.68142873)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16519272, 1.2510326, 0.68142873)
 mesh = SubResource("BoxMesh_haxog")
 
 [node name="Rock3" type="MeshInstance3D" parent="Model" unique_id=1732709308]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27922285, 0.43663383, -0.13313681)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27922285, 0.9028115, -0.13313681)
 mesh = SubResource("BoxMesh_vwb5g")
 
 [node name="Rock4" type="MeshInstance3D" parent="Model" unique_id=63264590]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50647175, 0.54651237, 0.28525817)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50647175, 1.0126901, 0.28525817)
 mesh = SubResource("BoxMesh_2moo8")
 
 [node name="Rock5" type="MeshInstance3D" parent="Model" unique_id=1075163367]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3156265, -0.15410256, -0.20153761)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3156265, 0.31207514, -0.20153761)
 mesh = SubResource("BoxMesh_vmem3")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Model" unique_id=1700894016]
-transform = Transform3D(0.8170488, -0.28538188, 0.50098765, 0.32974815, 0.94406897, 3.632158e-08, -0.47296688, 0.16519968, 0.86545444, -0.118976, 2.0155597, 0.19066584)
+transform = Transform3D(0.8170488, -0.28538188, 0.50098765, 0.32974815, 0.94406897, 3.632158e-08, -0.47296688, 0.16519968, 0.86545444, -0.118976, 2.4817374, 0.19066584)
 mesh = SubResource("BoxMesh_ambiy")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Model/MeshInstance3D3" unique_id=1162704305]
@@ -119,7 +119,7 @@ transform = Transform3D(0.858634, 0.4937478, 0.13770033, 0.07471892, 0.14520706,
 mesh = SubResource("BoxMesh_ambiy")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="Model" unique_id=400867232]
-transform = Transform3D(0.8170488, -0.28538173, 0.5009876, 0.32974818, 0.9440689, 2.9802322e-08, -0.47296688, 0.16519961, 0.86545444, 0.53829896, 1.2977487, 0.95384955)
+transform = Transform3D(0.8170488, -0.28538173, 0.5009876, 0.32974818, 0.9440689, 2.9802322e-08, -0.47296688, 0.16519961, 0.86545444, 0.53829896, 1.7639264, 0.95384955)
 mesh = SubResource("BoxMesh_ambiy")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Model/MeshInstance3D4" unique_id=1933513964]

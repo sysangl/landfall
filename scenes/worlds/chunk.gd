@@ -43,6 +43,12 @@ func _ready() -> void:
 	label.global_position = Vector3(coordinates.x * Global.world_director.chunk_side_length, 5, coordinates.y * Global.world_director.chunk_side_length)
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	
+	var fog = FogVolume.new()
+	fog.shape = RenderingServer.FOG_VOLUME_SHAPE_BOX
+	fog.size = Vector3(Global.world_director.chunk_side_length,30,Global.world_director.chunk_side_length)
+	fog.material = preload("res://assets/materials/fog_of_war.tres")
+	self.add_child(fog)
+	
 	var material = StandardMaterial3D.new()
 	seed(Global.terrain_seed + idx)
 	material.albedo_color = Color.DARK_OLIVE_GREEN
