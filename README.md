@@ -32,8 +32,16 @@ Click - Interact/Shoot
 Click - Select structure/Build structure
 
 
+## Mining
+1. You can find Small and Large copper ore dotted around.
+2. In Normal mode, click on the ore to shoot it.
+3. Keep shooting until it breaks.
+4. Copper should appear in your inventory (at the top of your screen)
+
 ## Building 
 1. Switch to Build mode, default 'B'
 2. Select a structure from the bottom left corner
-3. Click where you want to build the structure
+3. Make sure you have enough materials to build the structure. Required materials can be found above the build menu.
+4. Click where you want to build the structure
+
 
