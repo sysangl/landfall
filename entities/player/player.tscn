@@ -35,6 +35,7 @@ size = Vector3(0.19, 0.17, 0.685)
 
 [sub_resource type="FogMaterial" id="FogMaterial_klosm"]
 density = -8.0
+edge_fade = 1e-05
 
 [node name="Player" type="CharacterBody3D" unique_id=169714778 node_paths=PackedStringArray("inventory_component")]
 collision_layer = 2
@@ -125,7 +126,7 @@ metadata/_custom_type_script = "uid://gsd05ieo8dme"
 
 [node name="FogVolume" type="FogVolume" parent="." unique_id=1842622989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
-size = Vector3(60, 20, 60)
+size = Vector3(60, 25, 60)
 shape = 2
 material = SubResource("FogMaterial_klosm")
 

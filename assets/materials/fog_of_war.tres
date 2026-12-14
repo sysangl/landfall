@@ -2,5 +2,4 @@
 
 [resource]
 density = 0.5
-albedo = Color(0.43299058, 0.43299055, 0.43299055, 1)
 edge_fade = 1e-05
