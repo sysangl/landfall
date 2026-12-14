@@ -25,9 +25,9 @@ var features = {
 	"res://scenes/environment/rocky_outcrop_1.tscn" : 1,
 	"res://scenes/environment/boulder_1.tscn": 0.6,
 	"res://scenes/environment/tree_1.tscn": 0.2,
-	"res://scenes/deposits/small_copper_ore.tscn" : 0.1
+	"res://scenes/deposits/small_copper_ore.tscn" : 0.4
 }
-var feature_count:= 20 # per chunk
+var feature_count:= 30 # per chunk
 var feature_list = []
 var feature_weights = []
 
