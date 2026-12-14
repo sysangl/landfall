@@ -5,7 +5,7 @@ extends Director
 class_name ThreadedWorldDirector
 
 
-@export var height_scale: float = 1
+@export var height_scale: float =1
 
 @export var chunk_side_length: int = 100
 var chunk_size: Vector2i
@@ -86,8 +86,10 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 	for i in range(vertex_count):
 		var vertex = vertices[i]
 		var height_value = height_noise.get_noise_2d(chunk_side_length*coords.x +vertex.x ,chunk_side_length*coords.y+ vertex.z)
-		vertex.y = height_value * height_scale
+		vertex.y = height_value * height_scale # clamp(height_scale/2, height_value * height_scale, height_scale) - height_scale/2
 		vertices[i] = vertex
+	
+	mesh_data[Mesh.ARRAY_VERTEX] = vertices
 	
 	array_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh_data)
 	var st = SurfaceTool.new()
