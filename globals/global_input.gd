@@ -16,6 +16,9 @@ var show_cursor := true
 func _process(_delta:float)->void:
 	var hovering_control = get_viewport().gui_get_hovered_control() != null
 	
+	if !Global.is_in_game:
+		return
+	
 	## Universal actions
 	if Input.is_action_just_pressed("rotate_camera"):
 		Global.previous_mouse_position = get_window().get_mouse_position()

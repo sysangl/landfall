@@ -17,7 +17,7 @@ func _ready() -> void:
 	Global.chunk_director = self
 	#Global.connect('player_loaded', _register_player)
 
-func render_chunks(chunk_coord:Vector2i, load_radius:int = 4, prime_radius:int= 5, unload_radius:int=6):
+func render_chunks(chunk_coord:Vector2i, load_radius:int = 3):
 	var loaded_chunk_count = (2*load_radius + 1)**2
 	var new_loaded_chunks:Array[Vector2i] = []
 	for i in range(loaded_chunk_count):

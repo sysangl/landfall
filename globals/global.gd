@@ -1,6 +1,6 @@
 extends Node
 
-
+var is_in_game = false
 
 ## Game vars
 var current_stage:int = 0
