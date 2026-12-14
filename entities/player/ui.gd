@@ -13,6 +13,7 @@ extends Control
 @onready var _coordinates_display = $MarginContainer/Coordinates
 
 @onready var _inventory = $MarginContainer/Inventory
+var _inventory_labels:Dictionary[String, Label]
 
 func _ready() -> void:
 	pause_menu.hide()
@@ -30,6 +31,17 @@ func _process(delta: float) -> void:
 	if GlobalInput.show_cursor:
 		cursor.position = get_window().get_mouse_position()
 	_coordinates_display.text = str(round(Global.player_node.global_position))
+	var pi = Global.player_node.inventory_component.inventory
+	for id in pi.keys():
+		if id not in _inventory_labels.keys():
+			var l = Label.new()
+			var ls = LabelSettings.new()
+			ls.font_size = 32
+			l.label_settings = ls
+			_inventory.add_child(l)
+			_inventory_labels[id] = l
+		_inventory_labels[id].text = "%s %s" % [id, pi[id]]
+	
 	
 func _update_objectives(title:String, desc: String):
 	o_title.text = title
