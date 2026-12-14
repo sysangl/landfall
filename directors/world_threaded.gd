@@ -21,11 +21,16 @@ var semaphore: Semaphore
 
 var chunk_queue:Array[Vector2i]
 
+var features = {
+	"res://scenes/environment/rocky_outcrop_1.tscn" : 1,
+	"res://scenes/environment/boulder_1.tscn": 0.6,
+	"res://scenes/environment/tree_1.tscn": 0.2
+}
 var feature_count:= 20 # per chunk
-var feature_list = [
-	preload("res://scenes/environment/rocky_outcrop_1.tscn"),
-	preload("res://scenes/environment/boulder_1.tscn")
-]
+var feature_list = []
+var feature_weights = []
+
+var rng = RandomNumberGenerator.new()
 
 func _ready() -> void:
 	priority = 11
@@ -35,7 +40,13 @@ func _ready() -> void:
 	semaphore = Semaphore.new()
 	thread = Thread.new()
 	
+	for feature_path in features.keys():
+		feature_list.append(load(feature_path))
+	feature_weights = features.values()
+	
+	
 	Global.world_director = self
+
 
 func run()->void:
 	print('Running terrain generator')
@@ -94,7 +105,8 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 	# generate chunk features
 	for i in range(feature_count):
 		seed(Global.terrain_seed + idx * i)
-		var feature = feature_list.pick_random().instantiate()
+
+		var feature = feature_list[rng.rand_weighted(feature_weights)].instantiate()
 		chunk.add_child(feature)
 		seed(Global.terrain_seed + idx * i)
 		var pos_x = randi_range(-chunk_side_length,chunk_side_length)/2

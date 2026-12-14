@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bgtljn1rbiesf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+size = Vector3(2, 5, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_klosm"]
+size = Vector3(0.34417725, 3.4041748, 0.38671875)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ajret"]
+size = Vector3(0.34417725, 2.0599976, 0.38671875)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qxims"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_knnab"]
+size = Vector3(1, 0.67785645, 0.65966797)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pspvu"]
+size = Vector3(0.70910645, 1.4884644, 0.65966797)
+
+[node name="Tree1" type="StaticBody3D" unique_id=198568158]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1629316061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_klosm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=825609440]
+transform = Transform3D(0.96958274, 0.20321296, 0.13643283, -0.20513107, 0.97873455, 0, -0.1335316, -0.027986625, 0.99064934, -0.025658965, 1.0635482, -0.03361237)
+mesh = SubResource("BoxMesh_klosm")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=427862232]
+transform = Transform3D(0.88180953, -0.21425049, 0.42012936, 0.26184595, 0.9633461, -0.058317427, -0.39223546, 0.16143402, 0.9055883, -0.191478, 2.2843938, 0.29526132)
+mesh = SubResource("BoxMesh_ajret")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1131286716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1910603, 0.3640306)
+mesh = SubResource("BoxMesh_qxims")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1492082425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28301716, 2.5704482, -0.19959769)
+mesh = SubResource("BoxMesh_knnab")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1642880794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5169314, 2.463072, -0.41774085)
+mesh = SubResource("BoxMesh_pspvu")
