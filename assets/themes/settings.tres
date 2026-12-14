@@ -1,0 +1,29 @@
+[gd_resource type="Theme" format=3 uid="uid://dwtc82ds8akx3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n0cus"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4xqu0"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lsvbp"]
+draw_center = false
+
+[resource]
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/styles/hover = SubResource("StyleBoxFlat_n0cus")
+Button/styles/normal = SubResource("StyleBoxFlat_4xqu0")
+MarginContainer/constants/margin_bottom = 32
+MarginContainer/constants/margin_left = 32
+MarginContainer/constants/margin_right = 32
+MarginContainer/constants/margin_top = 32
+TabBar/styles/tab_unselected = SubResource("StyleBoxFlat_lsvbp")
