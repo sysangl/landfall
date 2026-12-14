@@ -12,3 +12,4 @@ enum DAMAGE_TYPES {
 
 var attack_damage = 0.0
 var damage_type: DAMAGE_TYPES = DAMAGE_TYPES.KINETIC
+var origin

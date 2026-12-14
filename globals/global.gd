@@ -50,6 +50,8 @@ enum FACTIONS {
 	ENEMY_FACTION_2
 }
 
+signal loot_gained(entity, loot)
+
 
 ## Functions
 

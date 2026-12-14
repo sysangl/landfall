@@ -3,6 +3,10 @@ extends StaticBody3D
 @export var hitbox : HitboxComponent
 @export var health : HealthComponent
 
+@export var resources : Dictionary[String, int] = {
+	"copper" : 1
+}
+
 #var shake_timer:=Timer.new()
 
 func _ready() -> void:
@@ -15,7 +19,7 @@ func _ready() -> void:
 		health.connect('destroyed', _on_destroyed)
 		
 func _on_hit(attack:Attack):
-	pass
+	Global.loot_gained.emit(Global.player_node, resources)
 
 func _on_destroyed():
 	$Model.hide()
