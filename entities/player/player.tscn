@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://blt8mfmhxdadm" path="res://structures/structural/wall_corner_basic.tscn" id="8_afbqv"]
 [ext_resource type="Texture2D" uid="uid://dq7fhwwhfquec" path="res://assets/textures/cursors.png" id="9_afbqv"]
 [ext_resource type="Script" uid="uid://del2pjlymsyqs" path="res://entities/player/attack_origin.gd" id="9_bectd"]
+[ext_resource type="Script" uid="uid://gsd05ieo8dme" path="res://components/inventory.gd" id="15_gx6sm"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bectd"]
 radius = 0.7271378
@@ -54,10 +55,11 @@ size = Vector3(1, 0.6269531, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_klosm"]
 size = Vector3(0.19, 0.17, 0.685)
 
-[node name="Player" type="CharacterBody3D" unique_id=169714778]
+[node name="Player" type="CharacterBody3D" unique_id=169714778 node_paths=PackedStringArray("inventory_component")]
 collision_layer = 2
 collision_mask = 29
 script = ExtResource("1_symyc")
+inventory_component = NodePath("InventoryComponent")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=978085086]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6862491, 0)
@@ -214,6 +216,12 @@ size_flags_horizontal = 4
 text = "OBJECTIVE UPDATED"
 label_settings = SubResource("LabelSettings_ambiy")
 
+[node name="Inventory" type="GridContainer" parent="GUI/MarginContainer" unique_id=1349075409]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+columns = 3
+
 [node name="PauseMenu" type="ColorRect" parent="GUI" unique_id=1769061678]
 visible = false
 layout_mode = 1
@@ -318,3 +326,7 @@ cooldown = 1.0
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Interact/Attack2" unique_id=417966891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24203753)
 mesh = SubResource("BoxMesh_klosm")
+
+[node name="InventoryComponent" type="Node3D" parent="." unique_id=1909336742]
+script = ExtResource("15_gx6sm")
+metadata/_custom_type_script = "uid://gsd05ieo8dme"

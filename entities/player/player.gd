@@ -1,6 +1,7 @@
 class_name Player
 extends CharacterBody3D
 
+@export var inventory_component : InventoryComponent
 
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _camera: Camera3D = $CameraPivot/CameraArm/Camera3D
