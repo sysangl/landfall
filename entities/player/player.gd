@@ -35,9 +35,9 @@ func _ready() -> void:
 
 func _change_camera_zoom(zoom_in:bool = true):
 	if zoom_in:
-		$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z - 0.5, 5.0, 20.0)
+		$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z - 0.5, 5.0, 30.0)
 	else:
-		$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z + 0.5, 5.0, 20.0)
+		$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z + 0.5, 5.0, 30.0)
 
 func _unhandled_input(event: InputEvent) -> void:
 	var player_is_using_mouse := (

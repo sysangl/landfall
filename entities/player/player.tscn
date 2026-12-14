@@ -129,11 +129,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 size = Vector3(60, 25, 60)
 shape = 2
 material = SubResource("FogMaterial_klosm")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2125759220]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25, 0)
-light_energy = 0.001
-light_volumetric_fog_energy = 0.0
-light_size = 1.0
-omni_range = 50.0
-omni_attenuation = -2.435
