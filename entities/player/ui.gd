@@ -12,6 +12,8 @@ extends Control
 @onready var o_banner = $MarginContainer/ObjectivesBanner
 @onready var _coordinates_display = $MarginContainer/Coordinates
 
+@onready var _selected_structure_label = $MarginContainer/BuildMenu/Label
+
 @onready var _inventory = $MarginContainer/Inventory
 var _inventory_labels:Dictionary[String, Label]
 
@@ -24,7 +26,7 @@ func _ready() -> void:
 	_desktop_btn.connect('pressed', _exit_to_desktop)
 	o_banner.hide()
 	Global.objectives_director.connect('objective_updated', _update_objectives)
-	
+	GlobalInput.connect('b_selected_structure', _update_selected_structure)
 	
 
 func _process(delta: float) -> void:
@@ -42,7 +44,12 @@ func _process(delta: float) -> void:
 			_inventory_labels[id] = l
 		_inventory_labels[id].text = "%s %s" % [id, pi[id]]
 	
-	
+
+func _update_selected_structure(sbtn:BuildMenuStructureButton):
+	var structure:Structure = sbtn.structure.instantiate()
+	_selected_structure_label.text = 'Cost [%s]' % structure.material_cost
+	structure.queue_free()
+
 func _update_objectives(title:String, desc: String):
 	o_title.text = title
 	o_desc.text = desc
