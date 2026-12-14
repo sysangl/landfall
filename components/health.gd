@@ -2,7 +2,7 @@ extends Node3D
 class_name HealthComponent
 
 signal damaged
-signal destroyed
+signal destroyed(attack:Attack)
 
 @export var max_health := 20.0
 @export var current_health_override := -1.0
@@ -41,7 +41,7 @@ func damage(attack: Attack):
 		if free_on_kill:
 			get_parent().queue_free()
 		else:
-			destroyed.emit()
+			destroyed.emit(attack)
 	
 
 func _heal_over_time():

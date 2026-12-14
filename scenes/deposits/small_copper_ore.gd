@@ -22,7 +22,7 @@ func _on_hit(attack:Attack):
 	#Global.loot_gained.emit(Global.player_node, resources)
 	Global.add_resource(attack.origin, resources)
 
-func _on_destroyed():
+func _on_destroyed(_attack:Attack):
 	$Model.hide()
 	$Particles.emitting = true
 	await get_tree().create_timer(2).timeout
