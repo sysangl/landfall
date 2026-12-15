@@ -22,7 +22,7 @@ func _ready() -> void:
 	_built = prebuilt
 	if hologram:
 		$CollisionShape3D.disabled = true
-		$MeshInstance3D.set_surface_override_material(0, preload("res://assets/materials/wireframe.tres"))
+		#$MeshInstance3D.set_surface_override_material(0, preload("res://assets/materials/wireframe-red.tres"))
 		health_component.free()
 		hitbox_component.free()
 		fog_clear.free()
@@ -31,6 +31,15 @@ func _ready() -> void:
 			mesh.mesh.material.set_shader_parameter('dissolve_value', 0.0)
 		add_to_group('savable_structures')
 		health_component.connect('damaged', _damaged)
+
+func can_build_material():
+	$MeshInstance3D.set_surface_override_material(0, preload("res://assets/materials/wireframe-green.tres"))
+
+func no_resource_material():
+	$MeshInstance3D.set_surface_override_material(0, preload("res://assets/materials/wireframe-orange.tres"))
+
+func cant_build_material():
+	$MeshInstance3D.set_surface_override_material(0, preload("res://assets/materials/wireframe-red.tres"))
 
 func build(delta:float)->bool:
 	_current_build_time += delta

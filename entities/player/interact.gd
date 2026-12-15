@@ -22,6 +22,8 @@ var max_build_range = 19.5**2
 
 var _current_structure:Structure
 
+var collider:Node3D
+
 func _ready() -> void:
 	interact_timer.autostart = false
 	interact_timer.one_shot = false
@@ -53,19 +55,26 @@ func _process(delta: float) -> void:
 			if is_finished:
 				_current_structure = null
 	
+		if stb:
+			collider = Global.get_selected_collider()
+			if collider:
+				stb.cant_build_material()
+			elif _enough_resources(stb):
+				stb.can_build_material()
+			else:
+				stb.no_resource_material()
+
 func _interact_left_click():
 	attack.emit()
 
 func _build_left_click():
 	var can_build = true
-	var collider:Node3D = Global.get_selected_collider()
 	if collider:
 		print("Can't build: %s at location" % collider)
-		can_build = false
 		if collider is Structure:
 			if !collider._built:
 				_current_structure = collider
-			
+	
 	if structure_to_build and can_build:
 		var structure = structure_to_build.instantiate()
 		for resource_id in structure.material_cost.keys():
@@ -101,7 +110,13 @@ func _selected_structure(btn: BuildMenuStructureButton):
 	stb.hologram = true
 	marker.add_child(stb)
 
-
+func _enough_resources(structure)->bool:
+	for resource_id in structure.material_cost.keys():
+		if !Global.player_node.inventory_component.has_enough(resource_id, structure.material_cost[resource_id]):
+			return false
+	return true
+	
+	
 func _rotate_structure(cw: bool):
 	if cw:
 		marker.rotate_y(CW_90)
