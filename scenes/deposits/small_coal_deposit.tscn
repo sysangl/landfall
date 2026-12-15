@@ -6,25 +6,60 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 
+[sub_resource type="Gradient" id="Gradient_hgp67"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lmotp"]
+noise_type = 0
+fractal_type = 2
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6i0wb"]
+noise = SubResource("FastNoiseLite_lmotp")
+color_ramp = SubResource("Gradient_hgp67")
+invert = true
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1m2ag"]
-albedo_color = Color(0.6489566, 0.64895666, 0.64895666, 1)
+albedo_color = Color(0.12799647, 0.12799647, 0.12799644, 1)
+metallic = 0.55
+metallic_specular = 0.0
+roughness_texture = SubResource("NoiseTexture2D_6i0wb")
 
 [sub_resource type="BoxMesh" id="BoxMesh_klosm"]
 material = SubResource("StandardMaterial3D_1m2ag")
-size = Vector3(0.7, 1, 0.7)
+size = Vector3(0.28408203, 0.5473633, 0.34902343)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3e3n7"]
-albedo_color = Color(1, 0.7290856, 0.46431875, 1)
-metallic = 1.0
-metallic_specular = 1.0
-roughness = 0.57
+[sub_resource type="BoxMesh" id="BoxMesh_6i0wb"]
+material = SubResource("StandardMaterial3D_1m2ag")
+size = Vector3(0.28408203, 0.96203613, 0.34902343)
 
-[sub_resource type="BoxMesh" id="BoxMesh_ambiy"]
-material = SubResource("StandardMaterial3D_3e3n7")
-size = Vector3(0.2, 0.2, 0.2)
+[sub_resource type="BoxMesh" id="BoxMesh_lmotp"]
+material = SubResource("StandardMaterial3D_1m2ag")
+size = Vector3(0.28408203, 0.6918335, 0.34902343)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hgp67"]
+material = SubResource("StandardMaterial3D_1m2ag")
+size = Vector3(0.28408203, 0.85217285, 0.14082031)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yshnx"]
+material = SubResource("StandardMaterial3D_1m2ag")
+size = Vector3(0.28408203, 0.6977234, 0.34902343)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oko0w"]
+material = SubResource("StandardMaterial3D_1m2ag")
+size = Vector3(0.22456054, 0.43626404, 0.34902343)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0jx6d"]
+material = SubResource("StandardMaterial3D_1m2ag")
+size = Vector3(0.28408203, 0.22135925, 0.7462891)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ambiy"]
 size = Vector3(0.8, 1, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3e3n7"]
+albedo_color = Color(0.068351254, 0.023931205, 2.8577633e-08, 1)
+metallic = 0.68
+metallic_specular = 1.0
+roughness = 0.84
 
 [sub_resource type="BoxMesh" id="BoxMesh_qxims"]
 material = SubResource("StandardMaterial3D_3e3n7")
@@ -35,62 +70,43 @@ script = ExtResource("1_6i0wb")
 hitbox = NodePath("HitboxComponent")
 health = NodePath("HealthComponent")
 resources = Dictionary[String, int]({
-"copper": 1
+"coal": 1
 })
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1785671373]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+visible = false
 shape = SubResource("BoxShape3D_klosm")
 
 [node name="Model" type="Node3D" parent="." unique_id=966812592]
 
-[node name="Rock" type="MeshInstance3D" parent="Model" unique_id=620367458]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+[node name="Coal" type="MeshInstance3D" parent="Model" unique_id=620367458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22684401, 0.27368164, -0.14028393)
 mesh = SubResource("BoxMesh_klosm")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Model" unique_id=1064543542]
-transform = Transform3D(0.81704867, -0.28538188, 0.50098765, 0.329748, 0.94406897, 0, -0.47296688, 0.16519968, 0.86545444, -0.30738413, 0.30086577, 0)
-mesh = SubResource("BoxMesh_ambiy")
+[node name="Coal2" type="MeshInstance3D" parent="Model" unique_id=177533456]
+transform = Transform3D(0.9152227, 0, 0.4029484, 0, 1, 0, -0.4029484, 0, 0.9152227, 0.0004837513, 0.48101807, 0.1300809)
+mesh = SubResource("BoxMesh_6i0wb")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Model" unique_id=1544852402]
-transform = Transform3D(0.55317265, -0.19321425, -0.81035066, -0.22468808, 0.90208006, -0.3684653, 0.8021939, 0.38590115, 0.4555931, -0.2650882, 0.68218696, -0.3126055)
-mesh = SubResource("BoxMesh_ambiy")
+[node name="Coal3" type="MeshInstance3D" parent="Model" unique_id=619609654]
+transform = Transform3D(-0.41025668, 0, 0.91197, 0, 1, 0, -0.91197, 0, -0.41025668, -0.087218836, 0.34591675, 0.09905939)
+mesh = SubResource("BoxMesh_lmotp")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Model/MeshInstance3D3" unique_id=917285923]
-transform = Transform3D(0.590951, -0.21512806, -0.7774938, -0.25837716, 0.8625406, -0.43504518, 0.7642106, 0.45797744, 0.45413542, 0.28904837, 0.0797084, -0.5126461)
-mesh = SubResource("BoxMesh_ambiy")
+[node name="Coal4" type="MeshInstance3D" parent="Model" unique_id=39409702]
+transform = Transform3D(0.93715584, 0, -0.3489114, 0, 1, 0, 0.3489114, 0, 0.93715584, 0.011118233, 0.32553726, -0.17890534)
+mesh = SubResource("BoxMesh_hgp67")
 
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Model" unique_id=1956749977]
-transform = Transform3D(0.81704867, -0.28538188, 0.50098765, 0.329748, 0.94406897, 0, -0.47296688, 0.16519968, 0.86545444, 0.33957136, 0.30086577, 0.09178835)
-mesh = SubResource("BoxMesh_ambiy")
+[node name="Coal5" type="MeshInstance3D" parent="Model" unique_id=883110749]
+transform = Transform3D(-0.89457697, -3.819914e-09, 0.44691405, -3.4919445e-09, 1, 1.5575735e-09, -0.44691405, -1.6723031e-10, -0.89457697, 0.19191825, 0.2361052, 0.18046068)
+mesh = SubResource("BoxMesh_yshnx")
 
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Model/MeshInstance3D4" unique_id=1807376441]
-transform = Transform3D(0.9016389, -0.15990724, -0.40184182, 0.3002021, 0.9002426, 0.3153437, 0.31132936, -0.40495977, 0.8596984, 0.18701202, 0.49787825, 0.04062079)
-mesh = SubResource("BoxMesh_ambiy")
+[node name="Coal6" type="MeshInstance3D" parent="Model" unique_id=252023654]
+transform = Transform3D(-0.7880088, 0, -0.615664, 0, 1, 0, 0.615664, 0, -0.7880088, 0.20451751, 0.10537553, -0.18034007)
+mesh = SubResource("BoxMesh_oko0w")
 
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="Model" unique_id=1525685845]
-transform = Transform3D(-0.51765865, 0.20496482, 0.8306736, 0.7706464, 0.5334456, 0.34862557, -0.3716634, 0.8206245, -0.4340981, 0.0025619864, 0.93242246, 0.4009431)
-mesh = SubResource("BoxMesh_ambiy")
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="Model" unique_id=1181955879]
-transform = Transform3D(-0.61977994, -0.29891053, 0.7256204, 0.64066994, 0.3412739, 0.6878042, -0.4532273, 0.8911701, -0.020011932, 0.22334886, 0.14608622, 0.42984182)
-mesh = SubResource("BoxMesh_ambiy")
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="Model/MeshInstance3D6" unique_id=1992232577]
-transform = Transform3D(-0.61977994, -0.2989105, 0.7256204, 0.64066994, 0.3412739, 0.6878042, -0.4532273, 0.8911697, -0.020011913, 0.6411377, 0.26572022, 0.23287326)
-mesh = SubResource("BoxMesh_ambiy")
-
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="Model" unique_id=52364013]
-transform = Transform3D(-0.9481499, 0.014554046, 0.3174892, 0.31068438, 0.25297555, 0.9162307, -0.06698218, 0.9673629, -0.24438065, 0.02533628, 0.21597457, -0.31264526)
-mesh = SubResource("BoxMesh_ambiy")
-
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="Model/MeshInstance3D7" unique_id=997384526]
-transform = Transform3D(-0.9428957, 0.10949978, 0.3145743, 0.33258602, 0.25769037, 0.90718377, 0.018273689, 0.96000254, -0.27939343, 0.5375552, 0.45245272, 0.4830421)
-mesh = SubResource("BoxMesh_ambiy")
-
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="Model/MeshInstance3D7/MeshInstance3D7" unique_id=565350913]
-transform = Transform3D(-0.6481951, -0.66368985, 0.37330782, 0.40500927, 0.11466263, 0.90709424, -0.64483356, 0.73916733, 0.19447653, 0.22048503, -0.7887995, 0.23748624)
-mesh = SubResource("BoxMesh_ambiy")
+[node name="Coal7" type="MeshInstance3D" parent="Model" unique_id=1811750923]
+transform = Transform3D(-0.9999763, -0.004018098, -0.0056353435, -0.004926575, -0.15864438, 0.98732364, -0.004860997, 0.9873276, 0.1586209, -0.19018072, 0.26708284, 0.21570413)
+mesh = SubResource("BoxMesh_0jx6d")
 
 [node name="HitboxComponent" type="Area3D" parent="." unique_id=1688901789 node_paths=PackedStringArray("health_component")]
 collision_layer = 16
