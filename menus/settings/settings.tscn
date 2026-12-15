@@ -16,8 +16,6 @@ border_width_bottom = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n0cus"]
 bg_color = Color(0.33767337, 0.33767337, 0.33767337, 1)
-border_width_left = 14
-border_width_right = 14
 border_color = Color(0.8, 0.8, 0.8, 0)
 
 [node name="Settings" type="Control" unique_id=765460553]
@@ -69,41 +67,41 @@ metadata/_tab_index = 0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds" unique_id=1602184194]
 layout_mode = 2
+theme_override_constants/separation = 15
 
 [node name="Left" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer" unique_id=742620222]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 10
 
 [node name="Keybind" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=2131607184 instance=ExtResource("3_jykqg")]
 layout_mode = 2
+text = "Move Forward"
+action_selector = "forward"
+
+[node name="Keybind2" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=154026741 instance=ExtResource("3_jykqg")]
+layout_mode = 2
+text = "Move Backward"
+action_selector = "back"
+
+[node name="Keybind3" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=1719651962 instance=ExtResource("3_jykqg")]
+layout_mode = 2
+text = "Move Left"
+action_selector = "left"
+
+[node name="Keybind4" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=2129067487 instance=ExtResource("3_jykqg")]
+layout_mode = 2
+text = "Move Right"
+action_selector = "right"
 
 [node name="Panel" type="Panel" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer" unique_id=782235333]
-custom_minimum_size = Vector2(32, 0)
+custom_minimum_size = Vector2(5, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_n0cus")
 
 [node name="Right" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer" unique_id=1108132225]
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="Label" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Right" unique_id=573050274]
-layout_mode = 2
-text = "Move Forward"
-
-[node name="Button" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Right/Label" unique_id=779072283]
-custom_minimum_size = Vector2(128, 0)
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -128.0
-offset_top = -13.5
-offset_bottom = 13.5
-grow_horizontal = 0
-grow_vertical = 2
-text = "W"
 
 [node name="General" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=543414745]
 visible = false

@@ -1,21 +1,39 @@
 [gd_scene format=3 uid="uid://u0p5hmlj7qlg"]
 
+[ext_resource type="Script" uid="uid://cxa4wp4ewmcp" path="res://menus/settings/keybind_option.gd" id="1_72ouk"]
+[ext_resource type="Texture2D" uid="uid://c5l2cook2u5bg" path="res://assets/icons/arrows-rotate-solid-full.svg" id="2_ffdt3"]
+
 [node name="Keybind" type="Label" unique_id=2131607184]
 offset_right = 333.0
 offset_bottom = 23.0
-text = "Move Forward"
+text = "Action Name"
+script = ExtResource("1_72ouk")
 
-[node name="Button" type="Button" parent="." unique_id=1985318370]
-custom_minimum_size = Vector2(128, 0)
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=912924006]
+custom_maximum_size = Vector2(-1, 32)
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -128.0
-offset_top = -13.5
-offset_bottom = 13.5
+offset_left = -780.0
+offset_top = -324.0
+offset_bottom = 324.0
 grow_horizontal = 0
 grow_vertical = 2
+alignment = 2
+
+[node name="Reset" type="Button" parent="HBoxContainer" unique_id=1797021682]
+custom_minimum_size = Vector2(20, 16)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+icon = ExtResource("2_ffdt3")
+flat = true
+expand_icon = true
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=1985318370]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+disabled = true
 text = "W"
