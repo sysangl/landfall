@@ -10,21 +10,25 @@ class_name Structure
 
 @export var mesh: MeshInstance3D
 @export var fog_clear: Node3D
+@export var prebuilt:=false
 
 var hologram:=false
 var _built = false
 
+
 var _current_build_time:float = 0.0
 
 func _ready() -> void:
+	_built = prebuilt
 	if hologram:
 		$CollisionShape3D.disabled = true
-		$MeshInstance3D.transparency = 0.2
+		$MeshInstance3D.set_surface_override_material(0, preload("res://assets/materials/wireframe.tres"))
 		health_component.free()
 		hitbox_component.free()
 		fog_clear.free()
 	else:
-		mesh.mesh.material.set_shader_parameter('dissolve_value', 0.0)
+		if !prebuilt:
+			mesh.mesh.material.set_shader_parameter('dissolve_value', 0.0)
 		add_to_group('savable_structures')
 		health_component.connect('damaged', _damaged)
 

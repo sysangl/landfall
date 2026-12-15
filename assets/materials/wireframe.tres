@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bby1gomkjy8k4"]
+
+[ext_resource type="Shader" uid="uid://dktwub30jum12" path="res://assets/shaders/wireframe.gdshader" id="1_3jjvi"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_3jjvi")
+shader_parameter/modelColor = Color(1, 1, 1, 1)
+shader_parameter/wireframeColor = Color(1, 0.5019608, 0, 1)
+shader_parameter/width = 3.0000001425
+shader_parameter/modelOpacity = 0.1350000064125
+shader_parameter/filtered = false
