@@ -14,6 +14,7 @@ var chunk_size: Vector2i
 
 
 var height_noise: FastNoiseLite = FastNoiseLite.new()
+var biome_noise: FastNoiseLite = FastNoiseLite.new()
 
 var thread: Thread
 var mutex: Mutex
@@ -25,13 +26,20 @@ var features = {
 	"res://scenes/environment/rocky_outcrop_1.tscn" : 1,
 	"res://scenes/environment/boulder_1.tscn": 0.6,
 	"res://scenes/environment/tree_1.tscn": 0.2,
-	"res://scenes/deposits/small_copper_ore.tscn" : 0.4,
-	"res://scenes/deposits/large_copper_ore.tscn" : 0.1,
-	
 }
 var feature_count:= 30 # per chunk
 var feature_list = []
 var feature_weights = []
+
+var resources = {
+	"res://scenes/deposits/small_copper_ore.tscn" : 0.4,
+	"res://scenes/deposits/large_copper_ore.tscn" : 0.1,
+}
+var resource_count:=4 # per chunk
+var resource_list = []
+
+
+
 
 var rng = RandomNumberGenerator.new()
 
@@ -55,7 +63,11 @@ func run()->void:
 	print('Running terrain generator')
 	height_noise.seed = Global.terrain_seed
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
-
+	biome_noise.seed = Global.terrain_seed
+	biome_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	biome_noise.fractal_type = FastNoiseLite.FRACTAL_FBM
+	#biome_noise.fract
+	
 
 func _process(_delta:float)->void:
 	if not thread.is_alive() and chunk_queue.size() > 0:

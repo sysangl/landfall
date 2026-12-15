@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://8govmbk7udkn"]
+
+[sub_resource type="Gradient" id="Gradient_qxims"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.7155172)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ambiy"]
+frequency = 0.0262
+fractal_type = 3
+fractal_ping_pong_strength = 0.47
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_klosm"]
+noise = SubResource("FastNoiseLite_ambiy")
+color_ramp = SubResource("Gradient_qxims")
+in_3d_space = true
+normalize = false
+
+[sub_resource type="Gradient" id="Gradient_jg0tx"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333)
+colors = PackedColorArray(1, 0, 0, 1, 0.19607843, 0.19607843, 1, 1, 0.3529412, 1, 0.3529412, 1, 0.8951878, 0.9261907, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 6
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_o52bo"]
+noise_type = 0
+frequency = 0.0254
+fractal_type = 2
+cellular_distance_function = 3
+cellular_return_type = 0
+domain_warp_amplitude = 20.0
+domain_warp_frequency = 0.9
+domain_warp_fractal_octaves = 2
+domain_warp_fractal_lacunarity = 3.18
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_n41ok"]
+noise = SubResource("FastNoiseLite_o52bo")
+color_ramp = SubResource("Gradient_jg0tx")
+in_3d_space = true
+normalize = false
+
+[node name="NoisePreview" type="Control" unique_id=287140488]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DepositSpawns" type="TextureRect" parent="." unique_id=2014864987]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("NoiseTexture2D_klosm")
+
+[node name="Biomes" type="TextureRect" parent="." unique_id=106355508]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("NoiseTexture2D_n41ok")
