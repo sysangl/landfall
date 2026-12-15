@@ -51,7 +51,7 @@ size = Vector3(0.19, 0.17, 0.685)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bectd"]
 render_priority = 0
 shader = ExtResource("9_wvtmh")
-shader_parameter/grid_thickness = 0.02
+shader_parameter/grid_thickness = 0.04
 shader_parameter/unit = 1.0
 shader_parameter/grid_colour = Color(1, 1, 1, 1)
 shader_parameter/grid_fill = Color(1, 1, 1, 0)
