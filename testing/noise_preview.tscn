@@ -1,19 +1,6 @@
 [gd_scene format=3 uid="uid://8govmbk7udkn"]
 
-[sub_resource type="Gradient" id="Gradient_qxims"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.7155172)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_ambiy"]
-frequency = 0.0262
-fractal_type = 3
-fractal_ping_pong_strength = 0.47
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_klosm"]
-noise = SubResource("FastNoiseLite_ambiy")
-color_ramp = SubResource("Gradient_qxims")
-in_3d_space = true
-normalize = false
+[ext_resource type="Texture2D" uid="uid://dbrhq2krphk5g" path="res://assets/noise/ore_generation_noise.tres" id="1_o52bo"]
 
 [sub_resource type="Gradient" id="Gradient_jg0tx"]
 interpolation_mode = 2
@@ -48,16 +35,16 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="DepositSpawns" type="TextureRect" parent="." unique_id=2014864987]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("NoiseTexture2D_klosm")
+texture = ExtResource("1_o52bo")
 
 [node name="Biomes" type="TextureRect" parent="." unique_id=106355508]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

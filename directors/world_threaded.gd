@@ -14,7 +14,7 @@ var chunk_size: Vector2i
 
 
 var height_noise: FastNoiseLite = FastNoiseLite.new()
-var biome_noise: FastNoiseLite = FastNoiseLite.new()
+var biome_noise: FastNoiseLite = preload("res://assets/noise/biome_noise.tres")
 
 var thread: Thread
 var mutex: Mutex
@@ -63,10 +63,11 @@ func run()->void:
 	print('Running terrain generator')
 	height_noise.seed = Global.terrain_seed
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
-	biome_noise.seed = Global.terrain_seed
-	biome_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	biome_noise.fractal_type = FastNoiseLite.FRACTAL_FBM
-	#biome_noise.fract
+	#biome_noise.seed = Global.terrain_seed
+	#biome_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	#biome_noise.fractal_type = FastNoiseLite.FRACTAL_FBM
+	#biome_noise.fractal_octaves = 3
+	
 	
 
 func _process(_delta:float)->void:
