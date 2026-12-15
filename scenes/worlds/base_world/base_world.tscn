@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dem1qqidf5me" path="res://directors/chunk.gd" id="5_62g2d"]
 [ext_resource type="Script" uid="uid://bqh62j50bii2d" path="res://directors/environment.gd" id="6_m0m00"]
 [ext_resource type="Script" uid="uid://cq4i7srqmhq8y" path="res://directors/objectives.gd" id="7_ogmr2"]
+[ext_resource type="Environment" uid="uid://0sb2o5p2fls4" path="res://scenes/worlds/base_world/base_environment.tres" id="7_p57y7"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_klosm"]
 
@@ -30,6 +31,7 @@ metadata/_custom_type_script = "uid://dem1qqidf5me"
 
 [node name="EnvironmentDirector" type="Node3D" parent="Directors" unique_id=568540989]
 script = ExtResource("6_m0m00")
+environment = ExtResource("7_p57y7")
 metadata/_custom_type_script = "uid://bqh62j50bii2d"
 
 [node name="ObjectivesDirector" type="Node3D" parent="Directors" unique_id=1306023191]
