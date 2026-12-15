@@ -15,6 +15,9 @@ class_name Structure
 var hologram:=false
 var _built = false
 
+var _materials = {
+	
+}
 
 var _current_build_time:float = 0.0
 

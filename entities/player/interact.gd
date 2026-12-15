@@ -111,6 +111,10 @@ func _toggle_build_mode(on: bool):
 func _selected_structure(btn: BuildMenuStructureButton):
 	if stb:
 		stb.free()
+	if structure_to_build == btn.structure:
+		structure_to_build = null
+		stb = null
+		return
 	structure_to_build= btn.structure
 	stb = structure_to_build.instantiate()
 	stb.hologram = true

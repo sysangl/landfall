@@ -7,7 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://ba65kyom8y4bh" path="res://structures/structural/wall_basic.tscn" id="5_7seos"]
 [ext_resource type="Texture2D" uid="uid://c4i334ul8w57j" path="res://assets/textures/icons/placeholder_wall_corner_basic.png" id="6_8blfd"]
 [ext_resource type="PackedScene" uid="uid://blt8mfmhxdadm" path="res://structures/structural/wall_corner_basic.tscn" id="7_p03de"]
+[ext_resource type="Texture2D" uid="uid://dximfwrqr7scr" path="res://assets/textures/icons/placeholder_coal_burner.png" id="8_1redy"]
 [ext_resource type="Texture2D" uid="uid://dq7fhwwhfquec" path="res://assets/textures/cursors.png" id="8_kqh8x"]
+[ext_resource type="PackedScene" uid="uid://c3d28dip2qqut" path="res://structures/power/coal_burner.tscn" id="8_yvxyg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o0h8l"]
 
@@ -145,6 +147,24 @@ layout_mode = 2
 texture_normal = ExtResource("6_8blfd")
 structure = ExtResource("7_p03de")
 structure_name = "Basic Wall Corner"
+
+[node name="Power" type="ScrollContainer" parent="MarginContainer/BuildMenu/TabContainer" unique_id=357576512]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+metadata/_tab_index = 1
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/BuildMenu/TabContainer/Power" unique_id=881351819]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+columns = 6
+
+[node name="BuildMenuStructureButton" parent="MarginContainer/BuildMenu/TabContainer/Power/GridContainer" unique_id=2109592549 instance=ExtResource("3_1redy")]
+layout_mode = 2
+texture_normal = ExtResource("8_1redy")
+structure = ExtResource("8_yvxyg")
+structure_name = "Coal Burner"
 
 [node name="Objectives" type="VBoxContainer" parent="MarginContainer" unique_id=1231470898]
 custom_minimum_size = Vector2(256, 256)

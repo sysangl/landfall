@@ -94,6 +94,7 @@ script = ExtResource("1_xiqum")
 material_cost = Dictionary[String, int]({
 "copper": 20
 })
+build_time = 10.0
 health_component = NodePath("HealthComponent")
 hitbox_component = NodePath("HitboxComponent")
 model = NodePath("Mesh")
