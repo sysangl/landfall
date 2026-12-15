@@ -42,6 +42,7 @@ func _capture_keybind()->void:
 	if capture:
 		return
 	capture = true
+	
 
 	button.text = "Press Key"
 
@@ -53,6 +54,7 @@ func _setup_button():
 	var key_string = keybind.as_text().trim_suffix(" - Physical").to_upper().replace("LEFT MOUSE BUTTON", "LMB").replace("RIGHT MOUSE BUTTON", "RMB")
 	button.text = key_string
 	print('%s bound to %s' % [key_string, action_selector])
+	button.button_pressed = false
 
 func _reset_keybind():
 	reset.hide()

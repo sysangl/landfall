@@ -35,4 +35,5 @@ expand_icon = true
 [node name="Button" type="Button" parent="HBoxContainer" unique_id=1985318370]
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
+toggle_mode = true
 text = "W"

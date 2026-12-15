@@ -72,7 +72,7 @@ theme_override_constants/separation = 15
 [node name="Left" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer" unique_id=742620222]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 10
+theme_override_constants/separation = 16
 
 [node name="Keybind" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=2131607184 instance=ExtResource("3_jykqg")]
 layout_mode = 2
@@ -102,6 +102,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_n0cus")
 [node name="Right" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer" unique_id=1108132225]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 16
 
 [node name="General" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=543414745]
 visible = false
