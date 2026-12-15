@@ -1,29 +1,32 @@
 extends StaticBody3D
+class_name Ore
 
 @export var hitbox : HitboxComponent
 @export var health : HealthComponent
 
-@export var resources : Dictionary[String, int] = {
-	"copper" : 80
+enum GainEvents {
+	HIT,
+	DESTROY
 }
 
-#var shake_timer:=Timer.new()
+@export var gained_on : GainEvents
+@export var section : int = 0
+@export var resources : Dictionary[String, int] = {}
+
 
 func _ready() -> void:
 	if hitbox:
 		hitbox.connect('hit', _on_hit)
-		#shake_timer.one_shot = true
-		#shake_timer.autostart = false
-		#add_child(shake_timer)
 	if health:
 		health.connect('destroyed', _on_destroyed)
 		
 func _on_hit(attack:Attack):
-	#Global.loot_gained.emit(Global.player_node, resources)
-	pass
+	if gained_on == GainEvents.HIT:
+		Global.add_resource(attack.origin, resources)
 
 func _on_destroyed(attack:Attack):
-	Global.add_resource(attack.origin, resources)
+	if gained_on == GainEvents.DESTROY:
+		Global.add_resource(attack.origin, resources)	
 	$Model.hide()
 	$Particles.emitting = true
 	await get_tree().create_timer(2).timeout

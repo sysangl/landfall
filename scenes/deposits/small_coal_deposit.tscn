@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://6fiha11irjn6"]
+
+[ext_resource type="Script" uid="uid://con7vm56oemsh" path="res://scenes/deposits/ore.gd" id="1_6i0wb"]
+[ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="2_lmotp"]
+[ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="3_hgp67"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1m2ag"]
+albedo_color = Color(0.6489566, 0.64895666, 0.64895666, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_klosm"]
+material = SubResource("StandardMaterial3D_1m2ag")
+size = Vector3(0.7, 1, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3e3n7"]
+albedo_color = Color(1, 0.7290856, 0.46431875, 1)
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.57
+
+[sub_resource type="BoxMesh" id="BoxMesh_ambiy"]
+material = SubResource("StandardMaterial3D_3e3n7")
+size = Vector3(0.2, 0.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ambiy"]
+size = Vector3(0.8, 1, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qxims"]
+material = SubResource("StandardMaterial3D_3e3n7")
+size = Vector3(0.2, 0.2, 0.2)
+
+[node name="SmallCoalDeposit" type="StaticBody3D" unique_id=1076044970 node_paths=PackedStringArray("hitbox", "health")]
+script = ExtResource("1_6i0wb")
+hitbox = NodePath("HitboxComponent")
+health = NodePath("HealthComponent")
+resources = Dictionary[String, int]({
+"copper": 1
+})
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1785671373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_klosm")
+
+[node name="Model" type="Node3D" parent="." unique_id=966812592]
+
+[node name="Rock" type="MeshInstance3D" parent="Model" unique_id=620367458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_klosm")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Model" unique_id=1064543542]
+transform = Transform3D(0.81704867, -0.28538188, 0.50098765, 0.329748, 0.94406897, 0, -0.47296688, 0.16519968, 0.86545444, -0.30738413, 0.30086577, 0)
+mesh = SubResource("BoxMesh_ambiy")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Model" unique_id=1544852402]
+transform = Transform3D(0.55317265, -0.19321425, -0.81035066, -0.22468808, 0.90208006, -0.3684653, 0.8021939, 0.38590115, 0.4555931, -0.2650882, 0.68218696, -0.3126055)
+mesh = SubResource("BoxMesh_ambiy")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Model/MeshInstance3D3" unique_id=917285923]
+transform = Transform3D(0.590951, -0.21512806, -0.7774938, -0.25837716, 0.8625406, -0.43504518, 0.7642106, 0.45797744, 0.45413542, 0.28904837, 0.0797084, -0.5126461)
+mesh = SubResource("BoxMesh_ambiy")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Model" unique_id=1956749977]
+transform = Transform3D(0.81704867, -0.28538188, 0.50098765, 0.329748, 0.94406897, 0, -0.47296688, 0.16519968, 0.86545444, 0.33957136, 0.30086577, 0.09178835)
+mesh = SubResource("BoxMesh_ambiy")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Model/MeshInstance3D4" unique_id=1807376441]
+transform = Transform3D(0.9016389, -0.15990724, -0.40184182, 0.3002021, 0.9002426, 0.3153437, 0.31132936, -0.40495977, 0.8596984, 0.18701202, 0.49787825, 0.04062079)
+mesh = SubResource("BoxMesh_ambiy")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Model" unique_id=1525685845]
+transform = Transform3D(-0.51765865, 0.20496482, 0.8306736, 0.7706464, 0.5334456, 0.34862557, -0.3716634, 0.8206245, -0.4340981, 0.0025619864, 0.93242246, 0.4009431)
+mesh = SubResource("BoxMesh_ambiy")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Model" unique_id=1181955879]
+transform = Transform3D(-0.61977994, -0.29891053, 0.7256204, 0.64066994, 0.3412739, 0.6878042, -0.4532273, 0.8911701, -0.020011932, 0.22334886, 0.14608622, 0.42984182)
+mesh = SubResource("BoxMesh_ambiy")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Model/MeshInstance3D6" unique_id=1992232577]
+transform = Transform3D(-0.61977994, -0.2989105, 0.7256204, 0.64066994, 0.3412739, 0.6878042, -0.4532273, 0.8911697, -0.020011913, 0.6411377, 0.26572022, 0.23287326)
+mesh = SubResource("BoxMesh_ambiy")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Model" unique_id=52364013]
+transform = Transform3D(-0.9481499, 0.014554046, 0.3174892, 0.31068438, 0.25297555, 0.9162307, -0.06698218, 0.9673629, -0.24438065, 0.02533628, 0.21597457, -0.31264526)
+mesh = SubResource("BoxMesh_ambiy")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Model/MeshInstance3D7" unique_id=997384526]
+transform = Transform3D(-0.9428957, 0.10949978, 0.3145743, 0.33258602, 0.25769037, 0.90718377, 0.018273689, 0.96000254, -0.27939343, 0.5375552, 0.45245272, 0.4830421)
+mesh = SubResource("BoxMesh_ambiy")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Model/MeshInstance3D7/MeshInstance3D7" unique_id=565350913]
+transform = Transform3D(-0.6481951, -0.66368985, 0.37330782, 0.40500927, 0.11466263, 0.90709424, -0.64483356, 0.73916733, 0.19447653, 0.22048503, -0.7887995, 0.23748624)
+mesh = SubResource("BoxMesh_ambiy")
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=1688901789 node_paths=PackedStringArray("health_component")]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("2_lmotp")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://b7pv018jrri6x"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=595740481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_ambiy")
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=182506917]
+script = ExtResource("3_hgp67")
+max_health = 15.0
+free_on_kill = false
+metadata/_custom_type_script = "uid://c17h6qqplocbk"
+
+[node name="Particles" type="CPUParticles3D" parent="." unique_id=451267769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45430684, 0)
+emitting = false
+amount = 12
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("BoxMesh_qxims")
+spread = 180.0
+flatness = 0.57
+initial_velocity_min = 2.0
+initial_velocity_max = 4.0

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ckadh28xfnus1"]
 
-[ext_resource type="Script" uid="uid://il8hqvmgvcbk" path="res://scenes/deposits/large_copper_ore.gd" id="1_haxog"]
+[ext_resource type="Script" uid="uid://con7vm56oemsh" path="res://scenes/deposits/ore.gd" id="1_haxog"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="2_vwb5g"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="3_2moo8"]
 
@@ -47,10 +47,12 @@ size = Vector3(3, 3, 3)
 material = SubResource("StandardMaterial3D_3e3n7")
 size = Vector3(0.2, 0.2, 0.2)
 
-[node name="LargeCopperOre" type="StaticBody3D" unique_id=1076044970 node_paths=PackedStringArray("hitbox", "health")]
+[node name="LargeCopperOre" type="StaticBody3D" unique_id=1076044970]
 script = ExtResource("1_haxog")
-hitbox = NodePath("HitboxComponent")
-health = NodePath("HealthComponent")
+gained_on = 1
+resources = Dictionary[String, int]({
+"copper": 90
+})
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1785671373]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3974121, 0)
