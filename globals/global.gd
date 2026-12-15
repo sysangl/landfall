@@ -140,9 +140,9 @@ func get_selected_coords():
 	var query = PhysicsRayQueryParameters3D.create(from, to,1)
 	var collision = space_state.intersect_ray(query)
 	if collision:
-		#var cx = snappedi(collision.position.x,1)
-		#var cz = snappedi(collision.position.z,1)
-		return snapped(Vector3i(collision.position.x-0.5, 0, collision.position.z-0.5),Vector3i(1,1,1))
+		var cx = int(collision.position.x-0.5)
+		var cz = int(collision.position.z-0.5)
+		return Vector3i(cx, 0, cz)
 	else:
 		return null
 	
@@ -167,7 +167,7 @@ func get_selected_world_coords():
 		return collision.position
 	else:
 		return null
-var _collide_everything_except_world = 2**7-1
+
 
 func get_selected_collider():
 	if get_viewport().gui_get_hovered_control() or not player_node:
