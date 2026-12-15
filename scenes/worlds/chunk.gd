@@ -48,6 +48,11 @@ func _ready() -> void:
 	fog.size = Vector3(Global.world_director.chunk_side_length,20,Global.world_director.chunk_side_length)
 	fog.material = preload("res://assets/materials/fog_of_war.tres")
 	self.add_child(fog)
+	#
+	#var sb = StaticBody3D.new()
+	#var c = CollisionShape3D.new()
+	#var s = Shape3D.new()
+	
 	
 	var material = StandardMaterial3D.new()
 	seed(Global.terrain_seed + idx)

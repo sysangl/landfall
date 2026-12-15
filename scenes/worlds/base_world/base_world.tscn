@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://bqh62j50bii2d" path="res://directors/environment.gd" id="6_m0m00"]
 [ext_resource type="Script" uid="uid://cq4i7srqmhq8y" path="res://directors/objectives.gd" id="7_ogmr2"]
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_klosm"]
+
 [node name="BaseWorld" type="Node3D" unique_id=2011435803]
 script = ExtResource("1_62g2d")
 
@@ -33,3 +35,8 @@ metadata/_custom_type_script = "uid://bqh62j50bii2d"
 [node name="ObjectivesDirector" type="Node3D" parent="Directors" unique_id=1306023191]
 script = ExtResource("7_ogmr2")
 metadata/_custom_type_script = "uid://cq4i7srqmhq8y"
+
+[node name="World" type="StaticBody3D" parent="." unique_id=1012862341]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World" unique_id=439385257]
+shape = SubResource("WorldBoundaryShape3D_klosm")

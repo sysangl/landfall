@@ -57,8 +57,16 @@ func _interact_left_click():
 	attack.emit()
 
 func _build_left_click():
-	if structure_to_build:
-		var can_build = true
+	var can_build = true
+	var collider:Node3D = Global.get_selected_collider()
+	if collider:
+		print("Can't build: %s at location" % collider)
+		can_build = false
+		if collider is Structure:
+			if !collider._built:
+				_current_structure = collider
+			
+	if structure_to_build and can_build:
 		var structure = structure_to_build.instantiate()
 		for resource_id in structure.material_cost.keys():
 			if !Global.player_node.inventory_component.has_enough(resource_id, structure.material_cost[resource_id]):
@@ -79,6 +87,7 @@ func _toggle_build_mode():
 		Global.update_view_mode(Global.ViewModes.NORMAL)
 		marker.hide()
 		build = false
+		_current_structure = null
 	else:
 		Global.update_view_mode(Global.ViewModes.BUILD)
 		marker.show()

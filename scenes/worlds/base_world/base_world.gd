@@ -5,4 +5,4 @@ func _ready() -> void:
 	Global.world_root = self
 	print('initialising Directors')
 	$Directors.initialise()
-	
+	Global.world_ground_rid = $World.get_rid()

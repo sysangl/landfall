@@ -19,6 +19,7 @@ var _current_build_time:float = 0.0
 func _ready() -> void:
 	if hologram:
 		$CollisionShape3D.disabled = true
+		$MeshInstance3D.transparency = 0.2
 		health_component.free()
 		hitbox_component.free()
 		fog_clear.free()

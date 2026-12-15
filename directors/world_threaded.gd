@@ -104,7 +104,7 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 	chunk.idx = idx
 	chunk.coordinates = coords
 	chunk.mesh = chunk_mesh
-	chunk.create_trimesh_collision()
+	#chunk.create_trimesh_collision()
 	chunk.current_state = Chunk.STATE.LOADED
 	
 	# generate chunk features
