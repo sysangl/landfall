@@ -2,17 +2,32 @@
 
 [ext_resource type="Script" uid="uid://ttq0tkcsbpav" path="res://entities/player/player.gd" id="1_symyc"]
 [ext_resource type="PackedScene" uid="uid://fikw80l0q6x5" path="res://entities/player/ui.tscn" id="2_26q78"]
+[ext_resource type="Shader" uid="uid://chyramlahfirx" path="res://assets/shaders/grid.gdshader" id="2_bectd"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_sglur"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_bls4j"]
 [ext_resource type="Script" uid="uid://baf0k7lsjxdcq" path="res://entities/player/interact.gd" id="5_fkugw"]
 [ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="7_26q78"]
 [ext_resource type="Script" uid="uid://del2pjlymsyqs" path="res://entities/player/attack_origin.gd" id="9_bectd"]
+[ext_resource type="Shader" uid="uid://bx3f83vgaa8jr" path="res://assets/shaders/grid_triplanar.gdshader" id="9_wvtmh"]
 [ext_resource type="Script" uid="uid://gsd05ieo8dme" path="res://components/inventory.gd" id="15_gx6sm"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bectd"]
 radius = 0.7271378
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_abrql"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_26q78"]
+render_priority = 0
+shader = ExtResource("2_bectd")
+shader_parameter/grid_colour = Color(0, 1, 0, 1)
+shader_parameter/grid_thickness = 2.0
+shader_parameter/unit = 1.0
+shader_parameter/offset = Vector3(0, 0.1, 0)
+shader_parameter/fade_start = 0.0
+shader_parameter/fade_end = 10.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_ambiy"]
+material = SubResource("ShaderMaterial_26q78")
 
 [sub_resource type="BoxMesh" id="BoxMesh_qiwj3"]
 size = Vector3(1, 1, 0.42871094)
@@ -32,6 +47,20 @@ size = Vector3(1, 0.6269531, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_klosm"]
 size = Vector3(0.19, 0.17, 0.685)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bectd"]
+render_priority = 0
+shader = ExtResource("9_wvtmh")
+shader_parameter/grid_thickness = 0.02
+shader_parameter/unit = 1.0
+shader_parameter/grid_colour = Color(1, 1, 1, 1)
+shader_parameter/grid_fill = Color(1, 1, 1, 0)
+shader_parameter/fade_start = 0.0
+shader_parameter/fade_end = 25.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_bectd"]
+material = SubResource("ShaderMaterial_bectd")
+size = Vector2(50, 50)
 
 [sub_resource type="FogMaterial" id="FogMaterial_klosm"]
 density = -8.0
@@ -59,6 +88,11 @@ spring_length = 15.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
 cull_mask = 1048063
 current = true
+
+[node name="GridOverlay" type="MeshInstance3D" parent="CameraPivot/CameraArm/Camera3D" unique_id=2136229618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, -0.157)
+visible = false
+mesh = SubResource("QuadMesh_ambiy")
 
 [node name="Model" type="Node3D" parent="." unique_id=4308275]
 
@@ -91,9 +125,10 @@ metadata/_custom_type_script = "uid://b7pv018jrri6x"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20926821, 0)
 shape = SubResource("BoxShape3D_klosm")
 
-[node name="Interact" type="Node3D" parent="." unique_id=1464948222 node_paths=PackedStringArray("marker")]
+[node name="Interact" type="Node3D" parent="." unique_id=1464948222 node_paths=PackedStringArray("marker", "grid_overlay")]
 script = ExtResource("5_fkugw")
 marker = NodePath("Marker3D")
+grid_overlay = NodePath("GridOverlay")
 
 [node name="Marker3D" type="Marker3D" parent="Interact" unique_id=1738306689]
 top_level = true
@@ -119,6 +154,10 @@ cooldown = 1.0
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Interact/Attack2" unique_id=417966891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24203753)
 mesh = SubResource("BoxMesh_klosm")
+
+[node name="GridOverlay" type="MeshInstance3D" parent="Interact" unique_id=1718824687]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -8.084547, 0.065, 0)
+mesh = SubResource("QuadMesh_bectd")
 
 [node name="InventoryComponent" type="Node3D" parent="." unique_id=1909336742]
 script = ExtResource("15_gx6sm")

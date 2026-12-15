@@ -142,7 +142,7 @@ func get_selected_coords():
 	if collision:
 		#var cx = snappedi(collision.position.x,1)
 		#var cz = snappedi(collision.position.z,1)
-		return snapped(Vector3i(collision.position.x, 0, collision.position.z),Vector3i(1,1,1))
+		return snapped(Vector3i(collision.position.x-0.5, 0, collision.position.z-0.5),Vector3i(1,1,1))
 	else:
 		return null
 	

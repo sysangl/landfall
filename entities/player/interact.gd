@@ -2,6 +2,7 @@ extends Node3D
 
 @export var _camera: Camera3D
 @export var marker: Marker3D
+@export var grid_overlay: MeshInstance3D
 signal attack
 
 
@@ -33,6 +34,7 @@ func _ready() -> void:
 	player = self.get_parent()
 
 	marker.hide()
+	grid_overlay.hide()
 	
 	GlobalInput.connect("toggle_build_mode", _toggle_build_mode)
 	GlobalInput.connect("build_rotate", _rotate_structure)
@@ -63,6 +65,8 @@ func _process(delta: float) -> void:
 				stb.can_build_material()
 			else:
 				stb.no_resource_material()
+
+		#grid_overlay.mesh.material.set_shader_parameter('offset', Vector3(player.global_position.x, 0.5, player.global_position.z))
 
 func _interact_left_click():
 	attack.emit()
@@ -97,9 +101,11 @@ func _toggle_build_mode():
 		marker.hide()
 		build = false
 		_current_structure = null
+		grid_overlay.hide()
 	else:
 		Global.update_view_mode(Global.ViewModes.BUILD)
 		marker.show()
+		grid_overlay.show()
 		build = true
 
 func _selected_structure(btn: BuildMenuStructureButton):
