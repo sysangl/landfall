@@ -57,8 +57,8 @@ func _process(delta: float) -> void:
 			if is_finished:
 				_current_structure = null
 	
+		collider = Global.get_selected_collider()
 		if stb:
-			collider = Global.get_selected_collider()
 			if collider:
 				stb.cant_build_material()
 			elif _enough_resources(stb):
@@ -77,7 +77,9 @@ func _build_left_click():
 		print("Can't build: %s at location" % collider)
 		if collider is Structure:
 			if !collider._built:
+				print('Resuming build of ', collider.name)
 				_current_structure = collider
+		return
 	
 	if structure_to_build and can_build:
 		var structure = structure_to_build.instantiate()
