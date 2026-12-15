@@ -8,7 +8,7 @@ class_name Structure
 @export var health_component: HealthComponent
 @export var hitbox_component: HitboxComponent
 
-@export var mesh: MeshInstance3D
+@export var model: MeshInstance3D
 @export var fog_clear: Node3D
 @export var prebuilt:=false
 
@@ -28,35 +28,35 @@ func _ready() -> void:
 		fog_clear.free()
 	else:
 		if !prebuilt:
-			mesh.mesh.material.set_shader_parameter('dissolve_value', 0.0)
+			model.get_surface_override_material(0).set_shader_parameter('dissolve_value', 0.0)
 		add_to_group('savable_structures')
 		health_component.connect('damaged', _damaged)
 
 func can_build_material():
-	$MeshInstance3D.set_surface_override_material(0, preload("res://assets/materials/wireframe-green.tres"))
+	model.set_surface_override_material(0, preload("res://assets/materials/wireframe-green.tres"))
 
 func no_resource_material():
-	$MeshInstance3D.set_surface_override_material(0, preload("res://assets/materials/wireframe-orange.tres"))
+	model.set_surface_override_material(0, preload("res://assets/materials/wireframe-orange.tres"))
 
 func cant_build_material():
-	$MeshInstance3D.set_surface_override_material(0, preload("res://assets/materials/wireframe-red.tres"))
+	model.set_surface_override_material(0, preload("res://assets/materials/wireframe-red.tres"))
 
 func build(delta:float)->bool:
 	_current_build_time += delta
 	if _current_build_time >= build_time:
-		mesh.mesh.material.set_shader_parameter('dissolve_value', 1.0)
+		model.get_surface_override_material(0).set_shader_parameter('dissolve_value', 1.0)
 		_built = true
 		print('finished building')
 		return true
 	var build_progress =  _current_build_time/build_time
-	mesh.mesh.material.set_shader_parameter('dissolve_value', build_progress)
+	model.get_surface_override_material(0).set_shader_parameter('dissolve_value', build_progress)
 	#print(build_progress)	
 	return false
 
 func _damaged():
 	if !_built:
 		return
-	mesh.mesh.material.next_pass.set_shader_parameter('dissolve_value', 1.0-health_component.health/health_component.max_health)
+	model.get_surface_override_material(0).next_pass.set_shader_parameter('dissolve_value', 1.0-health_component.health/health_component.max_health)
 
 
 func save_data(save_file: FileAccess):

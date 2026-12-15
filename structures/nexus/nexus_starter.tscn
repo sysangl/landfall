@@ -9,74 +9,73 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_8aby5"]
 size = Vector3(3, 2, 3)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_ev5rq"]
+[sub_resource type="BoxMesh" id="BoxMesh_v85gy"]
+resource_local_to_scene = true
+size = Vector3(3, 2, 3)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8b1i3"]
 noise_type = 3
 frequency = 0.015
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_niixr"]
-noise = SubResource("FastNoiseLite_ev5rq")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ys1m7"]
+noise = SubResource("FastNoiseLite_8b1i3")
 
-[sub_resource type="Gradient" id="Gradient_6ho13"]
+[sub_resource type="Gradient" id="Gradient_v85gy"]
 offsets = PackedFloat32Array(0)
 colors = PackedColorArray(0.27688554, 0.105624475, 4.813075e-08, 0.87058824)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_f7gt0"]
-gradient = SubResource("Gradient_6ho13")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8aby5"]
+gradient = SubResource("Gradient_v85gy")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8b1i3"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xqsd1"]
 resource_local_to_scene = true
 render_priority = 1
 shader = ExtResource("2_8b1i3")
 shader_parameter/albedo = Color(0, 0, 0, 1)
-shader_parameter/texture_albedo = SubResource("GradientTexture1D_f7gt0")
-shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_niixr")
+shader_parameter/texture_albedo = SubResource("GradientTexture1D_8aby5")
+shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_ys1m7")
 shader_parameter/dissolve_value = 0.0
 shader_parameter/dissolve_size = 0.06999999843536
 shader_parameter/dissolve_colour = Color(0, 0, 0, 0)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_slou3"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gwb2y"]
 noise_type = 2
 frequency = 0.085
 fractal_type = 0
 cellular_return_type = 0
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8b1i3"]
-noise = SubResource("FastNoiseLite_slou3")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_s5g30"]
+noise = SubResource("FastNoiseLite_gwb2y")
 
-[sub_resource type="Gradient" id="Gradient_slou3"]
+[sub_resource type="Gradient" id="Gradient_bvm4e"]
 offsets = PackedFloat32Array(0)
 colors = PackedColorArray(0.19959825, 0.5134243, 0.56950843, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_8b1i3"]
-gradient = SubResource("Gradient_slou3")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_guuuf"]
+gradient = SubResource("Gradient_bvm4e")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ys1m7"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h1ei5"]
 resource_local_to_scene = true
 render_priority = 0
-next_pass = SubResource("ShaderMaterial_8b1i3")
+next_pass = SubResource("ShaderMaterial_xqsd1")
 shader = ExtResource("2_8b1i3")
 shader_parameter/albedo = Color(0, 0, 0, 1)
-shader_parameter/texture_albedo = SubResource("GradientTexture1D_8b1i3")
-shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_8b1i3")
+shader_parameter/texture_albedo = SubResource("GradientTexture1D_guuuf")
+shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_s5g30")
 shader_parameter/dissolve_value = 1.0
 shader_parameter/dissolve_size = 0.0499999988824
 shader_parameter/dissolve_colour = Color(0, 0.7052353, 0.7507937, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_v85gy"]
-resource_local_to_scene = true
-material = SubResource("ShaderMaterial_ys1m7")
-size = Vector3(3, 2, 3)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(3, 2, 3)
 
-[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("health_component", "hitbox_component", "mesh", "fog_clear")]
+[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("health_component", "hitbox_component", "model", "fog_clear")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_slou3")
 health_component = NodePath("HealthComponent")
 hitbox_component = NodePath("HitboxComponent")
-mesh = NodePath("MeshInstance3D")
+model = NodePath("MeshInstance3D")
 fog_clear = NodePath("FogVolume")
 prebuilt = true
 metadata/_custom_type_script = "uid://kvjnvidvtyh3"
@@ -88,6 +87,7 @@ shape = SubResource("BoxShape3D_8aby5")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1420073514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("BoxMesh_v85gy")
+surface_material_override/0 = SubResource("ShaderMaterial_h1ei5")
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=1968942312]
 script = ExtResource("3_ys1m7")
