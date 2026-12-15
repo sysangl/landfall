@@ -32,12 +32,13 @@ var feature_list = []
 var feature_weights = []
 
 var resources = {
-	"res://scenes/deposits/small_copper_ore.tscn" : 0.4,
+	"res://scenes/deposits/small_copper_ore.tscn" : 1.0,
 	"res://scenes/deposits/large_copper_ore.tscn" : 0.1,
+	"res://scenes/deposits/small_coal_deposit.tscn" : 0.7,
 }
-var resource_count:=4 # per chunk
+var resource_count:=6 # per chunk
 var resource_list = []
-
+var resource_weights = []
 
 
 
@@ -54,7 +55,10 @@ func _ready() -> void:
 	for feature_path in features.keys():
 		feature_list.append(load(feature_path))
 	feature_weights = features.values()
-	
+
+	for resource_path in resources.keys():
+		resource_list.append(load(resource_path))
+	resource_weights = resources.values()
 	
 	Global.world_director = self
 
@@ -133,7 +137,19 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 		feature.position = Vector3i(pos_x, floori(get_height_at_coordinate(pos_x, pos_y)), pos_y )
 		seed(Global.terrain_seed - i**2)
 		feature.rotation.y = PI/2 * randi_range(-3,3)
-	
+
+	for i in range(resource_count):
+		seed(Global.terrain_seed * idx * i)
+
+		var resource = resource_list[rng.rand_weighted(resource_weights)].instantiate()
+		chunk.add_child(resource)
+		seed(Global.terrain_seed * idx * i + feature_count)
+		var pos_x = randi_range(-chunk_side_length,chunk_side_length)/2
+		seed(Global.terrain_seed * idx * i - feature_count)
+		var pos_y = randi_range(-chunk_side_length,chunk_side_length)/2
+		resource.position = Vector3i(pos_x, floori(get_height_at_coordinate(pos_x, pos_y)), pos_y )
+		seed(Global.terrain_seed * i**2)
+		resource.rotation.y = PI/2 * randi_range(-3,3)
 	
 	call_deferred('chunk_generation_finished', chunk)
 
