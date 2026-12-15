@@ -17,6 +17,8 @@ extends Control
 @onready var _inventory = $MarginContainer/Inventory
 var _inventory_labels:Dictionary[String, Label]
 
+var _inventory_update_timer:= Timer.new()
+
 func _ready() -> void:
 	pause_menu.hide()
 	GlobalInput.connect('toggle_pause_menu', _toggle_pause_menu)
@@ -27,12 +29,19 @@ func _ready() -> void:
 	o_banner.hide()
 	Global.objectives_director.connect('objective_updated', _update_objectives)
 	GlobalInput.connect('b_selected_structure', _update_selected_structure)
-	
+
+	_inventory_update_timer.wait_time = Settings.inventory_update_frequency
+	_inventory_update_timer.autostart = true
+	_inventory_update_timer.one_shot = false
+	_inventory_update_timer.connect('timeout', _update_inventory)
+	add_child(_inventory_update_timer)
 
 func _process(delta: float) -> void:
 	if GlobalInput.show_cursor:
 		cursor.position = get_window().get_mouse_position()
 	_coordinates_display.text = str(round(Global.player_node.global_position))
+
+func _update_inventory():
 	var pi = Global.player_node.inventory_component.inventory
 	for id in pi.keys():
 		if id not in _inventory_labels.keys():
