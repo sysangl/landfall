@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dfokuiqvnaltt"]
 
 [ext_resource type="Script" uid="uid://c2jnaq7ktfx8w" path="res://menus/main_menu.gd" id="1_8gy84"]
+[ext_resource type="Script" uid="uid://dtg03gy1ttdwv" path="res://menus/main_menu/main_menu_3d.gd" id="2_ij7vn"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_klosm"]
 size = Vector2(36.105, 14.52)
@@ -20,17 +21,19 @@ sky_material = SubResource("ProceduralSkyMaterial_qxims")
 [sub_resource type="Environment" id="Environment_klosm"]
 background_mode = 2
 sky = SubResource("Sky_ambiy")
+fog_enabled = true
+fog_mode = 1
+fog_density = 1.0
+fog_aerial_perspective = 1.0
+fog_height = 0.15
+fog_height_density = 0.449
+fog_depth_curve = 0.8122585
+fog_depth_begin = 5.5
+fog_depth_end = 22.5
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.26
-volumetric_fog_albedo = Color(0.48178947, 0.48178947, 0.48178947, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_klosm"]
 size = Vector3(0.7772217, 0.13769531, 0.08691406)
-
-[sub_resource type="FogMaterial" id="FogMaterial_klosm"]
-density = -14.1728
-albedo = Color(0, 0, 0, 1)
-edge_fade = 3.4296713
 
 [sub_resource type="LabelSettings" id="LabelSettings_klosm"]
 font_size = 64
@@ -58,51 +61,48 @@ handle_input_locally = false
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
-[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=396574336]
+[node name="Node3D" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=2069929717]
+script = ExtResource("2_ij7vn")
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=396574336]
 transform = Transform3D(0.90307564, 0.065452635, 0.42446482, 3.5595575e-09, 0.98831904, -0.15239918, -0.42948157, 0.13762799, 0.89252687, 0.8942698, 0.52760005, 3.0926893)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport" unique_id=256492323]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=256492323]
 mesh = SubResource("PlaneMesh_klosm")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="SubViewportContainer/SubViewport" unique_id=1958574409]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1958574409]
 transform = Transform3D(0.6791608, 0.44848615, 0.58103424, -0.5510476, 0.8344738, 0, -0.48485786, -0.32017753, 0.81387913, 1.6225841, 0.4576676, 0)
 mesh = SubResource("BoxMesh_ambiy")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="SubViewportContainer/SubViewport" unique_id=1228795746]
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1228795746]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.533175, 0.013605833, 1.2795916)
 light_color = Color(1, 0.6753471, 0.4557367, 1)
 light_energy = 0.375
 light_volumetric_fog_energy = 1.93
 light_size = 0.668
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport" unique_id=1667243644]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1667243644]
 environment = SubResource("Environment_klosm")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="SubViewportContainer/SubViewport" unique_id=1173592624]
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1173592624]
 transform = Transform3D(0.66690177, 0, 0.7451456, 0, 1, 0, -0.7451456, 0, 0.66690177, -0.9372735, 0.055287063, 0.7671168)
 mesh = SubResource("BoxMesh_klosm")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshInstance3D3" unique_id=15073717]
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Node3D/MeshInstance3D3" unique_id=15073717]
 transform = Transform3D(0.83124876, 0, 0.55590034, 0, 1, 0, -0.55590034, 0, 0.83124876, 0.32722813, -0.016946375, 1.2758319)
 mesh = SubResource("BoxMesh_klosm")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshInstance3D3/MeshInstance3D3" unique_id=1648987654]
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Node3D/MeshInstance3D3/MeshInstance3D3" unique_id=1648987654]
 transform = Transform3D(0.06358597, -0.28780589, 0.9555752, 0.22594689, 0.9368012, 0.2671165, -0.9720618, 0.19892451, 0.12459642, 0.17133641, 0.060777605, 0.17436728)
 mesh = SubResource("BoxMesh_klosm")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport" unique_id=1688200768]
-transform = Transform3D(0.651552, -0.46699828, -0.59782314, 0, -0.788057, 0.61560225, -0.75860393, -0.40109688, -0.51346016, 0, 0, 0)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1688200768]
+transform = Transform3D(0.651552, -0.46699828, -0.5978232, 0, -0.788057, 0.61560225, -0.75860393, -0.40109688, -0.5134602, 0, 0, 0)
 light_energy = 0.036
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
 light_specular = 0.0
 light_bake_mode = 1
-
-[node name="FogVolume" type="FogVolume" parent="SubViewportContainer/SubViewport" unique_id=1147721907]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48141122, 0, 1.7974482)
-size = Vector3(4, 4, 4)
-shape = 0
-material = SubResource("FogMaterial_klosm")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=423956235]
 layout_mode = 1

@@ -126,6 +126,6 @@ metadata/_custom_type_script = "uid://gsd05ieo8dme"
 
 [node name="FogVolume" type="FogVolume" parent="." unique_id=1842622989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
-size = Vector3(60, 25, 60)
+size = Vector3(40, 25, 40)
 shape = 2
 material = SubResource("FogMaterial_klosm")

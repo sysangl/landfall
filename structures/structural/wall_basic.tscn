@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_0c5ja"]
 [ext_resource type="Shader" uid="uid://c2p10b8n5u8pu" path="res://assets/shaders/build.gdshader" id="2_g8mll"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_g8mll"]
+[ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="5_4xkdp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(1, 1, 0.5)
@@ -62,3 +63,8 @@ metadata/_custom_type_script = "uid://b7pv018jrri6x"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=66195586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_klosm")
+
+[node name="FogVolume" type="FogVolume" parent="." unique_id=1425363988]
+size = Vector3(10, 40, 10)
+shape = 2
+material = ExtResource("5_4xkdp")

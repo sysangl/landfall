@@ -42,8 +42,6 @@ func _capture_keybind()->void:
 	if capture:
 		return
 	capture = true
-	
-
 	button.text = "Press Key"
 
 	
