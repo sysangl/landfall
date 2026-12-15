@@ -122,6 +122,9 @@ mesh = SubResource("BoxMesh_klosm")
 
 [node name="InventoryComponent" type="Node3D" parent="." unique_id=1909336742]
 script = ExtResource("15_gx6sm")
+inventory = Dictionary[String, int]({
+"copper": 50
+})
 metadata/_custom_type_script = "uid://gsd05ieo8dme"
 
 [node name="FogVolume" type="FogVolume" parent="." unique_id=1842622989]

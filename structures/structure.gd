@@ -2,6 +2,7 @@ extends StaticBody3D
 class_name Structure
 
 @export var material_cost: Dictionary[String, int]
+@export var build_time:float = 1.0
 
 @export_category('Components')
 @export var health_component: HealthComponent
@@ -11,6 +12,9 @@ class_name Structure
 @export var fog_clear: Node3D
 
 var hologram:=false
+var _built = false
+
+var _current_build_time:float = 0.0
 
 func _ready() -> void:
 	if hologram:
@@ -19,10 +23,25 @@ func _ready() -> void:
 		hitbox_component.free()
 		fog_clear.free()
 	else:
+		mesh.mesh.material.set_shader_parameter('dissolve_value', 0.0)
 		add_to_group('savable_structures')
 		health_component.connect('damaged', _damaged)
-		
+
+func build(delta:float)->bool:
+	_current_build_time += delta
+	if _current_build_time >= build_time:
+		mesh.mesh.material.set_shader_parameter('dissolve_value', 1.0)
+		_built = true
+		print('finished building')
+		return true
+	var build_progress =  _current_build_time/build_time
+	mesh.mesh.material.set_shader_parameter('dissolve_value', build_progress)
+	#print(build_progress)	
+	return false
+
 func _damaged():
+	if !_built:
+		return
 	mesh.mesh.material.set_shader_parameter('dissolve_value', health_component.health/health_component.max_health)
 
 

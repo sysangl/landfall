@@ -20,6 +20,8 @@ var stb : Structure
 
 var max_build_range = 19.5**2
 
+var _current_structure:Structure
+
 func _ready() -> void:
 	interact_timer.autostart = false
 	interact_timer.one_shot = false
@@ -41,11 +43,15 @@ func _interaction_check():
 	if not coords:
 		return
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if build:
 		var coords = Global.get_selected_coords()
 		if coords:
 			marker.global_position=coords
+		if _current_structure:
+			var is_finished = _current_structure.build(delta)
+			if is_finished:
+				_current_structure = null
 	
 func _interact_left_click():
 	attack.emit()
@@ -64,7 +70,7 @@ func _build_left_click():
 			structure.global_transform = marker.global_transform
 			for resource_id in structure.material_cost.keys():
 				Global.player_node.inventory_component.remove_item(resource_id, structure.material_cost[resource_id])
-
+			_current_structure = structure
 		else:
 			structure.queue_free()
 
