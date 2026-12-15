@@ -18,6 +18,8 @@ const ACW_90 = -CW_90
 var structure_to_build : PackedScene
 var stb : Structure
 
+var max_build_range = 19.5**2
+
 func _ready() -> void:
 	interact_timer.autostart = false
 	interact_timer.one_shot = false
@@ -55,6 +57,8 @@ func _build_left_click():
 		for resource_id in structure.material_cost.keys():
 			if !Global.player_node.inventory_component.has_enough(resource_id, structure.material_cost[resource_id]):
 				can_build = false
+		if marker.global_position.distance_squared_to(Global.player_node.global_position) > max_build_range:
+			can_build = false
 		if can_build:
 			Global.world_root.add_child(structure)
 			structure.global_transform = marker.global_transform
