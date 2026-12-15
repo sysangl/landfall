@@ -8,6 +8,7 @@ class_name Structure
 @export var hitbox_component: HitboxComponent
 
 @export var mesh: MeshInstance3D
+@export var fog_clear: Node3D
 
 var hologram:=false
 
@@ -16,6 +17,7 @@ func _ready() -> void:
 		$CollisionShape3D.disabled = true
 		health_component.free()
 		hitbox_component.free()
+		fog_clear.free()
 	else:
 		add_to_group('savable_structures')
 		health_component.connect('damaged', _damaged)
