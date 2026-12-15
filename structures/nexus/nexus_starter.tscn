@@ -9,6 +9,31 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_8aby5"]
 size = Vector3(3, 2, 3)
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ev5rq"]
+noise_type = 3
+frequency = 0.015
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_niixr"]
+noise = SubResource("FastNoiseLite_ev5rq")
+
+[sub_resource type="Gradient" id="Gradient_6ho13"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.27688554, 0.105624475, 4.813075e-08, 0.87058824)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_f7gt0"]
+gradient = SubResource("Gradient_6ho13")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8b1i3"]
+resource_local_to_scene = true
+render_priority = 1
+shader = ExtResource("2_8b1i3")
+shader_parameter/albedo = Color(0, 0, 0, 1)
+shader_parameter/texture_albedo = SubResource("GradientTexture1D_f7gt0")
+shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_niixr")
+shader_parameter/dissolve_value = 0.0
+shader_parameter/dissolve_size = 0.06999999843536
+shader_parameter/dissolve_colour = Color(0, 0, 0, 0)
+
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_slou3"]
 noise_type = 2
 frequency = 0.085
@@ -28,6 +53,7 @@ gradient = SubResource("Gradient_slou3")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ys1m7"]
 resource_local_to_scene = true
 render_priority = 0
+next_pass = SubResource("ShaderMaterial_8b1i3")
 shader = ExtResource("2_8b1i3")
 shader_parameter/albedo = Color(0, 0, 0, 1)
 shader_parameter/texture_albedo = SubResource("GradientTexture1D_8b1i3")

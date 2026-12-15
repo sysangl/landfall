@@ -56,7 +56,7 @@ func build(delta:float)->bool:
 func _damaged():
 	if !_built:
 		return
-	mesh.mesh.material.set_shader_parameter('dissolve_value', health_component.health/health_component.max_health)
+	mesh.mesh.material.next_pass.set_shader_parameter('dissolve_value', 1.0-health_component.health/health_component.max_health)
 
 
 func save_data(save_file: FileAccess):
