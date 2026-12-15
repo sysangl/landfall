@@ -11,7 +11,7 @@ extends Control
 @onready var o_desc = $MarginContainer/Objectives/Description
 @onready var o_banner = $MarginContainer/ObjectivesBanner
 @onready var _coordinates_display = $MarginContainer/Coordinates
-
+@onready var _build_menu = $MarginContainer/BuildMenu
 @onready var _selected_structure_label = $MarginContainer/BuildMenu/Label
 
 @onready var _inventory = $MarginContainer/Inventory
@@ -29,6 +29,9 @@ func _ready() -> void:
 	o_banner.hide()
 	Global.objectives_director.connect('objective_updated', _update_objectives)
 	GlobalInput.connect('b_selected_structure', _update_selected_structure)
+	
+	_build_menu.hide()
+	GlobalInput.connect('toggle_build_mode', _toggle_build_menu)
 
 	_inventory_update_timer.wait_time = Settings.inventory_update_frequency
 	_inventory_update_timer.autostart = true
@@ -40,6 +43,12 @@ func _process(delta: float) -> void:
 	if GlobalInput.show_cursor:
 		cursor.position = get_window().get_mouse_position()
 	_coordinates_display.text = str(round(Global.player_node.global_position))
+
+func _toggle_build_menu(on:bool)->void:
+	if on:
+		_build_menu.hide()
+	else:
+		_build_menu.show()
 
 func _update_inventory():
 	var pi = Global.player_node.inventory_component.inventory

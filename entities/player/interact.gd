@@ -95,8 +95,8 @@ func _build_left_click():
 		else:
 			structure.queue_free()
 
-func _toggle_build_mode():
-	if build:
+func _toggle_build_mode(on: bool):
+	if on:
 		Global.update_view_mode(Global.ViewModes.NORMAL)
 		marker.hide()
 		build = false

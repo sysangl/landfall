@@ -13,6 +13,8 @@ signal b_selected_structure(structure)
 
 var show_cursor := true
 
+var _build_mode := false
+
 func _process(_delta:float)->void:
 	var hovering_control = get_viewport().gui_get_hovered_control() != null
 	
@@ -34,8 +36,11 @@ func _process(_delta:float)->void:
 	if Input.is_action_just_pressed("escape"):
 		toggle_pause_menu.emit()
 	if Input.is_action_just_pressed('build_mode'):
-		toggle_build_mode.emit()
-
+		if _build_mode:
+			toggle_build_mode.emit(false)
+		else:
+			toggle_build_mode.emit(true)
+		_build_mode = !_build_mode
 
 	## In interaction mode
 	if Global.view_mode == Global.ViewModes.NORMAL:

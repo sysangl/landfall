@@ -116,32 +116,35 @@ mouse_filter = 0
 [node name="Label" type="Label" parent="MarginContainer/BuildMenu" unique_id=1141628014]
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/BuildMenu" unique_id=1696757512]
+[node name="TabContainer" type="TabContainer" parent="MarginContainer/BuildMenu" unique_id=646887213]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/side_margin = 0
+current_tab = 0
+switch_on_drag_hover = false
 
-[node name="GridContainer" type="GridContainer" parent="MarginContainer/BuildMenu/ScrollContainer" unique_id=607774505]
+[node name="Structural" type="ScrollContainer" parent="MarginContainer/BuildMenu/TabContainer" unique_id=1696757512]
+layout_mode = 2
+size_flags_vertical = 3
+metadata/_tab_index = 0
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/BuildMenu/TabContainer/Structural" unique_id=607774505]
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 0
 columns = 6
 
-[node name="BuildMenuStructureButton" parent="MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1016713897 instance=ExtResource("3_1redy")]
+[node name="BuildMenuStructureButton" parent="MarginContainer/BuildMenu/TabContainer/Structural/GridContainer" unique_id=1016713897 instance=ExtResource("3_1redy")]
 layout_mode = 2
 texture_normal = ExtResource("4_us5t2")
 structure = ExtResource("5_7seos")
 structure_name = "Basic Wall"
 
-[node name="BuildMenuStructureButton2" parent="MarginContainer/BuildMenu/ScrollContainer/GridContainer" unique_id=1482036474 instance=ExtResource("3_1redy")]
+[node name="BuildMenuStructureButton2" parent="MarginContainer/BuildMenu/TabContainer/Structural/GridContainer" unique_id=1482036474 instance=ExtResource("3_1redy")]
 layout_mode = 2
 texture_normal = ExtResource("6_8blfd")
 structure = ExtResource("7_p03de")
 structure_name = "Basic Wall Corner"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/BuildMenu" unique_id=537866091]
-custom_minimum_size = Vector2(0, 64)
-layout_mode = 2
-size_flags_vertical = 8
 
 [node name="Objectives" type="VBoxContainer" parent="MarginContainer" unique_id=1231470898]
 custom_minimum_size = Vector2(256, 256)
