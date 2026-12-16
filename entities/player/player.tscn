@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="7_26q78"]
 [ext_resource type="Script" uid="uid://del2pjlymsyqs" path="res://entities/player/attack_origin.gd" id="9_bectd"]
 [ext_resource type="Shader" uid="uid://bx3f83vgaa8jr" path="res://assets/shaders/grid_triplanar.gdshader" id="9_wvtmh"]
+[ext_resource type="AudioStream" uid="uid://c8v0f28vt6ema" path="res://assets/audio/armament_pop.wav" id="10_7thud"]
 [ext_resource type="Script" uid="uid://gsd05ieo8dme" path="res://components/inventory.gd" id="15_gx6sm"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bectd"]
@@ -151,6 +152,7 @@ script = ExtResource("9_bectd")
 bullet = ExtResource("7_26q78")
 burst = 3
 cooldown = 1.0
+audio_stream = ExtResource("10_7thud")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Interact/Attack2" unique_id=417966891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24203753)

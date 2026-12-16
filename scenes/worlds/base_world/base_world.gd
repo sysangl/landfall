@@ -6,3 +6,4 @@ func _ready() -> void:
 	print('initialising Directors')
 	$Directors.initialise()
 	Global.world_ground_rid = $World.get_rid()
+	AudioManager.play_music(load("res://assets/audio/bgm/Sacred.mp3"))

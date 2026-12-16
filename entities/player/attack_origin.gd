@@ -7,6 +7,7 @@ extends Marker3D
 @export_range(0.0, 1.0,0.01) var burst_wait: float = 0.1
 
 @export var cooldown: float = 1.5
+@export var audio_stream: AudioStream
 
 var cooldown_timer := Timer.new()
 
@@ -27,6 +28,8 @@ func _process(_delta: float) -> void:
 func _attack():
 	if cooldown_timer.time_left == 0.0:
 		for i in range(burst):
+			if audio_stream:
+				AudioManager.play_sfx(audio_stream)
 			var b = bullet.instantiate()
 			b.origin = Global.player_node
 			Global.world_root.add_child(b)
