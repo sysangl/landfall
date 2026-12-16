@@ -10,6 +10,7 @@ signal build_rotate(cw:bool)
 signal interact_left_click
 signal interact_hold_left_click
 signal build_left_click
+signal close_menu
 signal b_selected_structure(structure)
 signal open_production_ui(structure: Structure)
 
@@ -36,7 +37,11 @@ func _process(_delta:float)->void:
 
 	## View Mode toggles
 	if Input.is_action_just_pressed("escape"):
-		toggle_pause_menu.emit()
+		if Global.nothing_open:
+			toggle_pause_menu.emit()
+		else:
+			close_menu.emit()
+		
 	if Input.is_action_just_pressed('build_mode'):
 		if _build_mode:
 			toggle_build_mode.emit(false)

@@ -22,6 +22,7 @@ var _inventory_update_timer:= Timer.new()
 
 @onready var _production_ui = $ProductionUI
 
+var open_menus = []
 
 func _ready() -> void:
 	pause_menu.hide()
@@ -40,6 +41,8 @@ func _ready() -> void:
 
 	_production_ui.hide()
 	GlobalInput.connect('open_production_ui', _open_production_ui)
+	
+	GlobalInput.connect('close_menu', _close_top_menu)
 
 	_inventory_update_timer.wait_time = Settings.inventory_update_frequency
 	_inventory_update_timer.autostart = true
@@ -52,7 +55,14 @@ func _process(delta: float) -> void:
 		cursor.position = get_window().get_mouse_position()
 	_coordinates_display.text = str(round(Global.player_node.global_position))
 
-func _open_production_ui():
+func _close_top_menu():
+	var m = open_menus.pop_back()
+	if m:
+		m.hide()
+	Global.nothing_open = open_menus.is_empty()
+
+func _open_production_ui(structure:Structure):
+	open_menus.append(_production_ui)
 	_production_ui.show()
 
 func _toggle_build_menu(on:bool)->void:

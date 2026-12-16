@@ -1,7 +1,7 @@
 extends Node
 
 var is_in_game = false
-
+var nothing_open = true
 
 ## Game vars
 var current_stage:int = 0

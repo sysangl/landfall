@@ -72,6 +72,7 @@ func _process(delta: float) -> void:
 func _interact_left_click():
 	var _collider = Global.get_selected_collider()
 	if _collider is PowerProduction:
+		Global.nothing_open = false
 		GlobalInput.open_production_ui.emit(_collider)
 	
 func _interact_hold_left_click():
