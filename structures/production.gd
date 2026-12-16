@@ -4,6 +4,7 @@ class_name Production
 signal produced(resources:Dictionary[String, int])
 
 @export var on := true
+@export var produce_on_tick := false
 
 @export_category('Requirements')
 @export var solid_requirements : Dictionary[String, float] = {}

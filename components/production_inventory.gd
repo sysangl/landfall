@@ -46,3 +46,9 @@ func has_enough(id:String, amount:float=0.0)->bool:
 		if input_inventory[id] >= amount:
 			return true
 	return false
+
+func enough_space(resources:Dictionary[String, int])->bool:
+	for r in resources.keys():
+		if resources[r]+output_inventory.get(r, INF) > max_item_capacity:
+			return false
+	return true
