@@ -39,6 +39,7 @@ func _ready() -> void:
 	GlobalInput.connect('toggle_build_mode', _toggle_build_menu)
 
 	_production_ui.hide()
+	GlobalInput.connect('open_production_ui', _open_production_ui)
 
 	_inventory_update_timer.wait_time = Settings.inventory_update_frequency
 	_inventory_update_timer.autostart = true
@@ -50,6 +51,9 @@ func _process(delta: float) -> void:
 	if GlobalInput.show_cursor:
 		cursor.position = get_window().get_mouse_position()
 	_coordinates_display.text = str(round(Global.player_node.global_position))
+
+func _open_production_ui():
+	_production_ui.show()
 
 func _toggle_build_menu(on:bool)->void:
 	if on:

@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://4q4wathkyft"]
+
+[ext_resource type="Script" uid="uid://py34kq36fogo" path="res://menus/production_ui.gd" id="1_juoyu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_klosm"]
+bg_color = Color(0, 0.2627451, 0.3137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_us5t2"]
+bg_color = Color(0.13007873, 0.13007873, 0.13007864, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7seos"]
+bg_color = Color(0.12941177, 0.12941177, 0.12941177, 1)
+
+[node name="ProductionUI" type="MarginContainer" unique_id=1303456313 node_paths=PackedStringArray("player_inventory_container")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 128
+theme_override_constants/margin_top = 128
+theme_override_constants/margin_right = 128
+theme_override_constants/margin_bottom = 128
+script = ExtResource("1_juoyu")
+player_inventory_container = NodePath("HBoxContainer/PlayerInventoryPanel/ScrollContainer/PlayerInventory")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1538167563]
+layout_mode = 2
+
+[node name="PlayerInventoryPanel" type="Panel" parent="HBoxContainer" unique_id=1382309784]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_klosm")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/PlayerInventoryPanel" unique_id=492787026]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerInventory" type="GridContainer" parent="HBoxContainer/PlayerInventoryPanel/ScrollContainer" unique_id=1118496139]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 6
+
+[node name="Transfer" type="Panel" parent="HBoxContainer" unique_id=932270851]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_us5t2")
+
+[node name="StructureInterface" type="Panel" parent="HBoxContainer" unique_id=1918790046]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_7seos")

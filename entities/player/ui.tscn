@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dximfwrqr7scr" path="res://assets/textures/icons/placeholder_coal_burner.png" id="8_1redy"]
 [ext_resource type="Texture2D" uid="uid://dq7fhwwhfquec" path="res://assets/textures/cursors.png" id="8_kqh8x"]
 [ext_resource type="PackedScene" uid="uid://c3d28dip2qqut" path="res://structures/power/coal_burner.tscn" id="8_yvxyg"]
+[ext_resource type="PackedScene" uid="uid://4q4wathkyft" path="res://menus/production_ui.tscn" id="12_7seos"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o0h8l"]
 
@@ -48,9 +49,6 @@ font_size = 64
 [sub_resource type="AtlasTexture" id="AtlasTexture_j3ovn"]
 atlas = ExtResource("8_kqh8x")
 region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_klosm"]
-bg_color = Color(1.92523e-07, 0.2641517, 0.31417406, 0.78039217)
 
 [node name="GUI" type="Control" unique_id=1317640193 node_paths=PackedStringArray("pause_menu", "cursor")]
 layout_mode = 3
@@ -263,47 +261,5 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_j3ovn")
 stretch_mode = 4
 
-[node name="ProductionUI" type="MarginContainer" parent="." unique_id=2108291128]
+[node name="ProductionUI" parent="." unique_id=1303456313 instance=ExtResource("12_7seos")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 128
-theme_override_constants/margin_top = 128
-theme_override_constants/margin_right = 128
-theme_override_constants/margin_bottom = 128
-
-[node name="HBoxContainer" type="HBoxContainer" parent="ProductionUI" unique_id=338840975]
-layout_mode = 2
-
-[node name="PlayerInventory" type="Panel" parent="ProductionUI/HBoxContainer" unique_id=682223977]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 2.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_klosm")
-
-[node name="ScrollContainer" type="ScrollContainer" parent="ProductionUI/HBoxContainer/PlayerInventory" unique_id=873657815]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="GridContainer" type="GridContainer" parent="ProductionUI/HBoxContainer/PlayerInventory/ScrollContainer" unique_id=1342842371]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-columns = 6
-
-[node name="Transfer" type="Panel" parent="ProductionUI/HBoxContainer" unique_id=342102342]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-
-[node name="StructureInterface" type="Panel" parent="ProductionUI/HBoxContainer" unique_id=1708143290]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 2.0
