@@ -1,21 +1,26 @@
 extends Node
 
-var buses = ['master', 'sfx', 'music']
+var buses = ['Master', 'SFX', 'Music']
 
 var _music_player:= AudioStreamPlayer.new()
 
 var _sfx_pool_size : int = 5
 var _sfx_pool : Array[AudioStreamPlayer]
 
+var _volumes = {
+	'Master':1.0,
+	'SFX':1.0,
+	'Music':1.0
+}
 
 func _ready() -> void:
 	for i in _sfx_pool_size:
 		var p = AudioStreamPlayer.new()
-		p.bus = 'sfx'
+		p.bus = 'SFX'
 		_sfx_pool.append(p)
 		add_child(p)
 	
-	_music_player.bus = 'master'
+	_music_player.bus = 'Music'
 	add_child(_music_player)
 
 func play_sfx(stream: AudioStream):
@@ -38,4 +43,17 @@ func _get_free_player():
 	var new_p := AudioStreamPlayer.new()
 	_sfx_pool.append(new_p)
 	return new_p
-	
+
+func get_volume(bus:String)->float:
+	return _volumes.get(bus, -1.0)
+
+func set_volume(bus:String, volume:float):
+	_volumes.set(bus, volume)
+	_apply_volume(bus)
+	print('%s volume set to %s' % [bus, volume])
+
+func _apply_volume(bus:String):
+	var bus_idx = AudioServer.get_bus_index(bus)
+	if bus_idx < 0:
+		return
+	AudioServer.set_bus_volume_linear(bus_idx, get_volume(bus))

@@ -3,8 +3,10 @@ extends Control
 @export var pause_menu : Control
 @export var _player : Player
 @export var cursor: Control
+@export var _settings_scene:PackedScene
 
 @onready var _continue_btn = $PauseMenu/CenterContainer/VBoxContainer/Continue
+@onready var _settings_btn = $PauseMenu/CenterContainer/VBoxContainer/Settings
 @onready var _main_menu_btn = $PauseMenu/CenterContainer/VBoxContainer/MainMenu
 @onready var _desktop_btn = $PauseMenu/CenterContainer/VBoxContainer/Desktop
 @onready var o_title = $MarginContainer/Objectives/Title
@@ -26,6 +28,7 @@ func _ready() -> void:
 	GlobalInput.connect('toggle_pause_menu', _toggle_pause_menu)
 	
 	_continue_btn.connect('pressed', _toggle_pause_menu)
+	_settings_btn.connect('pressed', _open_settings)
 	_main_menu_btn.connect('pressed', _exit_to_main_menu)
 	_desktop_btn.connect('pressed', _exit_to_desktop)
 	o_banner.hide()
@@ -53,6 +56,9 @@ func _toggle_build_menu(on:bool)->void:
 		_build_menu.hide()
 	else:
 		_build_menu.show()
+
+func _open_settings():
+	add_child(_settings_scene.instantiate())
 
 func _update_inventory():
 	var pi = Global.player_node.inventory_component.inventory
