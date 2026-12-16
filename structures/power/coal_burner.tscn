@@ -109,20 +109,22 @@ fog_clear = NodePath("FogVolume")
 metadata/_custom_type_script = "uid://kvjnvidvtyh3"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783593334]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)
 shape = SubResource("BoxShape3D_jr7do")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1706310063]
-transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 1, 0)
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, -0.5, 1, -0.5)
 mesh = SubResource("ArrayMesh_6dqp7")
 surface_material_override/0 = SubResource("ShaderMaterial_3e3f2")
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=1968942312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
 script = ExtResource("3_vm5e0")
 max_health = 80.0
 metadata/_custom_type_script = "uid://c17h6qqplocbk"
 
 [node name="HitboxComponent" type="Area3D" parent="." unique_id=2023127036 node_paths=PackedStringArray("health_component")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
 collision_layer = 8
 collision_mask = 6
 script = ExtResource("4_va0ja")
@@ -134,14 +136,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_klosm")
 
 [node name="FogVolume" type="FogVolume" parent="." unique_id=1339928360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
 size = Vector3(15, 40, 15)
 shape = 2
 material = ExtResource("5_p1i68")
 
 [node name="ProductionInventoryComponent" type="Node3D" parent="." unique_id=1277586767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
 script = ExtResource("6_r04bm")
 metadata/_custom_type_script = "uid://pa48tl7xxy12"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1342502820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
 visible = false
 mesh = SubResource("QuadMesh_klosm")

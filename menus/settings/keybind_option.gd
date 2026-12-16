@@ -49,7 +49,7 @@ func _capture_keybind()->void:
 func _setup_button():
 	var keybind = InputMap.action_get_events(action_selector)[0]
 	
-	var key_string = keybind.as_text().trim_suffix(" - Physical").to_upper().replace("LEFT MOUSE BUTTON", "LMB").replace("RIGHT MOUSE BUTTON", "RMB")
+	var key_string = keybind.as_text().trim_suffix(" - Physical").to_upper().replace("LEFT MOUSE BUTTON", "LMB").replace("RIGHT MOUSE BUTTON", "RMB").replace("MIDDLE MOUSE BUTTON", "MMB")
 	button.text = key_string
 	print('%s bound to %s' % [key_string, action_selector])
 	button.button_pressed = false

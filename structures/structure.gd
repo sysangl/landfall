@@ -24,8 +24,7 @@ var _current_build_time:float = 0.0
 func _ready() -> void:
 	_built = prebuilt
 	if hologram:
-		$CollisionShape3D.disabled = true
-		#$MeshInstance3D.set_surface_override_material(0, preload("res://assets/materials/wireframe-red.tres"))
+		$CollisionShape3D.set_deferred('disabled', true)
 		health_component.free()
 		hitbox_component.free()
 		fog_clear.free()

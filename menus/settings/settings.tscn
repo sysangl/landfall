@@ -94,6 +94,21 @@ layout_mode = 2
 text = "Move Right"
 action_selector = "right"
 
+[node name="Keybind5" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=2087963317 instance=ExtResource("3_jykqg")]
+layout_mode = 2
+text = "Interact/Build Click"
+action_selector = "left_click"
+
+[node name="Keybind6" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=2064558863 instance=ExtResource("3_jykqg")]
+layout_mode = 2
+text = "Toggle Build Mode"
+action_selector = "build_mode"
+
+[node name="Keybind7" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=1849020154 instance=ExtResource("3_jykqg")]
+layout_mode = 2
+text = "Rotate Camera"
+action_selector = "rotate_camera"
+
 [node name="Panel" type="Panel" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer" unique_id=782235333]
 custom_minimum_size = Vector2(5, 0)
 layout_mode = 2
