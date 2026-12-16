@@ -18,6 +18,10 @@ func run():
 	#environment.environment.volumetric_fog_enabled = false
 	sun_moon.shadow_enabled = true
 	sun_moon.rotation_degrees.x = -165
+
 	#sun_moon.light_volumetric_fog_energy = 0
 	add_child(wenvironment)
 	add_child(sun_moon)
+
+func _process(delta: float) -> void:
+	sun_moon.rotation.x += delta/200
