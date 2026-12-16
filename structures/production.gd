@@ -1,0 +1,53 @@
+extends Structure
+class_name Production
+
+signal produced(resources:Dictionary[String, int])
+
+@export var on := true
+
+@export_category('Requirements')
+@export var solid_requirements : Dictionary[String, float] = {}
+@export var fluid_requirements : Dictionary[String, float] = {}
+var _solids := []
+var _fluids := []
+var _resources := []
+var _resource_requirements := {}
+
+@export_category("Output")
+@export var time_to_produce : float = 1.0
+@export var efficiency : float = 1.0
+@export var output_products : Dictionary[String, float] = {}
+@export var output_nonmaterial : Dictionary[String, float] = {}
+
+@export_category("Components")
+@export var inventory : ProductionInventoryComponent
+
+var _production_progress = 0.0
+
+var _production_timer:=Timer.new()
+
+func _ready() -> void:
+	_solids = solid_requirements.keys()
+	_fluids = fluid_requirements.keys()
+	_resources.append_array(_solids)
+	_resources.append_array(_fluids)
+	_resource_requirements.merge(solid_requirements)
+	_resource_requirements.merge(fluid_requirements)
+	
+	_production_timer.one_shot = true
+	_production_timer.autostart = true
+	_production_timer.wait_time = time_to_produce / efficiency
+	_production_timer.connect('timeout', _attempt_production)
+	add_child(_production_timer)
+
+func _attempt_production():
+	if !on:
+		return
+	for r in _resources:
+		if !inventory.has_enough(r):
+			return
+	for r in _resources: 
+		inventory.remove_item(r, _resource_requirements[r])
+	
+	produced.emit()
+	_production_timer.start()
