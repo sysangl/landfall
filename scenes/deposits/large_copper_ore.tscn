@@ -47,8 +47,10 @@ size = Vector3(3, 3, 3)
 material = SubResource("StandardMaterial3D_3e3n7")
 size = Vector3(0.2, 0.2, 0.2)
 
-[node name="LargeCopperOre" type="StaticBody3D" unique_id=1076044970]
+[node name="LargeCopperOre" type="StaticBody3D" unique_id=1076044970 node_paths=PackedStringArray("hitbox", "health")]
 script = ExtResource("1_haxog")
+hitbox = NodePath("HitboxComponent")
+health = NodePath("HealthComponent")
 gained_on = 1
 resources = Dictionary[String, int]({
 "copper": 90
@@ -145,7 +147,7 @@ shape = SubResource("BoxShape3D_ambiy")
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=182506917]
 script = ExtResource("3_2moo8")
-max_health = 100.0
+max_health = 60.0
 free_on_kill = false
 metadata/_custom_type_script = "uid://c17h6qqplocbk"
 

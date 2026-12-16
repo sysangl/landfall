@@ -39,6 +39,7 @@ func _ready() -> void:
 	GlobalInput.connect("toggle_build_mode", _toggle_build_mode)
 	GlobalInput.connect("build_rotate", _rotate_structure)
 	GlobalInput.connect("interact_left_click", _interact_left_click)
+	GlobalInput.connect("interact_hold_left_click", _interact_hold_left_click)
 	GlobalInput.connect("build_left_click", _build_left_click)
 	GlobalInput.connect("b_selected_structure", _selected_structure)
 
@@ -69,7 +70,14 @@ func _process(delta: float) -> void:
 		#grid_overlay.mesh.material.set_shader_parameter('offset', Vector3(player.global_position.x, 0.5, player.global_position.z))
 
 func _interact_left_click():
-	attack.emit()
+	var _collider = Global.get_selected_collider()
+	if _collider is PowerProduction:
+		GlobalInput.open_production_ui.emit(_collider)
+	
+func _interact_hold_left_click():
+	var _collider = Global.get_selected_collider()
+	if _collider is not PowerProduction:
+		attack.emit()
 
 func _build_left_click():
 	var can_build = true

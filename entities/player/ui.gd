@@ -16,8 +16,10 @@ extends Control
 
 @onready var _inventory = $MarginContainer/Inventory
 var _inventory_labels:Dictionary[String, Label]
-
 var _inventory_update_timer:= Timer.new()
+
+@onready var _production_ui = $ProductionUI
+
 
 func _ready() -> void:
 	pause_menu.hide()
@@ -32,6 +34,8 @@ func _ready() -> void:
 	
 	_build_menu.hide()
 	GlobalInput.connect('toggle_build_mode', _toggle_build_menu)
+
+	_production_ui.hide()
 
 	_inventory_update_timer.wait_time = Settings.inventory_update_frequency
 	_inventory_update_timer.autostart = true

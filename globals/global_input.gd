@@ -8,8 +8,10 @@ signal toggle_build_mode
 signal camera_zoom(zoom_in:bool)
 signal build_rotate(cw:bool)
 signal interact_left_click
+signal interact_hold_left_click
 signal build_left_click
 signal b_selected_structure(structure)
+signal open_production_ui(structure: Structure)
 
 var show_cursor := true
 
@@ -50,6 +52,8 @@ func _process(_delta:float)->void:
 			elif Input.is_action_just_pressed("zoom_out"):
 				camera_zoom.emit(false)
 			if Input.is_action_pressed("left_click"):
+				interact_hold_left_click.emit()
+			if Input.is_action_just_pressed("left_click"):
 				interact_left_click.emit()
 
 	## In Build Mode
