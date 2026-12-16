@@ -58,14 +58,16 @@ func _process(delta: float) -> void:
 			if is_finished:
 				_current_structure = null
 	
-		collider = Global.get_selected_collider()
 		if stb:
+			collider = Global.get_selected_collider([stb.get_rid()])
 			if collider:
 				stb.cant_build_material()
 			elif _enough_resources(stb):
 				stb.can_build_material()
 			else:
 				stb.no_resource_material()
+		else:
+			collider = Global.get_selected_collider()
 
 		#grid_overlay.mesh.material.set_shader_parameter('offset', Vector3(player.global_position.x, 0.5, player.global_position.z))
 
