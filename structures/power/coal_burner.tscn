@@ -1,10 +1,11 @@
 [gd_scene format=4 uid="uid://c3d28dip2qqut"]
 
-[ext_resource type="Script" uid="uid://kvjnvidvtyh3" path="res://structures/structure.gd" id="1_xiqum"]
+[ext_resource type="Script" uid="uid://c22oqimylyf0x" path="res://structures/power/power_production.gd" id="1_xiqum"]
 [ext_resource type="Shader" uid="uid://c2p10b8n5u8pu" path="res://assets/shaders/build.gdshader" id="2_r04bm"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="3_vm5e0"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="4_va0ja"]
 [ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="5_p1i68"]
+[ext_resource type="Script" uid="uid://pa48tl7xxy12" path="res://components/production_inventory.gd" id="6_r04bm"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
 size = Vector3(2, 2, 2)
@@ -87,12 +88,16 @@ shader_parameter/dissolve_colour = Color(0, 0.7052353, 0.7507937, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(2, 2, 2)
 
-[node name="CoalBurner" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("health_component", "hitbox_component", "model", "fog_clear")]
+[node name="CoalBurner" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("inventory", "health_component", "hitbox_component", "model", "fog_clear")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_xiqum")
+resource_requirements = Dictionary[String, float]({
+"coal": 1.0
+})
+inventory = NodePath("ProductionInventoryComponent")
 material_cost = Dictionary[String, int]({
-"copper": 20
+"copper": 60
 })
 build_time = 10.0
 health_component = NodePath("HealthComponent")
@@ -112,7 +117,7 @@ surface_material_override/0 = SubResource("ShaderMaterial_3e3f2")
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=1968942312]
 script = ExtResource("3_vm5e0")
-max_health = 50.0
+max_health = 80.0
 metadata/_custom_type_script = "uid://c17h6qqplocbk"
 
 [node name="HitboxComponent" type="Area3D" parent="." unique_id=2023127036 node_paths=PackedStringArray("health_component")]
@@ -130,3 +135,7 @@ shape = SubResource("BoxShape3D_klosm")
 size = Vector3(15, 40, 15)
 shape = 2
 material = ExtResource("5_p1i68")
+
+[node name="ProductionInventoryComponent" type="Node3D" parent="." unique_id=1277586767]
+script = ExtResource("6_r04bm")
+metadata/_custom_type_script = "uid://pa48tl7xxy12"
