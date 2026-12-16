@@ -49,5 +49,6 @@ func _attempt_production():
 	for r in _resources: 
 		inventory.remove_item(r, _resource_requirements[r])
 	
-	produced.emit()
+	if not output_products.is_empty():
+		produced.emit()
 	_production_timer.start()
