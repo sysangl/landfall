@@ -45,6 +45,9 @@ var world_director: ThreadedWorldDirector
 var chunk_director: ChunkDirector
 var world_ground_rid:RID
 
+## Production
+var production_director: ProductionDirector
+
 ## Gameplay
 enum FACTIONS {
 	PLAYER,
