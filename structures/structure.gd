@@ -46,9 +46,9 @@ func cant_build_material():
 func build(delta:float)->bool:
 	_current_build_time += delta
 	if _current_build_time >= build_time:
+		AudioManager.play_sfx(preload("res://assets/audio/structure_finished_build.wav"))
 		model.get_surface_override_material(0).set_shader_parameter('dissolve_value', 1.0)
 		_built = true
-		print('finished building')
 		return true
 	var build_progress =  _current_build_time/build_time
 	model.get_surface_override_material(0).set_shader_parameter('dissolve_value', build_progress)

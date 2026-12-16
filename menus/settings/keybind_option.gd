@@ -10,10 +10,11 @@ var capture = false
 
 func _ready() -> void:
 	if InputMap.has_action(action_selector):
-		InputMap.add_action("_default_"+action_selector)
-		var event = InputMap.action_get_events(action_selector)[0]
-		InputMap.action_erase_events("_default_"+action_selector)
-		InputMap.action_add_event("_default_"+action_selector, event)
+		if !InputMap.has_action("_default_"+action_selector):
+			InputMap.add_action("_default_"+action_selector)
+			var event = InputMap.action_get_events(action_selector)[0]
+			InputMap.action_erase_events("_default_"+action_selector)
+			InputMap.action_add_event("_default_"+action_selector, event)
 		_setup_button()
 		button.connect("pressed", _capture_keybind)
 		reset.connect("pressed", _reset_keybind)

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c2jnaq7ktfx8w" path="res://menus/main_menu.gd" id="1_8gy84"]
 [ext_resource type="Script" uid="uid://dtg03gy1ttdwv" path="res://menus/main_menu/main_menu_3d.gd" id="2_ij7vn"]
+[ext_resource type="AudioStream" uid="uid://42jctvmqml8j" path="res://assets/audio/ui/Toom Click.wav" id="2_yjgyn"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_klosm"]
 size = Vector2(36.105, 14.52)
@@ -46,6 +47,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_8gy84")
+ui_click_sfx = ExtResource("2_yjgyn")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1813289020]
 layout_mode = 1
