@@ -8,7 +8,8 @@
 gradient = SubResource("Gradient_juoyu")
 
 [node name="TextureButton" type="TextureButton" unique_id=1789306393]
-custom_minimum_size = Vector2(111, 111)
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(120, 120)
 size_flags_horizontal = 3
 size_flags_vertical = 0
 texture_normal = SubResource("GradientTexture2D_klosm")
