@@ -83,13 +83,13 @@ func _toggle_build_menu(on:bool)->void:
 func _open_settings():
 	add_child(_settings_scene.instantiate())
 
-func _toggle_player_inventory():
-	if _player_inventory_panel.visible:
-		_player_inventory_panel.hide()
-		open_menus.erase(_player_inventory_panel)
-	elif Global.nothing_open:
+func _toggle_player_inventory(open:bool):
+	if open:
 		_player_inventory_panel.show()
 		open_menus.append(_player_inventory_panel)
+	else:
+		_player_inventory_panel.hide()
+		open_menus.erase(_player_inventory_panel)
 	
 
 #func _update_inventory():

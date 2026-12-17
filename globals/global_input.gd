@@ -18,6 +18,7 @@ signal open_production_ui(structure: Structure)
 var show_cursor := true
 
 var _build_mode := false
+var _player_inventory_open := false
 
 func _process(_delta:float)->void:
 	var hovering_control = get_viewport().gui_get_hovered_control() != null
@@ -26,15 +27,26 @@ func _process(_delta:float)->void:
 		return
 	
 	## Universal actions
-	if Input.is_action_just_pressed("rotate_camera"):
-		Global.previous_mouse_position = get_window().get_mouse_position()
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if Global.view_mode != Global.ViewModes.GUI:
+		if Input.is_action_just_pressed("rotate_camera"):
+			Global.previous_mouse_position = get_window().get_mouse_position()
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			show_cursor = false
+		if Input.is_action_just_released("rotate_camera"):
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+			Input.warp_mouse(Global.previous_mouse_position)
+			show_cursor = true
+			
+	if Input.is_action_just_pressed('build_mode'):
 		show_cursor = false
-	if Input.is_action_just_released("rotate_camera"):
-		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-		Input.warp_mouse(Global.previous_mouse_position)
-		show_cursor = true
-	
+		if _build_mode:
+			toggle_build_mode.emit(false)
+			_build_mode = false
+			Global.update_view_mode(Global.ViewModes.NORMAL)
+		else:
+			toggle_build_mode.emit(true)
+			_build_mode = true
+			Global.update_view_mode(Global.ViewModes.GUI)
 
 	## View Mode toggles
 	if Input.is_action_just_pressed("escape"):
@@ -43,15 +55,18 @@ func _process(_delta:float)->void:
 		else:
 			close_menu.emit()
 		
-	if Input.is_action_just_pressed('build_mode'):
-		if _build_mode:
-			toggle_build_mode.emit(false)
-		else:
-			toggle_build_mode.emit(true)
-		_build_mode = !_build_mode
 
 	if Input.is_action_just_pressed("toggle_inventory"):
-		toggle_player_inventory.emit()
+		if _player_inventory_open:
+			toggle_player_inventory.emit(false)
+			_player_inventory_open = false
+			Global.update_view_mode(Global.ViewModes.NORMAL)
+			show_cursor = true
+		elif Global.nothing_open:
+			toggle_player_inventory.emit(true)
+			_player_inventory_open = true
+			Global.update_view_mode(Global.ViewModes.GUI)
+			show_cursor = false
 
 	## In interaction mode
 	if Global.view_mode == Global.ViewModes.NORMAL:

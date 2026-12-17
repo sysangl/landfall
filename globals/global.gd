@@ -16,6 +16,7 @@ enum ViewModes {
 	NORMAL,
 	INTERACT,
 	BUILD,
+	GUI,
 	PAUSE_MENU,
 	MAP
 }
@@ -26,7 +27,13 @@ signal updated_view_modes(mode: ViewModes)
 var previous_mouse_mode : Input.MouseMode
 func update_view_mode(mode: ViewModes):
 	previous_mouse_mode = Input.mouse_mode
-	#if mode != ViewModes.PAUSE_MENU:
+	match mode:
+		ViewModes.NORMAL:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		ViewModes.BUILD:
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+		ViewModes.GUI:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	view_mode = mode
 	updated_view_modes.emit(mode)
 
