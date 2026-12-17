@@ -47,7 +47,9 @@ void fragment() {
 	mix_ratio = clamp(mix_ratio, 0.0, 1.0);
 
 	mix_ratio = smoothstep(0.0, 1.0, mix_ratio);
+	float fdist = distance(world_position.xz, (INV_VIEW_MATRIX * vec4(NODE_POSITION_VIEW, 1.0)).xz);
+	float fade = 1.0 - clamp((fdist-10.0)/(50.0-10.0), 0.0, 1.0);
 
 	ALBEDO = mix(original.rgb, color.rgb, mix_ratio);
-	ALPHA = mix_ratio;
+	ALPHA = mix_ratio * fade;
 }

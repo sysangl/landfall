@@ -28,7 +28,7 @@ render_priority = 0
 shader = ExtResource("4_a1qjk")
 shader_parameter/start_point = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 shader_parameter/pulse_width = 2.0
-shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/color = Color(1, 1, 0, 1)
 shader_parameter/radius = 5.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_ambiy"]
