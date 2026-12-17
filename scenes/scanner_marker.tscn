@@ -4,8 +4,8 @@
 
 [sub_resource type="Gradient" id="Gradient_n40hc"]
 interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.5)
-colors = PackedColorArray(0.7465555, 0.20349917, 0.9999997, 1, 0, 0, 0, 0)
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.7465555, 0.20349917, 0.9999997, 1)
 metadata/_snap_enabled = true
 metadata/_snap_count = 2
 
@@ -16,7 +16,10 @@ fill_from = Vector2(0.5, 0.5)
 metadata/_snap_enabled = true
 
 [node name="ScannerMarker" type="Sprite3D" unique_id=329444363]
+cast_shadow = 0
+ignore_occlusion_culling = true
 billboard = 1
+transparent = false
 no_depth_test = true
 texture = SubResource("GradientTexture2D_n40hc")
 script = ExtResource("1_kkwmf")

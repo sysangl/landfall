@@ -26,7 +26,7 @@ var _inventory_update_timer:= Timer.new()
 
 @onready var _production_ui:ProductionUI = $ProductionUI
 
-var open_menus = []
+var open_menus = Global.open_menus
 
 func _ready() -> void:
 	pause_menu.hide()
@@ -67,7 +67,6 @@ func _close_top_menu():
 	var m = open_menus.pop_back()
 	if m:
 		m.hide()
-	Global.nothing_open = open_menus.is_empty()
 
 func _open_production_ui(structure:Structure):
 	open_menus.append(_production_ui)

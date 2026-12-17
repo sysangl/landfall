@@ -116,6 +116,7 @@ mesh = SubResource("BoxMesh_qiwj3")
 [node name="MinimapPointer" type="MeshInstance3D" parent="Model" unique_id=1582024240]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 40, 0)
 layers = 2
+cast_shadow = 0
 mesh = SubResource("PrismMesh_klosm")
 
 [node name="GUI" parent="." unique_id=1317640193 node_paths=PackedStringArray("_player") instance=ExtResource("2_26q78")]

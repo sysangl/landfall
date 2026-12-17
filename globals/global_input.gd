@@ -43,10 +43,12 @@ func _process(_delta:float)->void:
 	
 	## Universal actions
 	if Input.is_action_just_pressed("escape"):
-		if Global.nothing_open:
-			toggle_pause_menu.emit()
-		else:
+		if Global.is_menu_open:
 			close_menu.emit()
+			if !Global.is_menu_open:
+				Global.update_view_mode(Global.previous_view_mode)
+		else:
+			toggle_pause_menu.emit()
 	
 	if Global.view_mode != Global.ViewModes.GUI:
 		if Input.is_action_just_pressed("rotate_camera"):
@@ -103,3 +105,7 @@ func _process(_delta:float)->void:
 				build_rotate.emit(false)
 			if Input.is_action_just_pressed("build_rotate_cw"):
 				build_rotate.emit(true)
+
+func _open_production_ui(collider):
+	Global.update_view_mode(Global.ViewModes.GUI)
+	open_production_ui.emit(collider)

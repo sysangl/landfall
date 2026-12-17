@@ -1,7 +1,9 @@
 extends Node
 
 var is_in_game = false
-var nothing_open = true
+var open_menus = []
+var is_menu_open:
+	get():return !open_menus.is_empty()
 
 ## Game vars
 var current_stage:int = 0
@@ -17,12 +19,14 @@ enum ViewModes {
 	BUILD,
 	GUI
 }
+var previous_view_mode: ViewModes
 var view_mode: ViewModes
 
 signal view_mode_updated(mode: ViewModes)
 
 var previous_mouse_mode : Input.MouseMode
 func update_view_mode(mode: ViewModes):
+	previous_view_mode = view_mode
 	view_mode = mode
 	view_mode_updated.emit(mode)
 

@@ -24,4 +24,4 @@ func run():
 	add_child(sun_moon)
 
 func _process(delta: float) -> void:
-	sun_moon.rotation.x += delta/200
+	sun_moon.rotation.x += delta/1000
