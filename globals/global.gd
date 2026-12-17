@@ -14,30 +14,19 @@ var objectives_current:int = 0
 
 enum ViewModes {
 	NORMAL,
-	INTERACT,
 	BUILD,
-	GUI,
-	PAUSE_MENU,
-	MAP
+	GUI
 }
 var view_mode: ViewModes
 
-signal updated_view_modes(mode: ViewModes)
+signal view_mode_updated(mode: ViewModes)
 
 var previous_mouse_mode : Input.MouseMode
 func update_view_mode(mode: ViewModes):
-	previous_mouse_mode = Input.mouse_mode
-	match mode:
-		ViewModes.NORMAL:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		ViewModes.BUILD:
-			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-		ViewModes.GUI:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	view_mode = mode
-	updated_view_modes.emit(mode)
+	view_mode_updated.emit(mode)
 
-var previous_mouse_position: Vector2 = Vector2.ZERO
+
 
 ## Player vars
 signal player_loaded
@@ -131,7 +120,7 @@ func get_selected_coords():
 	
 	var mouse_pos: Vector2
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		mouse_pos = previous_mouse_position
+		mouse_pos = GlobalInput._previous_mouse_position
 	else:
 		mouse_pos = get_viewport().get_mouse_position()
 	var from = player_node._camera.project_ray_origin(mouse_pos)
@@ -153,7 +142,7 @@ func get_selected_world_coords():
 	
 	var mouse_pos: Vector2
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		mouse_pos = previous_mouse_position
+		mouse_pos = GlobalInput._previous_mouse_position
 	else:
 		mouse_pos = get_viewport().get_mouse_position()
 	var from = player_node._camera.project_ray_origin(mouse_pos)
@@ -176,7 +165,7 @@ func get_selected_collider(ignore:Array[RID]=[]):
 	
 	var mouse_pos: Vector2
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		mouse_pos = previous_mouse_position
+		mouse_pos = GlobalInput._previous_mouse_position
 	else:
 		mouse_pos = get_viewport().get_mouse_position()
 	var from = player_node._camera.project_ray_origin(mouse_pos)

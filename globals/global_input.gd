@@ -19,6 +19,20 @@ var show_cursor := true
 
 var _build_mode := false
 var _player_inventory_open := false
+var _previous_mouse_position: Vector2 = Vector2.ZERO
+var _previous_mouse_mode:Input.MouseMode
+
+func _ready() -> void:
+	Global.view_mode_updated.connect(_on_view_mode_updated)
+
+func _on_view_mode_updated(mode:Global.ViewModes)->void:
+	match mode:
+		Global.ViewModes.NORMAL:
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+		Global.ViewModes.BUILD:
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+		Global.ViewModes.GUI:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _process(_delta:float)->void:
 	var hovering_control = get_viewport().gui_get_hovered_control() != null
@@ -29,16 +43,16 @@ func _process(_delta:float)->void:
 	## Universal actions
 	if Global.view_mode != Global.ViewModes.GUI:
 		if Input.is_action_just_pressed("rotate_camera"):
-			Global.previous_mouse_position = get_window().get_mouse_position()
+			_previous_mouse_mode = Input.mouse_mode
+			_previous_mouse_position = get_window().get_mouse_position()
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 			show_cursor = false
 		if Input.is_action_just_released("rotate_camera"):
-			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-			Input.warp_mouse(Global.previous_mouse_position)
+			Input.mouse_mode = _previous_mouse_mode
+			Input.warp_mouse(_previous_mouse_position)
 			show_cursor = true
 			
 	if Input.is_action_just_pressed('build_mode'):
-		show_cursor = false
 		if _build_mode:
 			toggle_build_mode.emit(false)
 			_build_mode = false
@@ -46,7 +60,7 @@ func _process(_delta:float)->void:
 		else:
 			toggle_build_mode.emit(true)
 			_build_mode = true
-			Global.update_view_mode(Global.ViewModes.GUI)
+			Global.update_view_mode(Global.ViewModes.BUILD)
 
 	## View Mode toggles
 	if Input.is_action_just_pressed("escape"):

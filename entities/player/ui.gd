@@ -126,7 +126,7 @@ func _toggle_pause_menu():
 		Input.mouse_mode = Global.previous_mouse_mode
 		pause_menu.hide()
 	else:
-		Global.update_view_mode(Global.ViewModes.PAUSE_MENU)
+		Global.update_view_mode(Global.ViewModes.GUI)
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		pause_menu.show()
 

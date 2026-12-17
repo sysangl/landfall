@@ -6,12 +6,15 @@ class_name InventoryUI
 var _inventory: Inventory
 var _slot_scene:PackedScene=preload("res://menus/inventory/inventory_slot.tscn")
 var _slot_uis:Array[InventorySlotUI]=[]
+var _is_setup = false
 
 func setup(inventory:Inventory)->void:
-	_inventory = inventory
-	_inventory.item_added.connect(_on_slot_update)
-	_inventory.item_removed.connect(_on_slot_update)
-	_inventory.item_updated.connect(_on_slot_update)
+	if not _is_setup:
+		_is_setup = true
+		_inventory = inventory
+		_inventory.item_added.connect(_on_slot_update)
+		_inventory.item_removed.connect(_on_slot_update)
+		_inventory.item_updated.connect(_on_slot_update)
 	_build_grid()
 	
 func _build_grid()->void:
