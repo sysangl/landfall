@@ -23,10 +23,10 @@ buses/default_bus_layout="uid://dul22vdw0p4br"
 
 Global="*uid://dtwbdcmuftkrh"
 Settings="*uid://codxt44pp4hqa"
-GlobalInput="*uid://cqiq8118jja2c"
-SaveLoad="*uid://cwne1llr8678o"
 AudioManager="*uid://die6cn7o1wp4d"
+SaveLoad="*uid://cwne1llr8678o"
 ResourceRegistry="*uid://cfddiuik26hkb"
+GlobalInput="*uid://cqiq8118jja2c"
 
 [display]
 

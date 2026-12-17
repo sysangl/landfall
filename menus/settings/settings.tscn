@@ -212,6 +212,10 @@ bus = "SFX"
 layout_mode = 2
 bus = "Music"
 
+[node name="Panel4" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Audio/HBoxContainer/Buses" unique_id=1719408638 instance=ExtResource("4_50vup")]
+layout_mode = 2
+bus = "UI"
+
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1808253052]
 layout_mode = 2
 theme_override_constants/separation = 10

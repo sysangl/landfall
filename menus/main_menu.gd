@@ -14,13 +14,10 @@ func _ready() -> void:
 	desktop_btn.connect("pressed", _exit_to_desktop)
 	
 func _enter_singleplayer():
-	AudioManager.play_sfx(ui_click_sfx)
 	Global.is_in_game = true
 	get_tree().change_scene_to_file("res://scenes/worlds/base_world/base_world.tscn")
 
 func _open_settings():
-	AudioManager.play_sfx(ui_click_sfx)
-	
 	get_tree().current_scene.add_child(_settings_scene.instantiate())
 
 func _exit_to_desktop():
