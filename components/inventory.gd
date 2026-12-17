@@ -31,7 +31,7 @@ func add_resource(resource:ResourceData, amount:int=1)->int:
 	if resource.resource_type == resource.ResourceType.ITEM:
 		return _add_item(resource, amount)
 	elif resource.resource_type == resource.ResourceType.FLUID: 
-		pass
+		return _add_fluid(resource, amount)
 	return amount
 
 func _add_item(item:ResourceData, amount:int=1)->int:
@@ -58,9 +58,36 @@ func _add_item(item:ResourceData, amount:int=1)->int:
 			remaining -= add
 			item_added.emit()
 	
-	
 	if remaining >= 0:
 		item_inventory_full.emit()
+
+	return remaining
+
+func _add_fluid(item:ResourceData, amount:int=1)->int:
+	var remaining:int = amount
+	for i in tanks.size():
+		if remaining <= 0:
+			break
+		if tanks[i].resource != null and tanks[i].resource.id == item.id:
+			var space = max_tank_volume - tanks[i].quantity
+			if space > 0:
+				var add = mini(space,remaining)
+				tanks[i].quantity += add
+				remaining -= add
+				fluid_updated.emit()
+
+	for i in tanks.size():
+		if remaining <= 0:
+			break
+		if tanks[i].is_empty():
+			var add = mini(remaining,max_tank_volume)
+			tanks[i].resource = item
+			tanks[i].quantity = add
+			remaining -= add
+			fluid_added.emit()
+	
+	if remaining >= 0:
+		fluid_inventory_full.emit()
 
 	return remaining
 
@@ -88,12 +115,53 @@ func remove_resource_at(idx:int, amount:int=1)->bool:
 
 func remove_resource_by_id(resource_id:StringName, amount:int = 1)->int:
 	var removed = 0
-	for i in slots.size():
-		if removed >= amount:
-			break
-		if slots[i].resource != null and slots[i].resource.id == resource_id:
-			var to_remove = mini(amount - removed, slots[i].quantity)
-			remove_resource_at(i, to_remove)
-			removed += to_remove
+	var type = ResourceRegistry.get_resource_type(resource_id)
+	if type:
+		if type == ResourceData.ResourceType.ITEM:
+			for i in slots.size():
+				if removed >= amount:
+					break
+				if slots[i].resource != null and slots[i].resource.id == resource_id:
+					var to_remove = mini(amount - removed, slots[i].quantity)
+					remove_resource_at(i, to_remove)
+					removed += to_remove
+		elif type == ResourceData.ResourceType.FLUID:
+			for i in tanks.size():
+				if removed >= amount:
+					break
+				if tanks[i].resource != null and tanks[i].resource.id == resource_id:
+					var to_remove = mini(amount - removed, tanks[i].quantity)
+					remove_resource_at(slots.size() + i, to_remove)
+					removed += to_remove
 
 	return removed
+
+func count_resource(resource_id:StringName)->int:
+	var total = 0
+	var type = ResourceRegistry.get_resource_type(resource_id)
+	if type:
+		if type == ResourceData.ResourceType.ITEM:
+			for i in slots.size():
+				if slots[i].resource != null and slots[i].resource.id == resource_id:
+					total += slots[i].quantity
+		elif type == ResourceData.ResourceType.FLUID:
+			for i in tanks.size():
+				if tanks[i].resource != null and tanks[i].resource.id == resource_id:
+					total += tanks[i].quantity
+	
+	return total
+
+func has_resource(resource_id:StringName, amount:int=1)->bool:
+	return count_resource(resource_id) >= amount
+
+func is_slots_full()->bool:
+	for slot in slots:
+		if slot.is_empty():
+			return false
+	return true
+	
+func is_tanks_full()->bool:
+	for tank in tanks:
+		if tank.is_empty():
+			return false
+	return true
