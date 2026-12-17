@@ -93,7 +93,7 @@ func _process(_delta:float)->void:
 	## In Build Mode
 	elif Global.view_mode == Global.ViewModes.BUILD:
 		if not hovering_control:
-			if Input.is_action_just_pressed('left_click'):
+			if Input.is_action_just_pressed('build_left_click'):
 				build_left_click.emit()
 				
 			if Input.is_action_just_pressed("build_rotate_acw"):

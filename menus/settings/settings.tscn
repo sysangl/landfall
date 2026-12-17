@@ -15,6 +15,10 @@ border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
 
+[sub_resource type="LabelSettings" id="LabelSettings_klosm"]
+font_size = 24
+outline_size = 2
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n0cus"]
 bg_color = Color(0.33767337, 0.33767337, 0.33767337, 1)
 border_color = Color(0.8, 0.8, 0.8, 0)
@@ -59,11 +63,10 @@ layout_mode = 2
 [node name="TabContainer" type="TabContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=616488947]
 layout_mode = 2
 size_flags_vertical = 3
-current_tab = 3
+current_tab = 0
 switch_on_drag_hover = false
 
 [node name="Keybinds" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1768040240]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -75,6 +78,11 @@ theme_override_constants/separation = 15
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 16
+
+[node name="Label2" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=490683208]
+layout_mode = 2
+text = "General"
+label_settings = SubResource("LabelSettings_klosm")
 
 [node name="Keybind" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=2131607184 instance=ExtResource("3_jykqg")]
 layout_mode = 2
@@ -98,18 +106,38 @@ action_selector = "right"
 
 [node name="Keybind5" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=2087963317 instance=ExtResource("3_jykqg")]
 layout_mode = 2
-text = "Interact/Build Click"
+text = "Interact"
 action_selector = "left_click"
+
+[node name="Keybind7" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=1849020154 instance=ExtResource("3_jykqg")]
+layout_mode = 2
+text = "Rotate Camera"
+action_selector = "rotate_camera"
+
+[node name="Keybind8" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=933424409 instance=ExtResource("3_jykqg")]
+layout_mode = 2
+text = "Toggle Inventory"
+action_selector = "toggle_inventory"
+
+[node name="Label" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=1677509771]
+layout_mode = 2
+text = "Build Mode"
+label_settings = SubResource("LabelSettings_klosm")
 
 [node name="Keybind6" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=2064558863 instance=ExtResource("3_jykqg")]
 layout_mode = 2
 text = "Toggle Build Mode"
 action_selector = "build_mode"
 
-[node name="Keybind7" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=1849020154 instance=ExtResource("3_jykqg")]
+[node name="Keybind10" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=1750414810 instance=ExtResource("3_jykqg")]
 layout_mode = 2
-text = "Rotate Camera"
-action_selector = "rotate_camera"
+text = "Build"
+action_selector = "build_left_click"
+
+[node name="Keybind9" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=1240325069 instance=ExtResource("3_jykqg")]
+layout_mode = 2
+text = "Deconstruct"
+action_selector = "build_deconstruct"
 
 [node name="Panel" type="Panel" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer" unique_id=782235333]
 custom_minimum_size = Vector2(5, 0)
@@ -132,6 +160,7 @@ layout_mode = 2
 metadata/_tab_index = 2
 
 [node name="Audio" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1847946978]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 3
 
@@ -191,10 +220,18 @@ alignment = 2
 [node name="Cancel" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1818172968]
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
+disabled = true
 text = "Cancel
 "
 
 [node name="Save" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1934891236]
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
+disabled = true
 text = "Save"
+
+[node name="Exit" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1209944514]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+text = "Exit
+"
