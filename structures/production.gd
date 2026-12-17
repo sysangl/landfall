@@ -36,7 +36,7 @@ func _ready() -> void:
 	_resource_requirements.merge(fluid_requirements)
 	
 	_production_timer.one_shot = true
-	_production_timer.autostart = true
+	_production_timer.autostart = on
 	_production_timer.wait_time = time_to_produce / efficiency
 	_production_timer.connect('timeout', _attempt_production)
 	add_child(_production_timer)

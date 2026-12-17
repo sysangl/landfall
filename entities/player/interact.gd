@@ -83,13 +83,13 @@ func _process(delta: float) -> void:
 
 func _interact_left_click():
 	var _collider = Global.get_selected_collider()
-	if _collider is PowerProduction:
+	if _collider is Production:
 		Global.nothing_open = false
 		GlobalInput.open_production_ui.emit(_collider)
 	
 func _interact_hold_left_click():
 	var _collider = Global.get_selected_collider()
-	if _collider is not PowerProduction:
+	if _collider is not Production:
 		attack.emit()
 
 func _build_left_click():

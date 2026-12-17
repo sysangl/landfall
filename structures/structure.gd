@@ -1,6 +1,8 @@
 extends StaticBody3D
 class_name Structure
 
+signal finished_building
+
 @export var material_cost: Array[ResourceAmount] = []
 @export var build_time:float = 1.0
 
@@ -33,6 +35,10 @@ func _ready() -> void:
 			model.get_surface_override_material(0).set_shader_parameter('dissolve_value', 0.0)
 		add_to_group('savable_structures')
 		health_component.connect('damaged', _damaged)
+		_structure_ready()
+
+func _structure_ready():
+	pass
 
 func can_build_material():
 	model.set_surface_override_material(0, preload("res://assets/materials/wireframe-green.tres"))
@@ -53,6 +59,7 @@ func build(delta:float)->bool:
 	var build_progress =  _current_build_time/build_time
 	model.get_surface_override_material(0).set_shader_parameter('dissolve_value', build_progress)
 	#print(build_progress)	
+	finished_building.emit()
 	return false
 
 func _damaged():

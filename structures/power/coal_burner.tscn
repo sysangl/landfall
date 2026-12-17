@@ -1,18 +1,25 @@
 [gd_scene format=4 uid="uid://c3d28dip2qqut"]
 
-[ext_resource type="Script" uid="uid://c22oqimylyf0x" path="res://structures/power/power_production.gd" id="1_xiqum"]
+[ext_resource type="Script" uid="uid://bxmmxplq5y01s" path="res://structures/production.gd" id="1_p1i68"]
 [ext_resource type="Shader" uid="uid://c2p10b8n5u8pu" path="res://assets/shaders/build.gdshader" id="2_r04bm"]
 [ext_resource type="Script" uid="uid://4wh0ev1b6hvm" path="res://scripts/resource_amount.gd" id="2_va0ja"]
 [ext_resource type="Resource" uid="uid://damvl0ydpiblu" path="res://data/resources/items/copper.tres" id="3_p1i68"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="3_vm5e0"]
+[ext_resource type="Resource" uid="uid://bmormjpqtwpcn" path="res://data/resources/items/coal.tres" id="4_p1i68"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="4_va0ja"]
 [ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="5_p1i68"]
 [ext_resource type="Script" uid="uid://pa48tl7xxy12" path="res://components/production_inventory.gd" id="6_r04bm"]
 
-[sub_resource type="Resource" id="Resource_2moo8"]
+[sub_resource type="Resource" id="Resource_vm5e0"]
 script = ExtResource("2_va0ja")
 resource = ExtResource("3_p1i68")
-quantity = 60
+quantity = 50
+metadata/_custom_type_script = "uid://4wh0ev1b6hvm"
+
+[sub_resource type="Resource" id="Resource_va0ja"]
+script = ExtResource("2_va0ja")
+resource = ExtResource("4_p1i68")
+quantity = 10
 metadata/_custom_type_script = "uid://4wh0ev1b6hvm"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
@@ -98,21 +105,18 @@ size = Vector3(2, 2, 2)
 
 [sub_resource type="QuadMesh" id="QuadMesh_klosm"]
 
-[node name="CoalBurner" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("inventory", "health_component", "hitbox_component", "model", "fog_clear")]
+[node name="CoalBurner" type="StaticBody3D" unique_id=122692038 node_paths=PackedStringArray("health_component", "hitbox_component", "model", "fog_clear")]
 collision_layer = 8
 collision_mask = 0
-script = ExtResource("1_xiqum")
-resource_requirements = Dictionary[String, float]({
-"coal": 1.0
-})
-inventory = NodePath("ProductionInventoryComponent")
-material_cost = Array[ExtResource("2_va0ja")]([SubResource("Resource_2moo8")])
+script = ExtResource("1_p1i68")
+on = false
+material_cost = Array[ExtResource("2_va0ja")]([SubResource("Resource_vm5e0"), SubResource("Resource_va0ja")])
 build_time = 10.0
 health_component = NodePath("HealthComponent")
 hitbox_component = NodePath("HitboxComponent")
 model = NodePath("Mesh")
 fog_clear = NodePath("FogVolume")
-metadata/_custom_type_script = "uid://kvjnvidvtyh3"
+metadata/_custom_type_script = "uid://bxmmxplq5y01s"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783593334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)

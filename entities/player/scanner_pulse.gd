@@ -11,6 +11,8 @@ var running : bool = false
 
 func _ready() -> void:
 	shader.set_shader_parameter('start_point', origin_node.global_transform)
+	radius = 0.0
+	shader.set_shader_parameter('radius', 0.0)
 	sorting_use_aabb_center=false
 	
 func _process(delta: float) -> void:
