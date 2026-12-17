@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://py34kq36fogo" path="res://menus/production_ui.gd" id="1_juoyu"]
 [ext_resource type="Texture2D" uid="uid://d0afk35a5g1o2" path="res://assets/icons/right-long-solid-full.svg" id="2_1b0nh"]
+[ext_resource type="PackedScene" uid="uid://dwi4b4fgpgs60" path="res://menus/inventory/inventory.tscn" id="2_n6tab"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7seos"]
 bg_color = Color(0.12941177, 0.12941177, 0.12941177, 1)
@@ -16,7 +17,7 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 
-[node name="ProductionUI" type="MarginContainer" unique_id=1303456313 node_paths=PackedStringArray("player_inventory_container")]
+[node name="ProductionUI" type="MarginContainer" unique_id=1303456313]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -27,7 +28,6 @@ theme_override_constants/margin_top = 128
 theme_override_constants/margin_right = 128
 theme_override_constants/margin_bottom = 128
 script = ExtResource("1_juoyu")
-player_inventory_container = NodePath("HBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/PlayerInventory")
 
 [node name="StructureInterface" type="Panel" parent="." unique_id=1918790046]
 layout_mode = 2
@@ -38,7 +38,15 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_7seos")
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1538167563]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=258250692]
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=1499952149]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Inventory" parent="HBoxContainer/VBoxContainer2" unique_id=344006534 instance=ExtResource("2_n6tab")]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer/VBoxContainer2" unique_id=1661411053]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 32
@@ -46,24 +54,8 @@ theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer" unique_id=1499952149]
-layout_mode = 2
-
-[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/MarginContainer/VBoxContainer" unique_id=492787026]
-layout_mode = 2
-size_flags_vertical = 3
-horizontal_scroll_mode = 3
-
-[node name="PlayerInventory" type="GridContainer" parent="HBoxContainer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1118496139]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/h_separation = 9
-theme_override_constants/v_separation = 8
-columns = 6
-
-[node name="Transfer" type="Panel" parent="HBoxContainer/MarginContainer/VBoxContainer" unique_id=932270851]
-custom_minimum_size = Vector2(0, 256)
+[node name="Transfer" type="Panel" parent="HBoxContainer/VBoxContainer2/MarginContainer2" unique_id=932270851]
+custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
@@ -109,3 +101,6 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 theme_override_styles/panel = SubResource("StyleBoxFlat_ambiy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1593701531]
+layout_mode = 2

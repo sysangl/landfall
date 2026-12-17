@@ -95,7 +95,7 @@ func _build_left_click():
 	if structure_to_build and can_build:
 		var structure = structure_to_build.instantiate()
 		for resource_id in structure.material_cost.keys():
-			if !Global.player_node.inventory_component.has_enough(resource_id, structure.material_cost[resource_id]):
+			if !Global.player_node.inventory.has_resource(resource_id, structure.material_cost[resource_id]):
 				can_build = false
 		if marker.global_position.distance_squared_to(Global.player_node.global_position) > max_build_range:
 			can_build = false
@@ -103,7 +103,7 @@ func _build_left_click():
 			Global.world_root.add_child(structure)
 			structure.global_transform = marker.global_transform
 			for resource_id in structure.material_cost.keys():
-				Global.player_node.inventory_component.remove_item(resource_id, structure.material_cost[resource_id])
+				Global.player_node.inventory.remove_resource_by_id(resource_id, structure.material_cost[resource_id])
 			_current_structure = structure
 		else:
 			structure.queue_free()
@@ -139,7 +139,7 @@ func _selected_structure(btn: BuildMenuStructureButton):
 
 func _enough_resources(structure)->bool:
 	for resource_id in structure.material_cost.keys():
-		if !Global.player_node.inventory_component.has_enough(resource_id, structure.material_cost[resource_id]):
+		if !Global.player_node.Inventory.has_resource(resource_id, structure.material_cost[resource_id]):
 			return false
 	return true
 	

@@ -1,21 +1,24 @@
 [gd_scene format=3 uid="uid://dgram5o7eipvb"]
 
-[ext_resource type="Script" uid="uid://bvb237abyl2kr" path="res://menus/production_ui_inventory_button.gd" id="1_t0xv0"]
+[ext_resource type="Script" uid="uid://bvb237abyl2kr" path="res://menus/inventory/inventory_slot_ui.gd" id="1_lamys"]
 
-[sub_resource type="Gradient" id="Gradient_juoyu"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_klosm"]
-gradient = SubResource("Gradient_juoyu")
-
-[node name="TextureButton" type="TextureButton" unique_id=1789306393]
+[node name="InventorySlot" type="Panel" unique_id=878884466]
 custom_minimum_size = Vector2(120, 120)
 custom_maximum_size = Vector2(120, 120)
+offset_right = 120.0
+offset_bottom = 120.0
 size_flags_horizontal = 3
 size_flags_vertical = 0
-texture_normal = SubResource("GradientTexture2D_klosm")
-ignore_texture_size = true
+script = ExtResource("1_lamys")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=168618796]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 stretch_mode = 5
-script = ExtResource("1_t0xv0")
 
 [node name="Name" type="Label" parent="." unique_id=1996891138]
 layout_mode = 1

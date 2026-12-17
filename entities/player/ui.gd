@@ -75,7 +75,7 @@ func _open_settings():
 	add_child(_settings_scene.instantiate())
 
 func _update_inventory():
-	var pi = Global.player_node.inventory_component.inventory
+	var pi = Global.player_node.inventory.slots
 	for id in pi.keys():
 		if id not in _inventory_labels.keys():
 			var l = Label.new()
