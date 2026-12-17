@@ -108,7 +108,10 @@ func _toggle_player_inventory():
 
 func _update_selected_structure(sbtn:BuildMenuStructureButton):
 	var structure:Structure = sbtn.structure.instantiate()
-	_selected_structure_label.text = 'Cost [%s]' % structure.material_cost
+	var materials = ""
+	for r in structure.material_cost:
+		materials += "%s: %s, " % [r.resource.name, r.quantity]
+	_selected_structure_label.text = 'Cost [%s]' % materials
 	structure.queue_free()
 
 func _update_objectives(title:String, desc: String):

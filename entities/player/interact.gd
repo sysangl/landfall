@@ -94,10 +94,8 @@ func _build_left_click():
 	
 	if structure_to_build and can_build:
 		var structure:Structure = structure_to_build.instantiate()
-		for resource in structure.material_cost:
-			if !Global.player_node.inventory.has_resource(resource.resource.id, resource.quantity):
-				can_build = false
-		if marker.global_position.distance_squared_to(Global.player_node.global_position) > max_build_range:
+
+		if marker.global_position.distance_squared_to(Global.player_node.global_position) > max_build_range or !_enough_resources(structure):
 			can_build = false
 		if can_build:
 			Global.world_root.add_child(structure)

@@ -52,3 +52,4 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, 6)
 offset_transform_visual_only = false
 text = "1000"
+horizontal_alignment = 1

@@ -33,8 +33,3 @@ func _load_resources(path:String):
 func get_resource(id:StringName)->ResourceData:
 	return _resources.get(id, null)
 	
-func get_resource_type(id:StringName)->ResourceData.ResourceType:
-	var r = get_resource(id)
-	if r:
-		return r.type
-	return r
