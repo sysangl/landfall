@@ -17,7 +17,7 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 
-[node name="ProductionUI" type="MarginContainer" unique_id=1303456313]
+[node name="ProductionUI" type="MarginContainer" unique_id=1303456313 node_paths=PackedStringArray("player_inventory")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -28,6 +28,7 @@ theme_override_constants/margin_top = 128
 theme_override_constants/margin_right = 128
 theme_override_constants/margin_bottom = 128
 script = ExtResource("1_juoyu")
+player_inventory = NodePath("HBoxContainer/VBoxContainer2/Inventory")
 
 [node name="StructureInterface" type="Panel" parent="." unique_id=1918790046]
 layout_mode = 2

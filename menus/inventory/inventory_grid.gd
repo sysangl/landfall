@@ -12,7 +12,7 @@ func setup(inventory:Inventory)->void:
 	_inventory.item_added.connect(_on_slot_update)
 	_inventory.item_removed.connect(_on_slot_update)
 	_inventory.item_updated.connect(_on_slot_update)
-	
+	_build_grid()
 	
 func _build_grid()->void:
 	for child in grid.get_children():

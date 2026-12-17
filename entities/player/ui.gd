@@ -16,6 +16,10 @@ extends Control
 @onready var _build_menu = $MarginContainer/BuildMenu
 @onready var _selected_structure_label = $MarginContainer/BuildMenu/Label
 
+@export var _player_inventory_panel : Panel
+@export var _player_inventory : InventoryUI
+
+
 @onready var _inventory = $MarginContainer/Inventory
 var _inventory_labels:Dictionary[String, Label]
 var _inventory_update_timer:= Timer.new()
@@ -41,6 +45,10 @@ func _ready() -> void:
 
 	_production_ui.hide()
 	GlobalInput.connect('open_production_ui', _open_production_ui)
+	
+	_player_inventory_panel.hide()
+	GlobalInput.toggle_player_inventory.connect(_toggle_player_inventory)
+	_player_inventory.setup(_player.inventory)
 	
 	GlobalInput.connect('close_menu', _close_top_menu)
 
@@ -74,6 +82,15 @@ func _toggle_build_menu(on:bool)->void:
 
 func _open_settings():
 	add_child(_settings_scene.instantiate())
+
+func _toggle_player_inventory():
+	if _player_inventory_panel.visible:
+		_player_inventory_panel.hide()
+		open_menus.erase(_player_inventory_panel)
+	elif Global.nothing_open:
+		_player_inventory_panel.show()
+		open_menus.append(_player_inventory_panel)
+	
 
 #func _update_inventory():
 	#pass

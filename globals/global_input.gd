@@ -5,6 +5,7 @@ extends Node
 signal build_menu(open:bool)
 signal toggle_pause_menu
 signal toggle_build_mode
+signal toggle_player_inventory
 signal camera_zoom(zoom_in:bool)
 signal build_rotate(cw:bool)
 signal interact_left_click
@@ -48,6 +49,9 @@ func _process(_delta:float)->void:
 		else:
 			toggle_build_mode.emit(true)
 		_build_mode = !_build_mode
+
+	if Input.is_action_just_pressed("toggle_inventory"):
+		toggle_player_inventory.emit()
 
 	## In interaction mode
 	if Global.view_mode == Global.ViewModes.NORMAL:

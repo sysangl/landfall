@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dq7fhwwhfquec" path="res://assets/textures/cursors.png" id="8_kqh8x"]
 [ext_resource type="PackedScene" uid="uid://c3d28dip2qqut" path="res://structures/power/coal_burner.tscn" id="8_yvxyg"]
 [ext_resource type="PackedScene" uid="uid://4q4wathkyft" path="res://menus/production_ui.tscn" id="12_7seos"]
+[ext_resource type="PackedScene" uid="uid://dwi4b4fgpgs60" path="res://menus/inventory/inventory.tscn" id="13_8blfd"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o0h8l"]
 
@@ -50,7 +51,7 @@ font_size = 64
 atlas = ExtResource("8_kqh8x")
 region = Rect2(0, 0, 64, 64)
 
-[node name="GUI" type="Control" unique_id=1317640193 node_paths=PackedStringArray("pause_menu", "cursor")]
+[node name="GUI" type="Control" unique_id=1317640193 node_paths=PackedStringArray("pause_menu", "cursor", "_player_inventory_panel", "_player_inventory")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -62,6 +63,8 @@ script = ExtResource("1_o0h8l")
 pause_menu = NodePath("PauseMenu")
 cursor = NodePath("Cursor")
 _settings_scene = ExtResource("2_us5t2")
+_player_inventory_panel = NodePath("PlayerInventory")
+_player_inventory = NodePath("PlayerInventory/InventoryUI")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=54942339]
 layout_mode = 1
@@ -262,4 +265,22 @@ texture = SubResource("AtlasTexture_j3ovn")
 stretch_mode = 4
 
 [node name="ProductionUI" parent="." unique_id=1303456313 instance=ExtResource("12_7seos")]
+layout_mode = 1
+
+[node name="PlayerInventory" type="Panel" parent="." unique_id=868579452]
+custom_minimum_size = Vector2(1024, 512)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InventoryUI" parent="PlayerInventory" unique_id=353836069 instance=ExtResource("13_8blfd")]
 layout_mode = 1
