@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://fikw80l0q6x5" path="res://entities/player/ui.tscn" id="2_26q78"]
 [ext_resource type="Shader" uid="uid://chyramlahfirx" path="res://assets/shaders/grid.gdshader" id="2_bectd"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_sglur"]
+[ext_resource type="Script" uid="uid://cjcdq402736cw" path="res://scripts/inventory_data.gd" id="3_a1qjk"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_bls4j"]
 [ext_resource type="Script" uid="uid://baf0k7lsjxdcq" path="res://entities/player/interact.gd" id="5_fkugw"]
 [ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="7_26q78"]
@@ -11,6 +12,10 @@
 [ext_resource type="Shader" uid="uid://bx3f83vgaa8jr" path="res://assets/shaders/grid_triplanar.gdshader" id="9_wvtmh"]
 [ext_resource type="AudioStream" uid="uid://c8v0f28vt6ema" path="res://assets/audio/armament_pop.wav" id="10_7thud"]
 [ext_resource type="Script" uid="uid://gsd05ieo8dme" path="res://components/inventory.gd" id="15_gx6sm"]
+
+[sub_resource type="Resource" id="Resource_wvtmh"]
+script = ExtResource("15_gx6sm")
+metadata/_custom_type_script = "uid://gsd05ieo8dme"
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bectd"]
 radius = 0.7271378
@@ -68,11 +73,11 @@ size = Vector2(50, 50)
 density = -8.0
 edge_fade = 1e-05
 
-[node name="Player" type="CharacterBody3D" unique_id=169714778 node_paths=PackedStringArray("inventory_component")]
+[node name="Player" type="CharacterBody3D" unique_id=169714778]
 collision_layer = 2
 collision_mask = 29
 script = ExtResource("1_symyc")
-inventory_component = NodePath("InventoryComponent")
+inventory = SubResource("Resource_wvtmh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=978085086]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6862491, 0)
@@ -161,13 +166,6 @@ mesh = SubResource("BoxMesh_klosm")
 [node name="GridOverlay" type="MeshInstance3D" parent="Interact" unique_id=1718824687]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("QuadMesh_bectd")
-
-[node name="InventoryComponent" type="Node3D" parent="." unique_id=1909336742]
-script = ExtResource("15_gx6sm")
-inventory = Dictionary[String, int]({
-"copper": 50
-})
-metadata/_custom_type_script = "uid://gsd05ieo8dme"
 
 [node name="FogVolume" type="FogVolume" parent="." unique_id=1842622989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)

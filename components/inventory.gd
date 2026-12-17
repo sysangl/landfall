@@ -1,23 +1,99 @@
-extends Node3D
-class_name InventoryComponent
+extends Resource
+class_name Inventory
 
-signal added_item
+signal item_updated
+signal item_added
+signal item_inventory_full
+signal fluid_updated
+signal fluid_added
+signal fluid_inventory_full
 
-@export var inventory : Dictionary[String, int] = {}
+@export_category("Items")
+@export var slots : Array[InventoryData] = []	
+@export var max_slots:int = 4 
+@export var max_stack_size:int=20
 
-func add_item(id:String, amount:int):
-	print('Adding ', id, ' [%s]' % amount)
-	if inventory.keys().has(id):
-		inventory[id] += amount
+@export_category("Fluids")
+@export var tanks: Array[InventoryData] = []
+@export var max_tanks:int = 1
+@export var max_tank_volume:int=100
+
+
+func _init() -> void:
+	slots.clear()
+	for i in max_slots:
+		slots.append(InventoryData.new())
+
+func add_resource(resource:ResourceData, amount:int=1)->int:
+	if resource == null or amount <= 0:
+		return amount
+	
+	if resource.resource_type == resource.ResourceType.ITEM:
+		return _add_item(resource, amount)
+	elif resource.resource_type == resource.ResourceType.FLUID: 
+		pass
+	return amount
+
+func _add_item(item:ResourceData, amount:int=1)->int:
+	var remaining:int = amount
+	if item.stackable:
+		for i in slots.size():
+			if remaining <= 0:
+				break
+			if slots[i].resource != null and slots[i].resource.id == item.id:
+				var space = max_stack_size - slots[i].quantity
+				if space > 0:
+					var add = mini(space,remaining)
+					slots[i].quantity += add
+					remaining -= add
+					item_updated.emit()
+
+	for i in slots.size():
+		if remaining <= 0:
+			break
+		if slots[i].is_empty():
+			var add = mini(remaining,max_stack_size)
+			slots[i].resource = item
+			slots[i].quantity = add
+			remaining -= add
+			item_added.emit()
+	
+	
+	if remaining >= 0:
+		item_inventory_full.emit()
+
+	return remaining
+
+
+func remove_resource_at(idx:int, amount:int=1)->bool:
+	if idx < 0:
+		return false
+	var slot_tank:InventoryData
+	if idx >= max_slots:
+		if idx-max_slots >= max_tanks:
+			return false	
+		slot_tank = tanks[idx-max_slots]
 	else:
-		inventory[id] = amount
+		slot_tank = slots[idx]
+		
+	if slot_tank.is_empty() or amount <= 0 or amount > slot_tank.quantity:
+		return false
 
-func remove_item(id:String, amount:int):
-	if inventory.keys().has(id):
-		inventory[id] -= amount
+	slot_tank.quantity -= amount
+	if slot_tank.quantity <= 0.0:
+		slot_tank.clear()
 
-func has_enough(id:String, amount:int)->bool:
-	if inventory.keys().has(id):
-		if inventory[id] >= amount:
-			return true
-	return false
+	return true
+
+
+func remove_resource_by_id(resource_id:StringName, amount:int = 1)->int:
+	var removed = 0
+	for i in slots.size():
+		if removed >= amount:
+			break
+		if slots[i].resource != null and slots[i].resource.id == resource_id:
+			var to_remove = mini(amount - removed, slots[i].quantity)
+			remove_resource_at(i, to_remove)
+			removed += to_remove
+
+	return removed

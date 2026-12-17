@@ -24,6 +24,7 @@ func _load_resources(path:String):
 				elif _resources.has(resource.id):
 					push_warning("Duplicate item ID %s" % resource.id)
 				else:
+					print("Registered %s" % resource.id)
 					_resources[resource.id] = resource
 		file_name  = dir.get_next()
 	
