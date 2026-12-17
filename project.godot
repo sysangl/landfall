@@ -147,6 +147,7 @@ scanner_pulse={
 2d_physics/layer_4="Structure"
 3d_physics/layer_4="Structures"
 3d_physics/layer_5="Environment"
+3d_physics/layer_13="Scannable"
 
 [physics]
 

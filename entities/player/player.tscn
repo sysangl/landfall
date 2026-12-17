@@ -69,6 +69,9 @@ shader_parameter/offset = Vector3(0.5, 0, 0.5)
 material = SubResource("ShaderMaterial_bectd")
 size = Vector2(50, 50)
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_klosm"]
+radius = 45.0
+
 [sub_resource type="FogMaterial" id="FogMaterial_klosm"]
 density = -8.0
 edge_fade = 1e-05
@@ -135,7 +138,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20926821, 0)
 shape = SubResource("BoxShape3D_klosm")
 
 [node name="Interact" type="Node3D" parent="." unique_id=1464948222 node_paths=PackedStringArray("marker", "grid_overlay", "scanner_pulse")]
-visible = false
 script = ExtResource("5_fkugw")
 marker = NodePath("Marker3D")
 grid_overlay = NodePath("GridOverlay")
@@ -171,6 +173,14 @@ mesh = SubResource("BoxMesh_klosm")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 layers = 256
 mesh = SubResource("QuadMesh_bectd")
+
+[node name="Scanner" type="Area3D" parent="Interact" unique_id=1275447130]
+collision_layer = 0
+collision_mask = 4096
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interact/Scanner" unique_id=1788634662]
+shape = SubResource("SphereShape3D_klosm")
 
 [node name="FogVolume" type="FogVolume" parent="." unique_id=1842622989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)

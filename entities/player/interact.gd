@@ -8,6 +8,7 @@ signal attack
 @export var scanner_pulse: MeshInstance3D
 @export var scanner_cooldown:float = 10.0
 var _sp_cd_timer:=Timer.new()
+@onready var _scanner_collision : Area3D = $Scanner
 
 var interact_timer := Timer.new()
 var active := false
@@ -159,3 +160,8 @@ func _scanner_pulse():
 	if _sp_cd_timer.is_stopped():
 		scanner_pulse.start()
 		_sp_cd_timer.start()
+		var bodies = _scanner_collision.get_overlapping_bodies()
+		for body in bodies:
+			var marker = preload("res://scenes/scanner_marker.tscn").instantiate()
+			marker.position.y = 4
+			body.add_child(marker)
