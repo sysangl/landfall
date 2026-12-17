@@ -1,10 +1,13 @@
 extends Node3D
 
+signal attack
+
 @export var _camera: Camera3D
 @export var marker: Marker3D
 @export var grid_overlay: MeshInstance3D
-signal attack
-
+@export var scanner_pulse: MeshInstance3D
+@export var scanner_cooldown:float = 10.0
+var _sp_cd_timer:=Timer.new()
 
 var interact_timer := Timer.new()
 var active := false
@@ -33,6 +36,11 @@ func _ready() -> void:
 	add_child(interact_timer)
 	player = self.get_parent()
 
+	_sp_cd_timer.wait_time = scanner_cooldown
+	_sp_cd_timer.autostart = false
+	_sp_cd_timer.one_shot = true
+	add_child(_sp_cd_timer)
+
 	marker.hide()
 	grid_overlay.hide()
 	
@@ -42,7 +50,7 @@ func _ready() -> void:
 	GlobalInput.connect("interact_hold_left_click", _interact_hold_left_click)
 	GlobalInput.connect("build_left_click", _build_left_click)
 	GlobalInput.connect("b_selected_structure", _selected_structure)
-
+	GlobalInput.connect("scanner_pulse", _scanner_pulse)
 
 func _interaction_check():
 	var coords = Global.get_selected_coords()
@@ -146,3 +154,8 @@ func _rotate_structure(cw: bool):
 		marker.rotate_y(CW_90)
 	else:
 		marker.rotate_y(ACW_90)
+
+func _scanner_pulse():
+	if _sp_cd_timer.is_stopped():
+		scanner_pulse.start()
+		_sp_cd_timer.start()

@@ -14,6 +14,7 @@ signal build_left_click
 signal close_menu
 signal b_selected_structure(structure)
 signal open_production_ui(structure: Structure)
+signal scanner_pulse
 
 var show_cursor := true
 
@@ -80,6 +81,8 @@ func _process(_delta:float)->void:
 
 	## In interaction mode
 	if Global.view_mode == Global.ViewModes.NORMAL:
+		if Input.is_action_just_pressed("scanner_pulse"):
+			scanner_pulse.emit()
 		if not hovering_control:
 			if Input.is_action_just_pressed("zoom_in"):
 				camera_zoom.emit(true)

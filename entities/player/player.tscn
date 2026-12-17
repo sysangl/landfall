@@ -2,11 +2,12 @@
 
 [ext_resource type="Script" uid="uid://ttq0tkcsbpav" path="res://entities/player/player.gd" id="1_symyc"]
 [ext_resource type="PackedScene" uid="uid://fikw80l0q6x5" path="res://entities/player/ui.tscn" id="2_26q78"]
-[ext_resource type="Shader" uid="uid://chyramlahfirx" path="res://assets/shaders/grid.gdshader" id="2_bectd"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_sglur"]
 [ext_resource type="Script" uid="uid://cjcdq402736cw" path="res://scripts/inventory_data.gd" id="3_a1qjk"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_bls4j"]
+[ext_resource type="Shader" uid="uid://di4j10pgl6125" path="res://assets/shaders/scanner_pulse.gdshader" id="4_a1qjk"]
 [ext_resource type="Script" uid="uid://baf0k7lsjxdcq" path="res://entities/player/interact.gd" id="5_fkugw"]
+[ext_resource type="Script" uid="uid://css4qra4qepry" path="res://entities/player/scanner_pulse.gd" id="5_j3ovn"]
 [ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="7_26q78"]
 [ext_resource type="Script" uid="uid://del2pjlymsyqs" path="res://entities/player/attack_origin.gd" id="9_bectd"]
 [ext_resource type="Shader" uid="uid://bx3f83vgaa8jr" path="res://assets/shaders/grid_triplanar.gdshader" id="9_wvtmh"]
@@ -24,16 +25,15 @@ radius = 0.7271378
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_26q78"]
 render_priority = 0
-shader = ExtResource("2_bectd")
-shader_parameter/grid_colour = Color(0, 1, 0, 1)
-shader_parameter/grid_thickness = 2.0
-shader_parameter/unit = 1.0
-shader_parameter/offset = Vector3(0, 0.1, 0)
-shader_parameter/fade_start = 0.0
-shader_parameter/fade_end = 10.0
+shader = ExtResource("4_a1qjk")
+shader_parameter/start_point = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+shader_parameter/pulse_width = 2.0
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/radius = 5.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_ambiy"]
 material = SubResource("ShaderMaterial_26q78")
+size = Vector2(5, 5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_qiwj3"]
 size = Vector3(1, 1, 0.42871094)
@@ -96,10 +96,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
 cull_mask = 1048063
 current = true
 
-[node name="GridOverlay" type="MeshInstance3D" parent="CameraPivot/CameraArm/Camera3D" unique_id=2136229618]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, -0.157)
-visible = false
+[node name="ScannerPulse" type="MeshInstance3D" parent="CameraPivot/CameraArm/Camera3D" unique_id=2136229618 node_paths=PackedStringArray("origin_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, -0.481)
 mesh = SubResource("QuadMesh_ambiy")
+script = ExtResource("5_j3ovn")
+origin_node = NodePath("../../../../Model")
+speed = 40.0
 
 [node name="Model" type="Node3D" parent="." unique_id=4308275]
 
@@ -132,10 +134,12 @@ metadata/_custom_type_script = "uid://b7pv018jrri6x"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20926821, 0)
 shape = SubResource("BoxShape3D_klosm")
 
-[node name="Interact" type="Node3D" parent="." unique_id=1464948222 node_paths=PackedStringArray("marker", "grid_overlay")]
+[node name="Interact" type="Node3D" parent="." unique_id=1464948222 node_paths=PackedStringArray("marker", "grid_overlay", "scanner_pulse")]
+visible = false
 script = ExtResource("5_fkugw")
 marker = NodePath("Marker3D")
 grid_overlay = NodePath("GridOverlay")
+scanner_pulse = NodePath("../CameraPivot/CameraArm/Camera3D/ScannerPulse")
 
 [node name="Marker3D" type="Marker3D" parent="Interact" unique_id=1738306689]
 top_level = true
