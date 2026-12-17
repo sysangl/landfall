@@ -76,9 +76,9 @@ func _open_production_ui(structure:Structure):
 
 func _toggle_build_menu(on:bool)->void:
 	if on:
-		_build_menu.hide()
-	else:
 		_build_menu.show()
+	else:
+		_build_menu.hide()
 
 func _open_settings():
 	add_child(_settings_scene.instantiate())

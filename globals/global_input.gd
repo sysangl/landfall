@@ -54,13 +54,12 @@ func _process(_delta:float)->void:
 			
 	if Input.is_action_just_pressed('build_mode'):
 		if _build_mode:
-			toggle_build_mode.emit(false)
-			_build_mode = false
 			Global.update_view_mode(Global.ViewModes.NORMAL)
 		else:
-			toggle_build_mode.emit(true)
-			_build_mode = true
 			Global.update_view_mode(Global.ViewModes.BUILD)
+		_build_mode = !_build_mode
+		toggle_build_mode.emit(_build_mode)
+
 
 	## View Mode toggles
 	if Input.is_action_just_pressed("escape"):

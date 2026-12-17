@@ -43,6 +43,7 @@ func _ready() -> void:
 	GlobalInput.connect("build_left_click", _build_left_click)
 	GlobalInput.connect("b_selected_structure", _selected_structure)
 
+
 func _interaction_check():
 	var coords = Global.get_selected_coords()
 	if not coords:
@@ -112,16 +113,14 @@ func _toggle_build_mode(on: bool):
 	structure_to_build = null
 	stb = null
 	if on:
-		Global.update_view_mode(Global.ViewModes.NORMAL)
+		marker.show()
+		build = true
+		grid_overlay.show()
+	else:
 		marker.hide()
 		build = false
-		_current_structure = null
 		grid_overlay.hide()
-	else:
-		Global.update_view_mode(Global.ViewModes.BUILD)
-		marker.show()
-		grid_overlay.show()
-		build = true
+		_current_structure = null
 
 func _selected_structure(btn: BuildMenuStructureButton):
 	if stb:
