@@ -41,6 +41,12 @@ func _process(_delta:float)->void:
 		return
 	
 	## Universal actions
+	if Input.is_action_just_pressed("escape"):
+		if Global.nothing_open:
+			toggle_pause_menu.emit()
+		else:
+			close_menu.emit()
+	
 	if Global.view_mode != Global.ViewModes.GUI:
 		if Input.is_action_just_pressed("rotate_camera"):
 			_previous_mouse_mode = Input.mouse_mode
@@ -52,22 +58,13 @@ func _process(_delta:float)->void:
 			Input.warp_mouse(_previous_mouse_position)
 			show_cursor = true
 			
-	if Input.is_action_just_pressed('build_mode'):
-		if _build_mode:
-			Global.update_view_mode(Global.ViewModes.NORMAL)
-		else:
-			Global.update_view_mode(Global.ViewModes.BUILD)
-		_build_mode = !_build_mode
-		toggle_build_mode.emit(_build_mode)
-
-
-	## View Mode toggles
-	if Input.is_action_just_pressed("escape"):
-		if Global.nothing_open:
-			toggle_pause_menu.emit()
-		else:
-			close_menu.emit()
-		
+		if Input.is_action_just_pressed('build_mode'):
+			if _build_mode:
+				Global.update_view_mode(Global.ViewModes.NORMAL)
+			else:
+				Global.update_view_mode(Global.ViewModes.BUILD)
+			_build_mode = !_build_mode
+			toggle_build_mode.emit(_build_mode)
 
 	if Input.is_action_just_pressed("toggle_inventory"):
 		if _player_inventory_open:
@@ -75,7 +72,7 @@ func _process(_delta:float)->void:
 			_player_inventory_open = false
 			Global.update_view_mode(Global.ViewModes.NORMAL)
 			show_cursor = true
-		elif Global.nothing_open:
+		elif Global.view_mode == Global.ViewModes.NORMAL:
 			toggle_player_inventory.emit(true)
 			_player_inventory_open = true
 			Global.update_view_mode(Global.ViewModes.GUI)
