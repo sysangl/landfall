@@ -116,6 +116,9 @@ toggle_inventory={
 
 [layer_names]
 
+3d_render/layer_1="All Can See"
+3d_render/layer_9="Only Player"
+3d_render/layer_10="Only Minimap"
 2d_physics/layer_1="World"
 3d_physics/layer_1="World"
 2d_physics/layer_2="Player"

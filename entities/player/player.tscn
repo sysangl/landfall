@@ -165,6 +165,7 @@ mesh = SubResource("BoxMesh_klosm")
 
 [node name="GridOverlay" type="MeshInstance3D" parent="Interact" unique_id=1718824687]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+layers = 256
 mesh = SubResource("QuadMesh_bectd")
 
 [node name="FogVolume" type="FogVolume" parent="." unique_id=1842622989]
