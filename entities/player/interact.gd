@@ -93,17 +93,17 @@ func _build_left_click():
 		return
 	
 	if structure_to_build and can_build:
-		var structure = structure_to_build.instantiate()
-		for resource_id in structure.material_cost.keys():
-			if !Global.player_node.inventory.has_resource(resource_id, structure.material_cost[resource_id]):
+		var structure:Structure = structure_to_build.instantiate()
+		for resource in structure.material_cost:
+			if !Global.player_node.inventory.has_resource(resource.resource.id, resource.quantity):
 				can_build = false
 		if marker.global_position.distance_squared_to(Global.player_node.global_position) > max_build_range:
 			can_build = false
 		if can_build:
 			Global.world_root.add_child(structure)
 			structure.global_transform = marker.global_transform
-			for resource_id in structure.material_cost.keys():
-				Global.player_node.inventory.remove_resource_by_id(resource_id, structure.material_cost[resource_id])
+			for resource in structure.material_cost:
+				Global.player_node.inventory.remove_resource_by_id(resource.resource.id, resource.quantity)
 			_current_structure = structure
 		else:
 			structure.queue_free()
@@ -137,9 +137,9 @@ func _selected_structure(btn: BuildMenuStructureButton):
 	stb.hologram = true
 	marker.add_child(stb)
 
-func _enough_resources(structure)->bool:
-	for resource_id in structure.material_cost.keys():
-		if !Global.player_node.Inventory.has_resource(resource_id, structure.material_cost[resource_id]):
+func _enough_resources(structure:Structure)->bool:
+	for resource in structure.material_cost:
+		if !Global.player_node.inventory.has_resource(resource.resource.id, resource.quantity):
 			return false
 	return true
 	

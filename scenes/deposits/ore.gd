@@ -11,7 +11,7 @@ enum GainEvents {
 
 @export var gained_on : GainEvents
 @export var section : int = 0
-@export var resources : Dictionary[String, int] = {}
+@export var resources : Array[ResourceAmount] = []
 
 
 func _ready() -> void:
@@ -21,14 +21,14 @@ func _ready() -> void:
 		health.connect('destroyed', _on_destroyed)
 		
 func _on_hit(attack:Attack):
-	if gained_on == GainEvents.HIT:
-		if attack.origin and attack.origin is Player:
+	if gained_on == GainEvents.HIT and attack.origin and attack.origin is Player:
 			for resource in resources:
 				Global.player_node.inventory.add_resource(resource.resource, resource.quantity)
 
 func _on_destroyed(attack:Attack):
-	if gained_on == GainEvents.DESTROY:
-		Global.add_resource(attack.origin, resources)	
+	if gained_on == GainEvents.DESTROY and attack.origin and attack.origin is Player:
+			for resource in resources:
+				Global.player_node.inventory.add_resource(resource.resource, resource.quantity)
 	$Model.hide()
 	$Particles.emitting = true
 	await get_tree().create_timer(2).timeout

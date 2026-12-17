@@ -1,8 +1,16 @@
 [gd_scene format=3 uid="uid://ckadh28xfnus1"]
 
 [ext_resource type="Script" uid="uid://con7vm56oemsh" path="res://scenes/deposits/ore.gd" id="1_haxog"]
+[ext_resource type="Script" uid="uid://4wh0ev1b6hvm" path="res://scripts/resource_amount.gd" id="2_2moo8"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="2_vwb5g"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="3_2moo8"]
+[ext_resource type="Resource" uid="uid://damvl0ydpiblu" path="res://data/resources/items/copper.tres" id="3_vmem3"]
+
+[sub_resource type="Resource" id="Resource_oko0w"]
+script = ExtResource("2_2moo8")
+resource = ExtResource("3_vmem3")
+quantity = 90
+metadata/_custom_type_script = "uid://4wh0ev1b6hvm"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(3, 3, 3)
@@ -52,9 +60,7 @@ script = ExtResource("1_haxog")
 hitbox = NodePath("HitboxComponent")
 health = NodePath("HealthComponent")
 gained_on = 1
-resources = Dictionary[String, int]({
-"copper": 90
-})
+resources = Array[ExtResource("2_2moo8")]([SubResource("Resource_oko0w")])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1785671373]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3974121, 0)

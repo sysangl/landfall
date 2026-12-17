@@ -1,7 +1,7 @@
 extends StaticBody3D
 class_name Structure
 
-@export var material_cost: Dictionary[String, int]
+@export var material_cost: Array[ResourceAmount] = []
 @export var build_time:float = 1.0
 
 @export_category('Components')

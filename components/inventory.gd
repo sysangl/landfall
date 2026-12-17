@@ -29,9 +29,9 @@ func add_resource(resource:ResourceData, amount:int=1)->int:
 	if resource == null or amount <= 0:
 		return amount
 	
-	if resource.resource_type == resource.ResourceType.ITEM:
+	if resource.type == resource.ResourceType.ITEM:
 		return _add_item(resource, amount)
-	elif resource.resource_type == resource.ResourceType.FLUID: 
+	elif resource.type == resource.ResourceType.FLUID: 
 		return _add_fluid(resource, amount)
 	return amount
 

@@ -3,8 +3,16 @@
 [ext_resource type="Script" uid="uid://kvjnvidvtyh3" path="res://structures/structure.gd" id="1_iq182"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_0c5ja"]
 [ext_resource type="Shader" uid="uid://c2p10b8n5u8pu" path="res://assets/shaders/build.gdshader" id="2_g8mll"]
+[ext_resource type="Script" uid="uid://4wh0ev1b6hvm" path="res://scripts/resource_amount.gd" id="2_is7tm"]
+[ext_resource type="Resource" uid="uid://damvl0ydpiblu" path="res://data/resources/items/copper.tres" id="3_1ghcd"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_g8mll"]
 [ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="5_4xkdp"]
+
+[sub_resource type="Resource" id="Resource_v6i0c"]
+script = ExtResource("2_is7tm")
+resource = ExtResource("3_1ghcd")
+quantity = 10
+metadata/_custom_type_script = "uid://4wh0ev1b6hvm"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(1, 1, 0.5)
@@ -58,9 +66,7 @@ shader_parameter/dissolve_colour = Color(0, 0.7052353, 0.7507937, 1)
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_iq182")
-material_cost = Dictionary[String, int]({
-"copper": 10
-})
+material_cost = Array[ExtResource("2_is7tm")]([SubResource("Resource_v6i0c")])
 health_component = NodePath("HealthComponent")
 hitbox_component = NodePath("HitboxComponent")
 model = NodePath("MeshInstance3D")

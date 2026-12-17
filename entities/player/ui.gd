@@ -75,8 +75,8 @@ func _toggle_build_menu(on:bool)->void:
 func _open_settings():
 	add_child(_settings_scene.instantiate())
 
-func _update_inventory():
-	pass
+#func _update_inventory():
+	#pass
 	#var pi = Global.player_node.inventory.slots
 	#for slot in pi:
 		#if id not in _inventory_labels.keys():
