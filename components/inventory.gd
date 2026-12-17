@@ -3,6 +3,7 @@ class_name Inventory
 
 signal item_updated
 signal item_added
+signal item_removed
 signal item_inventory_full
 signal fluid_updated
 signal fluid_added
@@ -46,7 +47,7 @@ func _add_item(item:ResourceData, amount:int=1)->int:
 					var add = mini(space,remaining)
 					slots[i].quantity += add
 					remaining -= add
-					item_updated.emit()
+					item_updated.emit(i)
 
 	for i in slots.size():
 		if remaining <= 0:
@@ -56,7 +57,7 @@ func _add_item(item:ResourceData, amount:int=1)->int:
 			slots[i].resource = item
 			slots[i].quantity = add
 			remaining -= add
-			item_added.emit()
+			item_added.emit(i)
 	
 	if remaining >= 0:
 		item_inventory_full.emit()
@@ -110,6 +111,7 @@ func remove_resource_at(idx:int, amount:int=1)->bool:
 	if slot_tank.quantity <= 0.0:
 		slot_tank.clear()
 
+	item_removed.emit(idx)
 	return true
 
 
@@ -125,6 +127,7 @@ func remove_resource_by_id(resource_id:StringName, amount:int = 1)->int:
 					var to_remove = mini(amount - removed, slots[i].quantity)
 					remove_resource_at(i, to_remove)
 					removed += to_remove
+					item_removed.emit(i)
 		elif type == ResourceData.ResourceType.FLUID:
 			for i in tanks.size():
 				if removed >= amount:

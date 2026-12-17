@@ -55,13 +55,6 @@ enum FACTIONS {
 	ENEMY_FACTION_2
 }
 
-signal loot_gained(entity, loot)
-
-func add_resource(entity:Node3D, resources:Dictionary[String, int]):
-	for item in resources.keys():
-		entity.inventory_component.add_item(item, resources[item])
-	print(entity, ' recieved ', resources)
-
 ## Functions
 
 func chunk_idx_to_chunk_coord(idx:int)->Vector2i:

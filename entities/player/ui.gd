@@ -20,7 +20,7 @@ extends Control
 var _inventory_labels:Dictionary[String, Label]
 var _inventory_update_timer:= Timer.new()
 
-@onready var _production_ui = $ProductionUI
+@onready var _production_ui:ProductionUI = $ProductionUI
 
 var open_menus = []
 
@@ -44,11 +44,11 @@ func _ready() -> void:
 	
 	GlobalInput.connect('close_menu', _close_top_menu)
 
-	_inventory_update_timer.wait_time = Settings.inventory_update_frequency
-	_inventory_update_timer.autostart = true
-	_inventory_update_timer.one_shot = false
-	_inventory_update_timer.connect('timeout', _update_inventory)
-	add_child(_inventory_update_timer)
+	#_inventory_update_timer.wait_time = Settings.inventory_update_frequency
+	#_inventory_update_timer.autostart = true
+	#_inventory_update_timer.one_shot = false
+	#_inventory_update_timer.connect('timeout', _update_inventory)
+	#add_child(_inventory_update_timer)
 
 func _process(delta: float) -> void:
 	if GlobalInput.show_cursor:
@@ -63,6 +63,7 @@ func _close_top_menu():
 
 func _open_production_ui(structure:Structure):
 	open_menus.append(_production_ui)
+	_production_ui.setup()
 	_production_ui.show()
 
 func _toggle_build_menu(on:bool)->void:
@@ -75,16 +76,17 @@ func _open_settings():
 	add_child(_settings_scene.instantiate())
 
 func _update_inventory():
-	var pi = Global.player_node.inventory.slots
-	for id in pi.keys():
-		if id not in _inventory_labels.keys():
-			var l = Label.new()
-			var ls = LabelSettings.new()
-			ls.font_size = 32
-			l.label_settings = ls
-			_inventory.add_child(l)
-			_inventory_labels[id] = l
-		_inventory_labels[id].text = "%s %s" % [id, pi[id]]
+	pass
+	#var pi = Global.player_node.inventory.slots
+	#for slot in pi:
+		#if id not in _inventory_labels.keys():
+			#var l = Label.new()
+			#var ls = LabelSettings.new()
+			#ls.font_size = 32
+			#l.label_settings = ls
+			#_inventory.add_child(l)
+			#_inventory_labels[id] = l
+		#_inventory_labels[id].text = "%s %s" % [id, pi[id]]
 	
 
 func _update_selected_structure(sbtn:BuildMenuStructureButton):

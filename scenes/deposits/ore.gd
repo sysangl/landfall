@@ -22,7 +22,9 @@ func _ready() -> void:
 		
 func _on_hit(attack:Attack):
 	if gained_on == GainEvents.HIT:
-		Global.add_resource(attack.origin, resources)
+		if attack.origin and attack.origin is Player:
+			for resource in resources:
+				Global.player_node.inventory.add_resource(resource.resource, resource.quantity)
 
 func _on_destroyed(attack:Attack):
 	if gained_on == GainEvents.DESTROY:

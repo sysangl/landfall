@@ -1,14 +1,18 @@
 extends Panel
 class_name InventorySlotUI
 
+signal slot_clicked(slot_index:int)
+
 @onready var name_label = $Name
 @onready var amount_label = $Amount
 @onready var icon = $TextureRect
 
+var slot_index:int=-1
 var _slot_data : InventoryData
 
-func setup(slot_data:InventoryData) -> void:
+func setup(slot_idx:int, slot_data:InventoryData) -> void:
 	_slot_data = slot_data
+	slot_index = slot_idx
 	update()
 	
 	
@@ -23,3 +27,8 @@ func update():
 			amount_label.show()
 		else:
 			amount_label.hide()
+
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		slot_clicked.emit(slot_index, event.button_index)

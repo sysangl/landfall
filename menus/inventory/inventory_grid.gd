@@ -1,2 +1,45 @@
-extends GridContainer
+extends MarginContainer
 class_name InventoryUI
+
+@onready var grid = $ScrollContainer/Inventory
+
+var _inventory: Inventory
+var _slot_scene:PackedScene=preload("res://menus/inventory/inventory_slot.tscn")
+var _slot_uis:Array[InventorySlotUI]=[]
+
+func setup(inventory:Inventory)->void:
+	_inventory = inventory
+	_inventory.item_added.connect(_on_slot_update)
+	_inventory.item_removed.connect(_on_slot_update)
+	_inventory.item_updated.connect(_on_slot_update)
+	
+	
+func _build_grid()->void:
+	for child in grid.get_children():
+		child.queue_free()
+	_slot_uis.clear()
+	for i in _inventory.slots.size():
+		var slot_ui: InventorySlotUI= _slot_scene.instantiate()
+		grid.add_child(slot_ui)
+		slot_ui.setup(i,_inventory.slots[i])
+		slot_ui.connect('slot_clicked', _on_slot_clicked)
+		_slot_uis.append(slot_ui)
+
+
+func _on_slot_clicked(slot_idx:int, mouse_button)->void:
+	match mouse_button:
+		MOUSE_BUTTON_LEFT:
+			_handle_left_click(slot_idx)
+		MOUSE_BUTTON_RIGHT:
+			_handle_right_click(slot_idx)
+			
+func _handle_left_click(slot_idx:int)->void:
+	pass
+	
+func _handle_right_click(slot_idx:int)->void:
+	pass
+
+
+func _on_slot_update(slot_idx)->void:
+	if slot_idx >=0 and slot_idx < _slot_uis.size():
+		_slot_uis[slot_idx].update()
