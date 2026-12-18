@@ -33,3 +33,8 @@ func _load_resources(path:String):
 func get_resource(id:StringName)->ResourceData:
 	return _resources.get(id, null)
 	
+func list_resources()->Array[ResourceData]:
+	var result:Array[ResourceData] = []
+	for sd in _resources.values():
+		result.append(sd)
+	return result

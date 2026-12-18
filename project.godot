@@ -29,7 +29,8 @@ RecipeRegistry="*uid://fx45vmhtedv5"
 AudioManager="*uid://die6cn7o1wp4d"
 SaveLoad="*uid://cwne1llr8678o"
 GlobalInput="*uid://cqiq8118jja2c"
-DeveloperConsole="*uid://dnkfwfrchaoxh"
+DeveloperConsole="uid://dnkfwfrchaoxh"
+Console="*uid://ouiu5xh1cs8n"
 
 [display]
 
@@ -41,7 +42,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg", "res://addons/script-ide/plugin.cfg")
+enabled=PackedStringArray("res://addons/console/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg", "res://addons/script-ide/plugin.cfg")
 
 [input]
 
