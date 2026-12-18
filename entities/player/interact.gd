@@ -71,7 +71,7 @@ func _process(delta: float) -> void:
 			collider = Global.get_selected_collider([stb.get_rid()])
 			if collider:
 				stb.cant_build_material()
-			elif _enough_resources(stb):
+			elif _enough_resources(_selected_structure):
 				stb.can_build_material()
 			else:
 				stb.no_resource_material()
@@ -104,14 +104,15 @@ func _build_left_click():
 	if _selected_structure and can_build:
 		var structure:Structure = _selected_structure.scene.instantiate()
 
-		if marker.global_position.distance_squared_to(Global.player_node.global_position) > max_build_range or !_enough_resources(structure):
+		if marker.global_position.distance_squared_to(Global.player_node.global_position) > max_build_range or !_enough_resources(_selected_structure):
 			can_build = false
 		if can_build:
 			Global.world_root.add_child(structure)
 			structure.global_transform = marker.global_transform
-			for resource in structure.material_cost:
-				Global.player_node.inventory.remove_resource_by_id(resource.resource.id, resource.quantity)
+			for ra in _selected_structure.material_requirementswwwww:
+				Global.player_node.inventory.remove_resource_by_id(ra.resource.id, ra.quantity)
 			_current_structure = structure
+			structure.load_data(_selected_structure)
 		else:
 			structure.queue_free()
 
@@ -137,13 +138,14 @@ func _on_selected_structure(sd: StructureData):
 		_selected_structure = null
 		stb = null
 		return
+	_selected_structure = sd
 	stb = sd.scene.instantiate()
 	stb.hologram = true
 	marker.add_child(stb)
 
-func _enough_resources(structure:Structure)->bool:
-	for resource in structure.material_cost:
-		if !Global.player_node.inventory.has_resource(resource.resource.id, resource.quantity):
+func _enough_resources(structure_data:StructureData)->bool:
+	for ra in structure_data.material_requirements:
+		if !Global.player_node.inventory.has_resource(ra.resource.id, ra.quantity):
 			return false
 	return true
 	

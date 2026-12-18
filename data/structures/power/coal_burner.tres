@@ -4,6 +4,20 @@
 [ext_resource type="Texture2D" uid="uid://dximfwrqr7scr" path="res://assets/textures/icons/placeholder_coal_burner.png" id="1_wojiw"]
 [ext_resource type="Script" uid="uid://bm8gg2u3h3flc" path="res://data/structures/structure_data.gd" id="2_qrj6v"]
 [ext_resource type="PackedScene" uid="uid://c3d28dip2qqut" path="res://structures/power/coal_burner.tscn" id="2_wojiw"]
+[ext_resource type="Resource" uid="uid://damvl0ydpiblu" path="res://data/resources/items/copper.tres" id="3_ca0m2"]
+[ext_resource type="Resource" uid="uid://bmormjpqtwpcn" path="res://data/resources/items/coal.tres" id="4_rhlio"]
+
+[sub_resource type="Resource" id="Resource_h5env"]
+script = ExtResource("1_lr0qs")
+resource = ExtResource("3_ca0m2")
+quantity = 50
+metadata/_custom_type_script = "uid://4wh0ev1b6hvm"
+
+[sub_resource type="Resource" id="Resource_yof0c"]
+script = ExtResource("1_lr0qs")
+resource = ExtResource("4_rhlio")
+quantity = 10
+metadata/_custom_type_script = "uid://4wh0ev1b6hvm"
 
 [resource]
 script = ExtResource("2_qrj6v")
@@ -13,4 +27,7 @@ description = "Burns coal to produce a moderate amount of power."
 icon = ExtResource("1_wojiw")
 type = 4
 scene = ExtResource("2_wojiw")
+material_requirements = Array[ExtResource("1_lr0qs")]([SubResource("Resource_h5env"), SubResource("Resource_yof0c")])
+time_to_build = 10.0
+health = 60.0
 metadata/_custom_type_script = "uid://bm8gg2u3h3flc"

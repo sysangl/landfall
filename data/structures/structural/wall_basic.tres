@@ -21,4 +21,5 @@ icon = ExtResource("1_jmqyw")
 type = 6
 scene = ExtResource("4_516tg")
 material_requirements = Array[ExtResource("1_jdqrf")]([SubResource("Resource_hvr77")])
+health = 40.0
 metadata/_custom_type_script = "uid://bm8gg2u3h3flc"

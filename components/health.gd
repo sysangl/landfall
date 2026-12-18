@@ -32,6 +32,11 @@ func _ready() -> void:
 		healing_timer.connect('timeout', _heal_over_time)
 		add_child(healing_timer)
 
+func update():
+	if current_health_override>0:
+		health = current_health_override
+	else:
+		health = max_health
 
 func damage(attack: Attack):
 	health = snappedf(health-attack.attack_damage,0.1)

@@ -3,9 +3,6 @@ class_name Structure
 
 signal finished_building
 
-@export var material_cost: Array[ResourceAmount] = []
-@export var build_time:float = 1.0
-
 @export_category('Components')
 @export var health_component: HealthComponent
 @export var hitbox_component: HitboxComponent
@@ -17,11 +14,9 @@ signal finished_building
 var hologram:=false
 var _built = false
 
-var _materials = {
-	
-}
-
 var _current_build_time:float = 0.0
+
+var build_time:float
 
 func _ready() -> void:
 	_built = prebuilt
@@ -36,6 +31,11 @@ func _ready() -> void:
 		add_to_group('savable_structures')
 		health_component.connect('damaged', _damaged)
 		_structure_ready()
+
+func load_data(structure_data: StructureData)->void:
+	build_time = structure_data.time_to_build
+	health_component.max_health = structure_data.health
+	health_component.update()
 
 func _structure_ready():
 	pass
