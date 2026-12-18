@@ -109,7 +109,7 @@ func _build_left_click():
 		if can_build:
 			Global.world_root.add_child(structure)
 			structure.global_transform = marker.global_transform
-			for ra in _selected_structure.material_requirementswwwww:
+			for ra in _selected_structure.material_requirements:
 				Global.player_node.inventory.remove_resource_by_id(ra.resource.id, ra.quantity)
 			_current_structure = structure
 			structure.load_data(_selected_structure)

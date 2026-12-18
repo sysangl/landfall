@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://4wh0ev1b6hvm" path="res://scripts/resource_amount.gd" id="2_4qrya"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_n62jj"]
 [ext_resource type="Resource" uid="uid://damvl0ydpiblu" path="res://data/resources/items/copper.tres" id="3_mcupb"]
+[ext_resource type="Script" uid="uid://c8u2eet58yo8w" path="res://scripts/node3d_shake.gd" id="4_mcupb"]
 
 [sub_resource type="Resource" id="Resource_l42fl"]
 script = ExtResource("2_4qrya")
@@ -49,7 +50,9 @@ resources = Array[ExtResource("2_4qrya")]([SubResource("Resource_l42fl")])
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_klosm")
 
-[node name="Model" type="Node3D" parent="." unique_id=966812592]
+[node name="Model" type="Node3D" parent="." unique_id=1652071022]
+script = ExtResource("4_mcupb")
+metadata/_custom_type_script = "uid://c8u2eet58yo8w"
 
 [node name="Rock" type="MeshInstance3D" parent="Model" unique_id=620367458]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

@@ -24,6 +24,8 @@ func _on_hit(attack:Attack):
 	if gained_on == GainEvents.HIT and attack.origin and attack.origin is Player:
 			for resource in resources:
 				Global.player_node.inventory.add_resource(resource.resource, resource.quantity)
+	if $Model is Node3DShake:
+		$Model.add_trauma(1)
 
 func _on_destroyed(attack:Attack):
 	if gained_on == GainEvents.DESTROY and attack.origin and attack.origin is Player:
