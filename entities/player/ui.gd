@@ -14,15 +14,9 @@ extends Control
 @onready var o_banner = $MarginContainer/ObjectivesBanner
 @onready var _coordinates_display = $MarginContainer/Coordinates
 @onready var _build_menu = $MarginContainer/BuildMenu
-@onready var _selected_structure_label = $MarginContainer/BuildMenu/Label
 
 @export var _player_inventory_panel : Panel
 @export var _player_inventory : InventoryUI
-
-
-@onready var _inventory = $MarginContainer/Inventory
-var _inventory_labels:Dictionary[String, Label]
-var _inventory_update_timer:= Timer.new()
 
 @onready var _production_ui:ProductionUI = $ProductionUI
 
@@ -38,7 +32,6 @@ func _ready() -> void:
 	_desktop_btn.connect('pressed', _exit_to_desktop)
 	o_banner.hide()
 	Global.objectives_director.connect('objective_updated', _update_objectives)
-	GlobalInput.connect('b_selected_structure', _update_selected_structure)
 	
 	_build_menu.hide()
 	GlobalInput.connect('toggle_build_mode', _toggle_build_menu)
@@ -90,14 +83,6 @@ func _toggle_player_inventory(open:bool):
 		_player_inventory_panel.hide()
 		open_menus.erase(_player_inventory_panel)
 	
-
-func _update_selected_structure(sbtn:BuildMenuStructureButton):
-	var structure:Structure = sbtn.structure.instantiate()
-	var materials = ""
-	for r in structure.material_cost:
-		materials += "%s: %s, " % [r.resource.name, r.quantity]
-	_selected_structure_label.text = 'Cost [%s]' % materials
-	structure.queue_free()
 
 func _update_objectives(title:String, desc: String):
 	o_title.text = title

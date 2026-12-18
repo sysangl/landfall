@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c1paxrhsjt0ex"]
+
+[ext_resource type="Script" uid="uid://dbqvtmju17ysn" path="res://entities/player/build_menu.gd" id="1_d4baw"]
+
+[node name="BuildMenu" type="VBoxContainer" unique_id=1553858207]
+custom_minimum_size = Vector2(620, 420)
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mouse_filter = 0
+script = ExtResource("1_d4baw")
+
+[node name="Label" type="Label" parent="." unique_id=831368030]
+layout_mode = 2
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=929498972]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/side_margin = 0
+current_tab = 0
+switch_on_drag_hover = false
+
+[node name="Structural" type="ScrollContainer" parent="TabContainer" unique_id=1885055029]
+layout_mode = 2
+size_flags_vertical = 3
+metadata/_tab_index = 0
+
+[node name="GridContainer" type="GridContainer" parent="TabContainer/Structural" unique_id=97447828]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+columns = 6
+
+[node name="Power" type="ScrollContainer" parent="TabContainer" unique_id=1339098705]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+metadata/_tab_index = 1
+
+[node name="GridContainer" type="GridContainer" parent="TabContainer/Power" unique_id=1197119492]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+columns = 6

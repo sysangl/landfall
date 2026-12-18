@@ -27,6 +27,7 @@ AudioManager="*uid://die6cn7o1wp4d"
 SaveLoad="*uid://cwne1llr8678o"
 ResourceRegistry="*uid://cfddiuik26hkb"
 GlobalInput="*uid://cqiq8118jja2c"
+StructureRegistry="*uid://s2muxhyo46n3"
 
 [display]
 

@@ -14,6 +14,8 @@ class_name  ProductionUI
 @export var inputs: VBoxContainer
 @export var outputs: VBoxContainer
 
+
+
 var transfer_max : int = 0
 
 func _ready() -> void:

@@ -3,14 +3,8 @@
 [ext_resource type="Script" uid="uid://dbu4m7ehm7jg7" path="res://entities/player/ui.gd" id="1_o0h8l"]
 [ext_resource type="PackedScene" uid="uid://dere62ga28rle" path="res://menus/settings/settings.tscn" id="2_us5t2"]
 [ext_resource type="Script" uid="uid://v5dfso0jvl15" path="res://entities/player/minimap_camera.gd" id="2_yvxyg"]
-[ext_resource type="PackedScene" uid="uid://cg3l7d6htyxr8" path="res://menus/build_menu/build_menu_structure_button.tscn" id="3_1redy"]
-[ext_resource type="Texture2D" uid="uid://dp8ic0etudrl7" path="res://assets/textures/icons/placeholder_wall_basic.png" id="4_us5t2"]
-[ext_resource type="PackedScene" uid="uid://ba65kyom8y4bh" path="res://structures/structural/wall_basic.tscn" id="5_7seos"]
-[ext_resource type="Texture2D" uid="uid://c4i334ul8w57j" path="res://assets/textures/icons/placeholder_wall_corner_basic.png" id="6_8blfd"]
-[ext_resource type="PackedScene" uid="uid://blt8mfmhxdadm" path="res://structures/structural/wall_corner_basic.tscn" id="7_p03de"]
-[ext_resource type="Texture2D" uid="uid://dximfwrqr7scr" path="res://assets/textures/icons/placeholder_coal_burner.png" id="8_1redy"]
+[ext_resource type="PackedScene" uid="uid://c1paxrhsjt0ex" path="res://entities/player/build_menu.tscn" id="4_v7vch"]
 [ext_resource type="Texture2D" uid="uid://dq7fhwwhfquec" path="res://assets/textures/cursors.png" id="8_kqh8x"]
-[ext_resource type="PackedScene" uid="uid://c3d28dip2qqut" path="res://structures/power/coal_burner.tscn" id="8_yvxyg"]
 [ext_resource type="PackedScene" uid="uid://4q4wathkyft" path="res://menus/production_ui.tscn" id="12_7seos"]
 [ext_resource type="PackedScene" uid="uid://dwi4b4fgpgs60" path="res://menus/inventory/inventory.tscn" id="13_8blfd"]
 
@@ -115,63 +109,8 @@ projection = 1
 size = 50.0
 script = ExtResource("2_yvxyg")
 
-[node name="BuildMenu" type="VBoxContainer" parent="MarginContainer" unique_id=358174944]
-custom_minimum_size = Vector2(620, 420)
+[node name="BuildMenu" parent="MarginContainer" unique_id=1553858207 instance=ExtResource("4_v7vch")]
 layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 8
-mouse_filter = 0
-
-[node name="Label" type="Label" parent="MarginContainer/BuildMenu" unique_id=1141628014]
-layout_mode = 2
-
-[node name="TabContainer" type="TabContainer" parent="MarginContainer/BuildMenu" unique_id=646887213]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/side_margin = 0
-current_tab = 0
-switch_on_drag_hover = false
-
-[node name="Structural" type="ScrollContainer" parent="MarginContainer/BuildMenu/TabContainer" unique_id=1696757512]
-layout_mode = 2
-size_flags_vertical = 3
-metadata/_tab_index = 0
-
-[node name="GridContainer" type="GridContainer" parent="MarginContainer/BuildMenu/TabContainer/Structural" unique_id=607774505]
-layout_mode = 2
-size_flags_horizontal = 2
-size_flags_vertical = 0
-columns = 6
-
-[node name="BuildMenuStructureButton" parent="MarginContainer/BuildMenu/TabContainer/Structural/GridContainer" unique_id=1016713897 instance=ExtResource("3_1redy")]
-layout_mode = 2
-texture_normal = ExtResource("4_us5t2")
-structure = ExtResource("5_7seos")
-structure_name = "Basic Wall"
-
-[node name="BuildMenuStructureButton2" parent="MarginContainer/BuildMenu/TabContainer/Structural/GridContainer" unique_id=1482036474 instance=ExtResource("3_1redy")]
-layout_mode = 2
-texture_normal = ExtResource("6_8blfd")
-structure = ExtResource("7_p03de")
-structure_name = "Basic Wall Corner"
-
-[node name="Power" type="ScrollContainer" parent="MarginContainer/BuildMenu/TabContainer" unique_id=357576512]
-visible = false
-layout_mode = 2
-size_flags_vertical = 3
-metadata/_tab_index = 1
-
-[node name="GridContainer" type="GridContainer" parent="MarginContainer/BuildMenu/TabContainer/Power" unique_id=881351819]
-layout_mode = 2
-size_flags_horizontal = 2
-size_flags_vertical = 0
-columns = 6
-
-[node name="BuildMenuStructureButton" parent="MarginContainer/BuildMenu/TabContainer/Power/GridContainer" unique_id=2109592549 instance=ExtResource("3_1redy")]
-layout_mode = 2
-texture_normal = ExtResource("8_1redy")
-structure = ExtResource("8_yvxyg")
-structure_name = "Coal Burner"
 
 [node name="Objectives" type="VBoxContainer" parent="MarginContainer" unique_id=1231470898]
 custom_minimum_size = Vector2(256, 256)
