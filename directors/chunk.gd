@@ -1,8 +1,6 @@
 extends Director
 class_name ChunkDirector
 
-signal unload_chunks(coords:Array[Vector2i])
-signal prime_chunks(coords:Array[Vector2i])
 signal load_chunks(coords:Array[Vector2i])
 signal update_chunks
 

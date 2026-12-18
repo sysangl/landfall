@@ -3,6 +3,7 @@ extends Node3D
 ## Base Director Class [br]
 class_name Director
 
+@warning_ignore("unused_signal")
 signal finished
 
 var priority :int = -1

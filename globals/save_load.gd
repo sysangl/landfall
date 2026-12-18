@@ -32,6 +32,7 @@ func _ready() -> void:
 	
 
 func _build_save_directory_data(save_identifier:String='0'):
+	@warning_ignore("unused_variable")
 	var BASE_DIRECTORY = "user://saves/" + save_identifier
 	for key in DIRECTORY_STRUCTURE.keys():
 		var value = DIRECTORY_STRUCTURE[key]
@@ -51,6 +52,7 @@ func _save_game_data(save_identifier:String=''):
 				child.call('save_data',save_file)
 	
 	save_file.close()
+	@warning_ignore("unused_variable")
 	var save_size = FileAccess.get_size(save_file_path)
 	saved_game.emit()
 	

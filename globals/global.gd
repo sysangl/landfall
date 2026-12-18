@@ -8,6 +8,7 @@ var is_menu_open:
 ## Game vars
 var current_stage:int = 0
 
+@warning_ignore("unused_signal")
 signal directors_loaded
 var directors: Directors
 var objectives_director: ObjectivesDirector
@@ -33,6 +34,7 @@ func update_view_mode(mode: ViewModes):
 
 
 ## Player vars
+@warning_ignore("unused_signal")
 signal player_loaded
 var player_node: Player
 
@@ -65,7 +67,7 @@ func chunk_idx_to_chunk_coord(idx:int)->Vector2i:
 
 	var max_idx:int = (2*ring_idx+1)**2 - 1
 	var offset:int = max_idx - idx
-	var side:int = floori(offset / (2*ring_idx))
+	var side:int = floori(offset / (2.0*ring_idx))
 	var pos:int = offset % (2 * ring_idx)
 
 	var cx:int

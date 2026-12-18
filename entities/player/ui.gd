@@ -45,7 +45,7 @@ func _ready() -> void:
 	
 	GlobalInput.connect('close_menu', _close_top_menu)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if GlobalInput.show_cursor:
 		cursor.position = get_window().get_mouse_position()
 	_coordinates_display.text = str(round(Global.player_node.global_position))

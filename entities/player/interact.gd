@@ -2,7 +2,6 @@ extends Node3D
 
 signal attack
 
-@export var _camera: Camera3D
 @export var marker: Marker3D
 @export var grid_overlay: MeshInstance3D
 @export var scanner_pulse: MeshInstance3D
@@ -162,6 +161,6 @@ func _scanner_pulse():
 		_sp_cd_timer.start()
 		var bodies = _scanner_collision.get_overlapping_bodies()
 		for body in bodies:
-			var marker = preload("res://scenes/scanner_marker.tscn").instantiate()
-			marker.position.y = 4
-			body.add_child(marker)
+			var m = preload("res://scenes/scanner_marker.tscn").instantiate()
+			m.position.y = 4
+			body.add_child(m)

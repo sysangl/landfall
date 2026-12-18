@@ -97,16 +97,16 @@ func _on_node_added(node:Node)->void:
 	else:
 		node.pressed.connect(_on_pressed.bind(node))
 		
-func _on_mouse_entered(node:Node)->void:
+func _on_mouse_entered(_node:Node)->void:
 	pass
 		
-func _on_focus_entered(node:Node)->void:
+func _on_focus_entered(_node:Node)->void:
 	pass
 
-func _on_gui_input(mbtn, node:Node)->void:
+func _on_gui_input(_mbtn, _node:Node)->void:
 	pass
 	
-func _on_value_changed(value,node:Node)->void:
+func _on_value_changed(_value,_node:Node)->void:
 	pass
-func _on_pressed(node:Node)->void:
+func _on_pressed(_node:Node)->void:
 	play_ui_sfx(preload("res://assets/audio/ui/Toom Click.wav"))

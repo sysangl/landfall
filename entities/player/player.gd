@@ -17,8 +17,6 @@ extends CharacterBody3D
 
 @onready var _last_input_direction := global_basis.z
 
-var _camera_mode = true
-
 var _camera_input_direction:= Vector2.ZERO
 
 var mouse_sensitivity = 0.5

@@ -1,6 +1,7 @@
 extends MeshInstance3D
 class_name Chunk
 
+@warning_ignore("unused_signal")
 signal player_enter(coords: Vector2i)
 
 enum STATE {

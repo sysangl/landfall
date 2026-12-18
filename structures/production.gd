@@ -44,7 +44,7 @@ func _attempt_production():
 	produced.emit()
 	_production_timer.start()
 
-func _on_input_event(camera, event, click_position, click_normal, shape_idx):
+func _on_input_event(_camera, event, _click_position, _click_normal, _shape_idx):
 	if _built:
 		var mouse_click = event as InputEventMouseButton
 		if mouse_click and mouse_click.button_index == MOUSE_BUTTON_LEFT and mouse_click.pressed:

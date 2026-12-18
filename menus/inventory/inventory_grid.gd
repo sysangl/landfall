@@ -42,7 +42,7 @@ func _handle_left_click(slot_idx:int)->void:
 	slot_clicked.emit(slot_idx)
 	pass
 	
-func _handle_right_click(slot_idx:int)->void:
+func _handle_right_click(_slot_idx:int)->void:
 	pass
 
 func get_slot(slot_idx:int)->InventoryData:

@@ -2,7 +2,6 @@ extends Node
 
 
 
-signal build_menu(open:bool)
 signal toggle_pause_menu
 signal toggle_build_mode
 signal toggle_player_inventory
@@ -12,6 +11,7 @@ signal interact_left_click
 signal interact_hold_left_click
 signal build_left_click
 signal close_menu
+@warning_ignore("unused_signal")
 signal b_selected_structure(structure_data:StructureData)
 signal open_production_ui(structure: Structure)
 signal scanner_pulse

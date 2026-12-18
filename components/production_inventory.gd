@@ -1,6 +1,7 @@
 extends Node3D
 class_name ProductionInventoryComponent
 
+@warning_ignore("unused_signal")
 signal added_item
 
 @export var valid_inputs : Array[String]
