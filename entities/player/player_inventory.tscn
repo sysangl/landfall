@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b3hs1v06wx0xh"]
+
+[ext_resource type="PackedScene" uid="uid://dwi4b4fgpgs60" path="res://menus/inventory/inventory.tscn" id="1_lsrg8"]
+
+[node name="PlayerInventory" type="Panel" unique_id=798589088]
+custom_minimum_size = Vector2(1024, 512)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InventoryUI" parent="." unique_id=353836069 instance=ExtResource("1_lsrg8")]
+layout_mode = 1

@@ -24,12 +24,14 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 
-[node name="ProductionUI" type="MarginContainer" unique_id=1303456313 node_paths=PackedStringArray("player_inventory", "transfer_label", "transfer_amount", "transfer_slider", "transfer_slot", "cancel_button", "transfer_button")]
+[node name="ProductionUI" type="MarginContainer" unique_id=1303456313 node_paths=PackedStringArray("player_inventory", "transfer_label", "transfer_amount", "transfer_slider", "transfer_slot", "cancel_button", "transfer_button", "inputs", "outputs")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/margin_left = 128
 theme_override_constants/margin_top = 128
 theme_override_constants/margin_right = 128
@@ -42,6 +44,9 @@ transfer_slider = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transf
 transfer_slot = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/InventorySlot")
 cancel_button = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/Cancel")
 transfer_button = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/Transfer")
+inventory_slot_ui_scene = ExtResource("3_v5rau")
+inputs = NodePath("HBoxContainer/MarginContainer2/HBoxContainer/Inputs")
+outputs = NodePath("HBoxContainer/MarginContainer2/HBoxContainer/Outputs")
 
 [node name="StructureInterface" type="Panel" parent="." unique_id=1918790046]
 layout_mode = 2
@@ -150,13 +155,6 @@ layout_mode = 2
 [node name="Inputs" type="VBoxContainer" parent="HBoxContainer/MarginContainer2/HBoxContainer" unique_id=1841675318]
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="Panel" type="Panel" parent="HBoxContainer/MarginContainer2/HBoxContainer/Inputs" unique_id=687900409]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
-theme_override_styles/panel = SubResource("StyleBoxFlat_ambiy")
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer/MarginContainer2/HBoxContainer" unique_id=970838702]
 custom_minimum_size = Vector2(100, 0)

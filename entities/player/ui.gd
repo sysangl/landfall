@@ -70,7 +70,7 @@ func _close_top_menu():
 
 func _open_production_ui(structure:Structure):
 	open_menus.append(_production_ui)
-	_production_ui.setup()
+	_production_ui.setup(structure)
 	_production_ui.show()
 
 func _toggle_build_menu(on:bool)->void:
@@ -89,20 +89,6 @@ func _toggle_player_inventory(open:bool):
 	else:
 		_player_inventory_panel.hide()
 		open_menus.erase(_player_inventory_panel)
-	
-
-#func _update_inventory():
-	#pass
-	#var pi = Global.player_node.inventory.slots
-	#for slot in pi:
-		#if id not in _inventory_labels.keys():
-			#var l = Label.new()
-			#var ls = LabelSettings.new()
-			#ls.font_size = 32
-			#l.label_settings = ls
-			#_inventory.add_child(l)
-			#_inventory_labels[id] = l
-		#_inventory_labels[id].text = "%s %s" % [id, pi[id]]
 	
 
 func _update_selected_structure(sbtn:BuildMenuStructureButton):

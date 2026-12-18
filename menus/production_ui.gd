@@ -9,6 +9,11 @@ class_name  ProductionUI
 @export var cancel_button: Button
 @export var transfer_button: Button
 
+@export var inventory_slot_ui_scene: PackedScene
+
+@export var inputs: VBoxContainer
+@export var outputs: VBoxContainer
+
 var transfer_max : int = 0
 
 func _ready() -> void:
@@ -17,15 +22,19 @@ func _ready() -> void:
 	player_inventory.slot_clicked.connect(_player_slot_clicked)
 	transfer_slider.value_changed.connect(_update_transfer_value)
 
-func setup() -> void:
+func setup(structure:Production):
 	player_inventory.setup(Global.player_node.inventory)
 	_reset_transfer()
+	for sr in structure.solid_requirements.size():
+		var sui:InventorySlotUI = inventory_slot_ui_scene.instantiate()
+		inputs.add_child(sui)
+		sui.update()
 	
 func _player_slot_clicked(slot_idx:int):
 	transfer_slider.editable = true
 	transfer_slot.setup(0,player_inventory.get_slot(slot_idx))
 	transfer_max = transfer_slot._slot_data.quantity
-	transfer_label.text = transfer_slot._slot_data.resource_name
+	transfer_label.text = transfer_slot._slot_data.resource.name
 	transfer_amount.text = "%s/%s" % [transfer_max, transfer_max]
 	transfer_slider.value = transfer_max
 	transfer_slider.max_value = transfer_max
