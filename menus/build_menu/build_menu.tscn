@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c1paxrhsjt0ex"]
 
-[ext_resource type="Script" uid="uid://dbqvtmju17ysn" path="res://entities/player/build_menu.gd" id="1_d4baw"]
+[ext_resource type="Script" uid="uid://dbqvtmju17ysn" path="res://menus/build_menu/build_menu.gd" id="1_d4baw"]
 
 [node name="BuildMenu" type="VBoxContainer" unique_id=1553858207]
 custom_minimum_size = Vector2(620, 420)

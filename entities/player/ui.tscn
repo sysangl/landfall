@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dbu4m7ehm7jg7" path="res://entities/player/ui.gd" id="1_o0h8l"]
 [ext_resource type="PackedScene" uid="uid://dere62ga28rle" path="res://menus/settings/settings.tscn" id="2_us5t2"]
 [ext_resource type="Script" uid="uid://v5dfso0jvl15" path="res://entities/player/minimap_camera.gd" id="2_yvxyg"]
-[ext_resource type="PackedScene" uid="uid://c1paxrhsjt0ex" path="res://entities/player/build_menu.tscn" id="4_v7vch"]
+[ext_resource type="PackedScene" uid="uid://c1paxrhsjt0ex" path="res://menus/build_menu/build_menu.tscn" id="4_v7vch"]
 [ext_resource type="Texture2D" uid="uid://dq7fhwwhfquec" path="res://assets/textures/cursors.png" id="8_kqh8x"]
 [ext_resource type="PackedScene" uid="uid://4q4wathkyft" path="res://menus/production_ui.tscn" id="12_7seos"]
 [ext_resource type="PackedScene" uid="uid://dwi4b4fgpgs60" path="res://menus/inventory/inventory.tscn" id="13_8blfd"]
