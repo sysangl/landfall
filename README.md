@@ -23,7 +23,7 @@ I made this game mostly to experiment with world generation and game systems.
 B - Toggle between Build and Normal mode<br>
 WASD - Move player relative to camera<br>
 Middle click drag - Rotate camera<br>
-ESC - Pause menu<br>
+ESC - Pause menu/Close topmost menu<br>
 ` (grave/backtick) - Game console
 
 ### Normal Mode
@@ -39,7 +39,7 @@ Click - Select structure/Build structure
 1. You can find Small and Large copper ore dotted around.
 2. In Normal mode, click on the ore to shoot it.
 3. Keep shooting until it breaks.
-4. Copper should appear in your inventory (at the top of your screen)
+4. Copper should appear in your inventory
 
 ## Building 
 1. Switch to Build mode, default 'B'

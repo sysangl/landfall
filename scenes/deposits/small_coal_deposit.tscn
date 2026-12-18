@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_s3ab5"]
 script = ExtResource("2_hgp67")
 resource = ExtResource("3_yshnx")
-quantity = 1
+quantity = 3
 metadata/_custom_type_script = "uid://4wh0ev1b6hvm"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
@@ -79,6 +79,7 @@ collision_layer = 4128
 script = ExtResource("1_6i0wb")
 hitbox = NodePath("HitboxComponent")
 health = NodePath("HealthComponent")
+after_damage = 4.0
 resources = Array[ExtResource("2_hgp67")]([SubResource("Resource_s3ab5")])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1785671373]
@@ -131,7 +132,7 @@ shape = SubResource("BoxShape3D_ambiy")
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=182506917]
 script = ExtResource("3_hgp67")
-max_health = 15.0
+max_health = 16.0
 free_on_kill = false
 metadata/_custom_type_script = "uid://c17h6qqplocbk"
 

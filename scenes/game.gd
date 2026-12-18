@@ -4,7 +4,7 @@ func _ready() -> void:
 	print('initialising Directors')
 	$Directors.initialise()
 
-	AudioManager.play_music(load("res://assets/audio/bgm/Sacred.mp3"), true)
+	AudioManager.play_music(load("res://assets/audio/bgm/Sacred.mp3"))
 
 	LimboConsole.register_command( _give_player_item, "give", "Give the player a resource")
 	var resource_list := ResourceRegistry.list_resources()
