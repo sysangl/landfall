@@ -2,7 +2,9 @@ extends Node
 
 var buses = ['Master', 'SFX', 'Music', 'UI']
 
-var _music_player:= AudioStreamPlayer.new()
+var _music_player: AudioStreamPlayer
+var _music_player_1 := AudioStreamPlayer.new()
+var _music_player_2 := AudioStreamPlayer.new()
 
 var _sfx_pool_size : int = 5
 var _sfx_pool : Array[AudioStreamPlayer]
@@ -16,6 +18,10 @@ var _volumes = {
 	'Music':1.0,
 	'UI':1.0
 }
+
+var _default_music_db := 0.0
+var _mute_db:= -80.0
+var fade_time := 2.0
 
 func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
@@ -31,8 +37,11 @@ func _ready() -> void:
 		_ui_pool.append(p)
 		add_child(p)
 	
-	_music_player.bus = 'Music'
-	add_child(_music_player)
+	_music_player_1.bus = 'Music'
+	_music_player_2.bus = 'Music'
+	_music_player = _music_player_1
+	add_child(_music_player_1)
+	add_child(_music_player_2)
 
 func play_sfx(stream: AudioStream):
 	if stream == null:
@@ -48,9 +57,20 @@ func play_ui_sfx(stream: AudioStream):
 	p.stream = stream
 	p.play()
 	
-func play_music(stream: AudioStream):
+func play_music(stream: AudioStream, fade:bool=true):
+	if fade:
+		var fade_out_tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
+		fade_out_tween.tween_property(_music_player, "volume_db", _mute_db, fade_time)
+		
+		_music_player = _music_player_1 if _music_player == _music_player_2 else _music_player_2
 	_music_player.stream = stream
+	_music_player.volume_db = _mute_db
 	_music_player.play()
+	
+	if fade:
+		var fade_in_tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+		fade_in_tween.tween_property(_music_player,"volume_db", _default_music_db, fade_time)
+	
 
 
 func _get_free_sfx_player():

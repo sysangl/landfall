@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dkaxt6grxvu6o"
+path="res://.godot/imported/Southern Pastures (Miniature Suite f.mp3-54a8c5ed546a63d642dd6b19d60e897e.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/bgm/Southern Pastures (Miniature Suite f.mp3"
+dest_files=["res://.godot/imported/Southern Pastures (Miniature Suite f.mp3-54a8c5ed546a63d642dd6b19d60e897e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -12,6 +12,7 @@ func _ready() -> void:
 	singleplayer_button.connect("pressed", _enter_singleplayer)
 	settings_btn.connect("pressed", _open_settings)
 	desktop_btn.connect("pressed", _exit_to_desktop)
+	AudioManager.play_music(preload("res://assets/audio/bgm/main_menu_music.ogg"))
 	
 func _enter_singleplayer():
 	Global.is_in_game = true
