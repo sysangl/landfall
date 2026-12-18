@@ -82,9 +82,9 @@ func _confirm_transfer()->void:
 	if idx < 0:
 		return
 	var input_slot = _input_slots[idx]
-	transfer_slot._slot_data.quantity -= int(transfer_slider.value)
+	Global.player_node.inventory.remove_resource_at(transfer_slot.slot_index, int(transfer_slider.value))
 	transfer_slot.update()
-	player_inventory._slot_uis[transfer_slot.slot_index].update()
+	#player_inventory._slot_uis[transfer_slot.slot_index].update()
 	var transfered_slot_data: InventoryData = transfer_slot._slot_data.duplicate()
 	transfered_slot_data.quantity = int(transfer_slider.value)
 	input_slot.setup(idx, transfered_slot_data)
