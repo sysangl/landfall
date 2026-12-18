@@ -109,4 +109,4 @@ func _on_gui_input(mbtn, node:Node)->void:
 func _on_value_changed(value,node:Node)->void:
 	pass
 func _on_pressed(node:Node)->void:
-	play_ui_sfx(preload("res://assets/audio/ui/ui_select.mp3"))
+	play_ui_sfx(preload("res://assets/audio/ui/Toom Click.wav"))

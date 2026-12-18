@@ -6,15 +6,22 @@ class_name  ProductionUI
 @export var transfer_amount: Label
 @export var transfer_slider: HSlider
 @export var transfer_slot: InventorySlotUI
+@export var cancel_button: Button
+@export var transfer_button: Button
 
 var transfer_max : int = 0
 
-func setup() -> void:
-	player_inventory.setup(Global.player_node.inventory)
+func _ready() -> void:
+	cancel_button.pressed.connect(_cancel_transfer)
+	transfer_button.pressed.connect(_confirm_transfer)
 	player_inventory.slot_clicked.connect(_player_slot_clicked)
 	transfer_slider.value_changed.connect(_update_transfer_value)
+
+func setup() -> void:
+	player_inventory.setup(Global.player_node.inventory)
 	
 func _player_slot_clicked(slot_idx:int):
+	transfer_slider.editable = true
 	transfer_slot.setup(0,player_inventory.get_slot(slot_idx))
 	transfer_max = transfer_slot._slot_data.quantity
 	transfer_label.text = transfer_slot._slot_data.resource_name
@@ -25,3 +32,14 @@ func _player_slot_clicked(slot_idx:int):
 	
 func _update_transfer_value(value):
 	transfer_amount.text = "%s/%s" % [int(value),transfer_max]
+
+func _cancel_transfer()->void:
+	transfer_slot.setup(0,null)
+	transfer_max = -1
+	transfer_label.text = "-"
+	transfer_amount.text = "-/-"
+	transfer_slider.value = transfer_slider.max_value
+	transfer_slider.editable = false
+
+func _confirm_transfer()->void:
+	pass

@@ -24,7 +24,7 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 
-[node name="ProductionUI" type="MarginContainer" unique_id=1303456313 node_paths=PackedStringArray("player_inventory", "transfer_label", "transfer_amount", "transfer_slider", "transfer_slot")]
+[node name="ProductionUI" type="MarginContainer" unique_id=1303456313 node_paths=PackedStringArray("player_inventory", "transfer_label", "transfer_amount", "transfer_slider", "transfer_slot", "cancel_button", "transfer_button")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -36,10 +36,12 @@ theme_override_constants/margin_right = 128
 theme_override_constants/margin_bottom = 128
 script = ExtResource("1_juoyu")
 player_inventory = NodePath("HBoxContainer/VBoxContainer2/Inventory")
-transfer_label = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/Label")
-transfer_amount = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/Label2")
+transfer_label = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/Resource")
+transfer_amount = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/Amount")
 transfer_slider = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/HSlider")
 transfer_slot = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/InventorySlot")
+cancel_button = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/Cancel")
+transfer_button = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/Transfer")
 
 [node name="StructureInterface" type="Panel" parent="." unique_id=1918790046]
 layout_mode = 2
@@ -96,23 +98,42 @@ size_flags_vertical = 4
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer" unique_id=1591428696]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 16
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=616654407]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=994347383]
 layout_mode = 2
-size_flags_vertical = 10
+
+[node name="Resource" type="Label" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=616654407]
+layout_mode = 2
+size_flags_horizontal = 0
 text = "Copper"
 label_settings = SubResource("LabelSettings_klosm")
+vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=2108896024]
+[node name="Amount" type="Label" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2108896024]
 layout_mode = 2
-size_flags_vertical = 0
+size_flags_horizontal = 10
 text = "100"
 label_settings = SubResource("LabelSettings_v5rau")
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="HSlider" type="HSlider" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=730015958]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1187301723]
+layout_mode = 2
+
+[node name="Cancel" type="Button" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1404232759]
+layout_mode = 2
+text = "Cancel
+"
+
+[node name="Transfer" type="Button" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=865117844]
+layout_mode = 2
+text = "Transfer"
 
 [node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer" unique_id=1691132836]
 layout_mode = 2
