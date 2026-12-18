@@ -13,6 +13,11 @@ enum GainEvents {
 @export var section : int = 0
 @export var resources : Array[ResourceAmount] = []
 
+var _rock_break_sfx = [
+	preload("res://assets/audio/rock_smash_1.wav"),
+	preload("res://assets/audio/rock_smash_2.wav"),
+	preload("res://assets/audio/rock_smash_3.wav")
+]
 
 func _ready() -> void:
 	if hitbox:
@@ -33,6 +38,7 @@ func _on_destroyed(attack:Attack):
 				Global.player_node.inventory.add_resource(resource.resource, resource.quantity)
 	$Model.hide()
 	$Particles.emitting = true
+	AudioManager.play_sfx(_rock_break_sfx.pick_random())
 	await get_tree().create_timer(2).timeout
 	self.queue_free()
 	
