@@ -40,6 +40,7 @@ func _structure_ready() -> void:
 	_production_timer.wait_time = time_to_produce / efficiency
 	_production_timer.connect('timeout', _attempt_production)
 	add_child(_production_timer)
+	input_event.connect(_on_input_event)
 
 func _attempt_production():
 	if !on:
@@ -53,3 +54,9 @@ func _attempt_production():
 	if not output_products.is_empty():
 		produced.emit()
 	_production_timer.start()
+
+func _on_input_event(camera, event, click_position, click_normal, shape_idx):
+	if _built:
+		var mouse_click = event as InputEventMouseButton
+		if mouse_click and mouse_click.button_index == MOUSE_BUTTON_LEFT and mouse_click.pressed:
+			GlobalInput._open_production_ui(self)

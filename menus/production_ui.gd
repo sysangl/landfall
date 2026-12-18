@@ -12,13 +12,14 @@ class_name  ProductionUI
 var transfer_max : int = 0
 
 func _ready() -> void:
-	cancel_button.pressed.connect(_cancel_transfer)
+	cancel_button.pressed.connect(_reset_transfer)
 	transfer_button.pressed.connect(_confirm_transfer)
 	player_inventory.slot_clicked.connect(_player_slot_clicked)
 	transfer_slider.value_changed.connect(_update_transfer_value)
 
 func setup() -> void:
 	player_inventory.setup(Global.player_node.inventory)
+	_reset_transfer()
 	
 func _player_slot_clicked(slot_idx:int):
 	transfer_slider.editable = true
@@ -33,7 +34,7 @@ func _player_slot_clicked(slot_idx:int):
 func _update_transfer_value(value):
 	transfer_amount.text = "%s/%s" % [int(value),transfer_max]
 
-func _cancel_transfer()->void:
+func _reset_transfer()->void:
 	transfer_slot.setup(0,null)
 	transfer_max = -1
 	transfer_label.text = "-"

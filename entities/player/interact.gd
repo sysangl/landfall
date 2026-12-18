@@ -82,6 +82,7 @@ func _process(delta: float) -> void:
 		#grid_overlay.mesh.material.set_shader_parameter('offset', Vector3(player.global_position.x, 0.5, player.global_position.z))
 
 func _interact_left_click():
+	return
 	var _collider = Global.get_selected_collider()
 	if _collider is Production:
 		GlobalInput._open_production_ui(_collider)
