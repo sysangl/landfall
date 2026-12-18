@@ -68,8 +68,16 @@ func _reset_transfer()->void:
 
 		
 
-func get_free_input_slot():
-	pass
+func get_free_input_slot_idx()->int:
+	for i in _input_slots.size():
+		var slot = _input_slots[i]
+		if slot._slot_data == null:
+			return i
+	return -1
 
 func _confirm_transfer()->void:
-	pass
+	var idx = get_free_input_slot_idx()
+	if idx < 0:
+		return
+	var input_slot = _input_slots[idx]
+	input_slot.setup(idx, transfer_slot._slot_data.duplicate())
