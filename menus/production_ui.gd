@@ -13,6 +13,8 @@ class_name  ProductionUI
 
 @export var inputs: VBoxContainer
 @export var outputs: VBoxContainer
+var _input_slots:Array[InventorySlotUI]=[]
+var _output_slots:Array[InventorySlotUI]=[]
 
 
 
@@ -27,11 +29,16 @@ func _ready() -> void:
 func setup(structure:Production):
 	player_inventory.setup(Global.player_node.inventory)
 	_reset_transfer()
-	for pr in structure.recipes:
-		for r in pr.item_requirements:			
-			var sui:InventorySlotUI = inventory_slot_ui_scene.instantiate()
-			inputs.add_child(sui)
-			sui.update()
+	for i in structure.max_input:			
+		var sui:InventorySlotUI = inventory_slot_ui_scene.instantiate()
+		_input_slots.append(sui)
+		inputs.add_child(sui)
+		sui.update()
+	for i in structure.max_output:			
+		var sui:InventorySlotUI = inventory_slot_ui_scene.instantiate()
+		_input_slots.append(sui)
+		outputs.add_child(sui)
+		sui.update()
 	
 func _player_slot_clicked(slot_idx:int):
 	transfer_slider.editable = true
@@ -42,6 +49,8 @@ func _player_slot_clicked(slot_idx:int):
 	transfer_slider.value = transfer_max
 	transfer_slider.max_value = transfer_max
 	
+	if transfer_slot._slot_data.resource.id:
+		pass
 	
 func _update_transfer_value(value):
 	transfer_amount.text = "%s/%s" % [int(value),transfer_max]
@@ -53,6 +62,11 @@ func _reset_transfer()->void:
 	transfer_amount.text = "-/-"
 	transfer_slider.value = transfer_slider.max_value
 	transfer_slider.editable = false
+
+	#[].filter(contains)
+
+func get_free_input_slot():
+	pass
 
 func _confirm_transfer()->void:
 	pass

@@ -15,7 +15,14 @@ var _production_progress = 0.0
 
 var _production_timer:=Timer.new()
 
+var max_input:int = 0
+var max_output:int = 0
+
 func _structure_ready() -> void:
+	for pr in recipes:
+		max_input = max(max_input, pr.item_input.size())
+		max_output = max(max_output, pr.item_output.size())
+	
 	_production_timer.one_shot = true
 	_production_timer.autostart = false
 	_production_timer.connect('timeout', _attempt_production)
