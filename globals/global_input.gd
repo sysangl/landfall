@@ -12,7 +12,7 @@ signal interact_left_click
 signal interact_hold_left_click
 signal build_left_click
 signal close_menu
-signal b_selected_structure(structure)
+signal b_selected_structure(structure_data:StructureData)
 signal open_production_ui(structure: Structure)
 signal scanner_pulse
 

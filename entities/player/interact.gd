@@ -19,8 +19,7 @@ var build:= false
 const CW_90 = PI/2
 const ACW_90 = -CW_90
 
-
-var structure_to_build : PackedScene
+var _selected_structure : StructureData
 var stb : Structure
 
 var max_build_range = 19.5**2
@@ -50,7 +49,7 @@ func _ready() -> void:
 	GlobalInput.connect("interact_left_click", _interact_left_click)
 	GlobalInput.connect("interact_hold_left_click", _interact_hold_left_click)
 	GlobalInput.connect("build_left_click", _build_left_click)
-	GlobalInput.connect("b_selected_structure", _selected_structure)
+	GlobalInput.connect("b_selected_structure", _on_selected_structure)
 	GlobalInput.connect("scanner_pulse", _scanner_pulse)
 
 func _interaction_check():
@@ -102,8 +101,8 @@ func _build_left_click():
 				_current_structure = collider
 		return
 	
-	if structure_to_build and can_build:
-		var structure:Structure = structure_to_build.instantiate()
+	if _selected_structure and can_build:
+		var structure:Structure = _selected_structure.scene.instantiate()
 
 		if marker.global_position.distance_squared_to(Global.player_node.global_position) > max_build_range or !_enough_resources(structure):
 			can_build = false
@@ -119,7 +118,7 @@ func _build_left_click():
 func _toggle_build_mode(on: bool):
 	if stb:
 		stb.free()
-	structure_to_build = null
+	_selected_structure = null
 	stb = null
 	if on:
 		marker.show()
@@ -131,15 +130,14 @@ func _toggle_build_mode(on: bool):
 		grid_overlay.hide()
 		_current_structure = null
 
-func _selected_structure(btn: BuildMenuStructureButton):
+func _on_selected_structure(sd: StructureData):
 	if stb:
 		stb.free()
-	if structure_to_build == btn.structure:
-		structure_to_build = null
+	if _selected_structure!=null and _selected_structure.id == sd.id:
+		_selected_structure = null
 		stb = null
 		return
-	structure_to_build= btn.structure
-	stb = structure_to_build.instantiate()
+	stb = sd.scene.instantiate()
 	stb.hologram = true
 	marker.add_child(stb)
 

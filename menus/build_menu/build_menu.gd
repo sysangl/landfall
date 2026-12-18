@@ -37,3 +37,4 @@ func _on_slot_clicked(structure_data:StructureData):
 	for ma in structure_data.material_requirements:
 		m+= "%s %s, " % [ma.resource.name, ma.quantity]
 	label.text = m
+	GlobalInput.b_selected_structure.emit(structure_data)
