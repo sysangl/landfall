@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="StructureData" format=3 uid="uid://cxcnuqxn6e3l8"]
+
+[ext_resource type="Script" uid="uid://4wh0ev1b6hvm" path="res://scripts/resource_amount.gd" id="1_jdqrf"]
+[ext_resource type="Texture2D" uid="uid://c4i334ul8w57j" path="res://assets/textures/icons/placeholder_wall_corner_basic.png" id="1_jmqyw"]
+[ext_resource type="Script" uid="uid://bm8gg2u3h3flc" path="res://data/structures/structure_data.gd" id="2_jbtao"]
+[ext_resource type="Resource" uid="uid://damvl0ydpiblu" path="res://data/resources/items/copper.tres" id="3_oyuja"]
+[ext_resource type="PackedScene" uid="uid://blt8mfmhxdadm" path="res://structures/structural/wall_corner_basic.tscn" id="4_516tg"]
+
+[sub_resource type="Resource" id="Resource_hvr77"]
+script = ExtResource("1_jdqrf")
+resource = ExtResource("3_oyuja")
+quantity = 10
+metadata/_custom_type_script = "uid://4wh0ev1b6hvm"
+
+[resource]
+script = ExtResource("2_jbtao")
+id = &"wall_basic"
+name = "Basic Wall"
+description = "A sturdy wall fortification"
+icon = ExtResource("1_jmqyw")
+type = 6
+scene = ExtResource("4_516tg")
+material_requirements = Array[ExtResource("1_jdqrf")]([SubResource("Resource_hvr77")])
+metadata/_custom_type_script = "uid://bm8gg2u3h3flc"

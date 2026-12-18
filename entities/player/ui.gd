@@ -45,12 +45,6 @@ func _ready() -> void:
 	
 	GlobalInput.connect('close_menu', _close_top_menu)
 
-	#_inventory_update_timer.wait_time = Settings.inventory_update_frequency
-	#_inventory_update_timer.autostart = true
-	#_inventory_update_timer.one_shot = false
-	#_inventory_update_timer.connect('timeout', _update_inventory)
-	#add_child(_inventory_update_timer)
-
 func _process(delta: float) -> void:
 	if GlobalInput.show_cursor:
 		cursor.position = get_window().get_mouse_position()
