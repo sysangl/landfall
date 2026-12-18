@@ -1,6 +1,8 @@
 extends MarginContainer
 class_name InventoryUI
 
+signal slot_clicked(slot_idx:int)
+
 @onready var grid = $ScrollContainer/Inventory
 
 var _inventory: Inventory
@@ -37,11 +39,14 @@ func _on_slot_clicked(slot_idx:int, mouse_button)->void:
 			_handle_right_click(slot_idx)
 			
 func _handle_left_click(slot_idx:int)->void:
+	slot_clicked.emit(slot_idx)
 	pass
 	
 func _handle_right_click(slot_idx:int)->void:
 	pass
 
+func get_slot(slot_idx:int)->InventoryData:
+	return _inventory.slots[slot_idx]
 
 func _on_slot_update(slot_idx)->void:
 	if slot_idx >=0 and slot_idx < _slot_uis.size():

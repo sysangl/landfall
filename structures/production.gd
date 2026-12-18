@@ -27,7 +27,7 @@ var _production_progress = 0.0
 
 var _production_timer:=Timer.new()
 
-func _ready() -> void:
+func _structure_ready() -> void:
 	_solids = solid_requirements.keys()
 	_fluids = fluid_requirements.keys()
 	_resources.append_array(_solids)

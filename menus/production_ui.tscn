@@ -3,12 +3,19 @@
 [ext_resource type="Script" uid="uid://py34kq36fogo" path="res://menus/production_ui.gd" id="1_juoyu"]
 [ext_resource type="Texture2D" uid="uid://d0afk35a5g1o2" path="res://assets/icons/right-long-solid-full.svg" id="2_1b0nh"]
 [ext_resource type="PackedScene" uid="uid://dwi4b4fgpgs60" path="res://menus/inventory/inventory.tscn" id="2_n6tab"]
+[ext_resource type="PackedScene" uid="uid://dgram5o7eipvb" path="res://menus/inventory/inventory_slot.tscn" id="3_v5rau"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7seos"]
 bg_color = Color(0.12941177, 0.12941177, 0.12941177, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_us5t2"]
 bg_color = Color(0.20203942, 0.20203942, 0.20203942, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_klosm"]
+font_size = 20
+outline_size = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_v5rau"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ambiy"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -17,7 +24,7 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 
-[node name="ProductionUI" type="MarginContainer" unique_id=1303456313 node_paths=PackedStringArray("player_inventory")]
+[node name="ProductionUI" type="MarginContainer" unique_id=1303456313 node_paths=PackedStringArray("player_inventory", "transfer_label", "transfer_amount", "transfer_slider", "transfer_slot")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -29,6 +36,10 @@ theme_override_constants/margin_right = 128
 theme_override_constants/margin_bottom = 128
 script = ExtResource("1_juoyu")
 player_inventory = NodePath("HBoxContainer/VBoxContainer2/Inventory")
+transfer_label = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/Label")
+transfer_amount = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/Label2")
+transfer_slider = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/HSlider")
+transfer_slot = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/InventorySlot")
 
 [node name="StructureInterface" type="Panel" parent="." unique_id=1918790046]
 layout_mode = 2
@@ -61,6 +72,47 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
 theme_override_styles/panel = SubResource("StyleBoxFlat_us5t2")
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer" unique_id=837557270]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer" unique_id=278556952]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="InventorySlot" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer" unique_id=878884466 instance=ExtResource("3_v5rau")]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer" unique_id=1591428696]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=616654407]
+layout_mode = 2
+size_flags_vertical = 10
+text = "Copper"
+label_settings = SubResource("LabelSettings_klosm")
+
+[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=2108896024]
+layout_mode = 2
+size_flags_vertical = 0
+text = "100"
+label_settings = SubResource("LabelSettings_v5rau")
+
+[node name="HSlider" type="HSlider" parent="HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=730015958]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
 
 [node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer" unique_id=1691132836]
 layout_mode = 2
