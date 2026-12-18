@@ -95,9 +95,6 @@ collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_p1i68")
 on = false
-solid_requirements = Dictionary[String, float]({
-"coal": 1.0
-})
 health_component = NodePath("HealthComponent")
 hitbox_component = NodePath("HitboxComponent")
 model = NodePath("Mesh")

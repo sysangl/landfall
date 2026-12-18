@@ -4,17 +4,18 @@ class_name Production
 signal produced(resources:Dictionary[String, int])
 
 @export var on := true
-@export var produce_on_tick := false
 
 @export var recipes: Array[RecipeData] = []
+@export var input_inventory:Inventory
+@export var output_inventory:Inventory
 
+var _working:= false
 
 var _production_progress = 0.0
 
 var _production_timer:=Timer.new()
 
 func _structure_ready() -> void:
-	
 	_production_timer.one_shot = true
 	_production_timer.autostart = false
 	_production_timer.connect('timeout', _attempt_production)
@@ -22,10 +23,17 @@ func _structure_ready() -> void:
 	input_event.connect(_on_input_event)
 
 func _attempt_production():
-	if !on:
+	if !on or !_production_timer.is_stopped():
 		return
-
-		
+	_working = true
+	var current_recipe:RecipeData
+	for pr in recipes:
+		for r in pr.item_requirements:
+			if !input_inventory.has_resource(r.resource.id, r.quantity):
+				continue
+	
+	for r in current_recipe.item_requirements: 
+		input_inventory.remove_resource_by_id(r.resource.id, r.quantity)
 	produced.emit()
 	_production_timer.start()
 
