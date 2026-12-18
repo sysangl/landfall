@@ -20,6 +20,8 @@ var _structure: Production
 
 var transfer_max : int = 0
 
+var _player_slot_ui : InventorySlotUI
+
 func _ready() -> void:
 	cancel_button.pressed.connect(_reset_transfer)
 	transfer_button.pressed.connect(_confirm_transfer)
@@ -47,7 +49,7 @@ func _player_slot_clicked(slot_idx:int):
 		_reset_transfer()
 		return
 	transfer_slider.editable = true
-	transfer_slot.setup(0,pslot)
+	transfer_slot.setup(slot_idx,pslot)
 	transfer_max = transfer_slot._slot_data.quantity
 	transfer_label.text = transfer_slot._slot_data.resource.name
 	transfer_amount.text = "%s/%s" % [transfer_max, transfer_max]
@@ -59,7 +61,7 @@ func _update_transfer_value(value):
 	transfer_amount.text = "%s/%s" % [int(value),transfer_max]
 
 func _reset_transfer()->void:
-	transfer_slot.setup(0,null)
+	transfer_slot.setup(-1,null)
 	transfer_max = -1
 	transfer_label.text = "-"
 	transfer_amount.text = "-/-"
@@ -80,4 +82,14 @@ func _confirm_transfer()->void:
 	if idx < 0:
 		return
 	var input_slot = _input_slots[idx]
-	input_slot.setup(idx, transfer_slot._slot_data.duplicate())
+	transfer_slot._slot_data.quantity -= int(transfer_slider.value)
+	transfer_slot.update()
+	player_inventory._slot_uis[transfer_slot.slot_index].update()
+	var transfered_slot_data: InventoryData = transfer_slot._slot_data.duplicate()
+	transfered_slot_data.quantity = int(transfer_slider.value)
+	input_slot.setup(idx, transfered_slot_data)
+	transfer_max = transfer_slot._slot_data.quantity
+	transfer_label.text = transfer_slot._slot_data.resource.name
+	transfer_amount.text = "%s/%s" % [transfer_max, transfer_max]
+	transfer_slider.max_value = transfer_max
+	transfer_slider.value = transfer_max
