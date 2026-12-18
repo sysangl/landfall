@@ -34,11 +34,13 @@ func _on_hit(attack:Attack):
 
 func _on_destroyed(attack:Attack):
 	AudioManager.play_sfx(_rock_break_sfx.pick_random())
+	$Model.hide()
+	$Particles.emitting = true
+	$CollisionShape3D.free()
+	hitbox.monitoring = false
 	if gained_on == GainEvents.DESTROY and attack.origin and attack.origin is Player:
 			for resource in resources:
 				Global.player_node.inventory.add_resource(resource.resource, resource.quantity)
-	$Model.hide()
-	$Particles.emitting = true
 	await get_tree().create_timer(2).timeout
-	self.queue_free()
+	self.free()
 	
