@@ -24,9 +24,12 @@ B - Toggle between Build and Normal mode<br>
 WASD - Move player relative to camera<br>
 Middle click drag - Rotate camera<br>
 ESC - Pause menu<br>
+` (grave/backtick) - Game console
 
 ### Normal Mode
-Click - Interact/Shoot
+Click - Interact/Shoot<br>
+Q - Scanner Pulse<br>
+TAB - Toggle inventory<br>
 
 ### Build Mode
 Click - Select structure/Build structure
@@ -43,5 +46,20 @@ Click - Select structure/Build structure
 2. Select a structure from the bottom left corner
 3. Make sure you have enough materials to build the structure. Required materials can be found above the build menu.
 4. Click where you want to build the structure
+5. Keep the build mode open until you hear a faint 'thump', This means buildng is finished (should take no more than 10 seconds for the big structures, walls should take 1 second)
+
+If you exit building mode, the structure stops building, to resume, enter Build mode and click the partially built structure (make sure no structure is selected)
+
+## Production
+1. In Normal mode, click on a fully built Production Structure (such as the Coal Burner)
+2. This opens up a screen, click the resources in your inventory (left side)
+3. Selecting a resource puts it into a transfer panel on the bottom, adjust how much you want to input.
+4. If the resource can be transferred, the button the 'Transfer' button should be available. Press it.
 
 
+## Game console
+You can use this console to give yourself items. <br>
+Enter `give <resource_id> <amount>` <br>
+The resource ids should autocomplete. <br>
+Press enter to enter the command. <br>
+CLose the console by pressing ` again. <br>
