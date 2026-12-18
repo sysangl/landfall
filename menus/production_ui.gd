@@ -51,10 +51,9 @@ func _player_slot_clicked(slot_idx:int):
 	transfer_max = transfer_slot._slot_data.quantity
 	transfer_label.text = transfer_slot._slot_data.resource.name
 	transfer_amount.text = "%s/%s" % [transfer_max, transfer_max]
-	transfer_slider.value = transfer_max
 	transfer_slider.max_value = transfer_max
-	
-	transfer_button.disabled = RecipeRegistry.filter_recipes_by_input(_structure.recipes, [transfer_slot._slot_data.resource.id]).size()<=0
+	transfer_slider.value = transfer_max
+	transfer_button.disabled = !RecipeRegistry.any_recipe_contain_all_inputs(_structure.recipes, [transfer_slot._slot_data.resource.id])
 	
 func _update_transfer_value(value):
 	transfer_amount.text = "%s/%s" % [int(value),transfer_max]

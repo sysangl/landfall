@@ -40,14 +40,15 @@ func list_recipes()->Array[RecipeData]:
 	return result
 
 func filter_recipes_by_input(recipes:Array[RecipeData], resources:Array[StringName])->Array[RecipeData]:
-	return recipes.filter(func(recipe): recipe_contains_all_inputs(recipe, resources))
-	
+	return recipes.filter(recipe_contains_all_inputs.bind(resources))
+
+func any_recipe_contain_all_inputs(recipes:Array[RecipeData], resources:Array[StringName])->bool:
+	return recipes.any(recipe_contains_all_inputs.bind(resources))
 
 func recipe_contains_all_inputs(recipe:RecipeData, resources:Array[StringName])->bool:
 	var recipe_inputs = []
 	for ra in recipe.item_input:
 		recipe_inputs.append(ra.resource.id)
-	print(recipe_inputs, resources)
 	for r in resources:
 		if r not in recipe_inputs:
 			return false

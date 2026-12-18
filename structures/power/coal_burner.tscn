@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bxmmxplq5y01s" path="res://structures/production.gd" id="1_p1i68"]
 [ext_resource type="Shader" uid="uid://c2p10b8n5u8pu" path="res://assets/shaders/build.gdshader" id="2_r04bm"]
+[ext_resource type="Script" uid="uid://dyh0wxq3g48y0" path="res://data/recipes/production_recipe.gd" id="2_va0ja"]
+[ext_resource type="Resource" uid="uid://dv7neqojxps22" path="res://data/recipes/coal_only_to_power.tres" id="3_p1i68"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="3_vm5e0"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="4_va0ja"]
 [ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="5_p1i68"]
@@ -95,6 +97,7 @@ collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_p1i68")
 on = false
+recipes = Array[ExtResource("2_va0ja")]([ExtResource("3_p1i68")])
 health_component = NodePath("HealthComponent")
 hitbox_component = NodePath("HitboxComponent")
 model = NodePath("Mesh")
