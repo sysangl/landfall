@@ -27,10 +27,11 @@ func _ready() -> void:
 func setup(structure:Production):
 	player_inventory.setup(Global.player_node.inventory)
 	_reset_transfer()
-	for sr in structure.solid_requirements.size():
-		var sui:InventorySlotUI = inventory_slot_ui_scene.instantiate()
-		inputs.add_child(sui)
-		sui.update()
+	for pr in structure.recipes:
+		for r in pr.item_requirements:			
+			var sui:InventorySlotUI = inventory_slot_ui_scene.instantiate()
+			inputs.add_child(sui)
+			sui.update()
 	
 func _player_slot_clicked(slot_idx:int):
 	transfer_slider.editable = true
