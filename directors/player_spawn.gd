@@ -5,8 +5,11 @@ class_name PlayerSpawnDirector
 var ignore_spawn_checks: bool =true
 var starter_base = load("res://structures/nexus/nexus_starter.tscn")
 
+var _spawn_coordinates: Vector3
+
 func _ready() -> void:
 	priority = 8
+	Global.directors_loaded.connect(spawn_player)
 
 func run():
 	print('Finding spawn coordinates')
@@ -28,21 +31,20 @@ func run():
 		await get_tree().create_timer(0.5).timeout
 	
 	
-	print('Spawning player at ', spawn_coordinates)
+
 	
 	var spawn_chunk = Global.global_to_chunk_coord(spawn_coordinates)
-	
 	Global.chunk_director.render_chunks(spawn_chunk)
+	_spawn_coordinates = spawn_coordinates
 	
-	print('Player spawn chunk ', spawn_chunk)
-	
+func spawn_player():	
 	var sb = starter_base.instantiate()
 	Global.world_root.add_child(sb)
-	sb.global_position= spawn_coordinates
+	sb.global_position= _spawn_coordinates
 	
 	var player = load("res://entities/player/player.tscn").instantiate()
 	Global.world_root.add_child(player)
 	var p_spawn_x = randi_range(4,6)*[-1,1].pick_random()
 	var p_spawn_z = randi_range(4,6)*[-1,1].pick_random()
 	var p_spawn_y = Global.world_director.get_height_at_coordinate(p_spawn_x, p_spawn_z) + 10
-	player.global_position = spawn_coordinates + Vector3(p_spawn_x, p_spawn_y ,p_spawn_z)
+	player.global_position = _spawn_coordinates + Vector3(p_spawn_x, p_spawn_y ,p_spawn_z)

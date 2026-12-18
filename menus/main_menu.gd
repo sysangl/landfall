@@ -15,7 +15,7 @@ func _ready() -> void:
 	
 func _enter_singleplayer():
 	Global.is_in_game = true
-	get_tree().change_scene_to_file("res://scenes/worlds/base_world/base_world.tscn")
+	get_tree().change_scene_to_file("res://scenes/game.tscn")
 
 func _open_settings():
 	get_tree().current_scene.add_child(_settings_scene.instantiate())
