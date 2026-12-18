@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StructureData" format=3 uid="uid://mp72prnhx7l2"]
 
 [ext_resource type="Script" uid="uid://4wh0ev1b6hvm" path="res://scripts/resource_amount.gd" id="1_lr0qs"]
+[ext_resource type="Texture2D" uid="uid://dximfwrqr7scr" path="res://assets/textures/icons/placeholder_coal_burner.png" id="1_wojiw"]
 [ext_resource type="Script" uid="uid://bm8gg2u3h3flc" path="res://data/structures/structure_data.gd" id="2_qrj6v"]
 [ext_resource type="PackedScene" uid="uid://c3d28dip2qqut" path="res://structures/power/coal_burner.tscn" id="2_wojiw"]
 
@@ -9,6 +10,7 @@ script = ExtResource("2_qrj6v")
 id = &"coal_burner"
 name = "Coal Burner"
 description = "Burns coal to produce a moderate amount of power."
+icon = ExtResource("1_wojiw")
 type = 4
 scene = ExtResource("2_wojiw")
 metadata/_custom_type_script = "uid://bm8gg2u3h3flc"

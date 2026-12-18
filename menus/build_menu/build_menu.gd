@@ -2,6 +2,8 @@ extends VBoxContainer
 
 @onready var tc: TabContainer = $TabContainer
 
+var _structure_slot = preload("res://menus/build_menu/structure_slot.tscn")
+
 var _tabs:Dictionary[StructureData.StructureType, ScrollContainer]
 
 func _ready() -> void:
@@ -10,10 +12,12 @@ func _ready() -> void:
 func _build_build_menu()->void:
 	var structure_datas = StructureRegistry.list_structures()
 	for sd in structure_datas:
-		var tab = _tabs.get(sd.type, null)
+		var tab:ScrollContainer = _tabs.get(sd.type, null)
 		if not tab:
 			tab =_generate_tab(sd.type)
-		
+		var slot:StructureSlotUI = _structure_slot.instantiate()
+		tab.add_child(slot)
+		slot.setup(sd)
 
 func _generate_tab(type:StructureData.StructureType)->ScrollContainer:
 	var sc := ScrollContainer.new()

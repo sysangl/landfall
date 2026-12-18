@@ -3,15 +3,13 @@ class_name StructureSlotUI
 
 signal slot_clicked(structure_data:StructureData)
 
-@onready var name_label = $Name
-@onready var icon = $TextureRect
+@onready var name_label:Label = $Name
+@onready var icon:TextureRect = $TextureRect
 
-var slot_index:int=-1
 var _structure_data : StructureData
 
-func setup(slot_idx:int, slot_data:StructureData) -> void:
+func setup(slot_data:StructureData) -> void:
 	_structure_data = slot_data
-	slot_index = slot_idx
 	update()
 	
 	
@@ -20,9 +18,9 @@ func update():
 		icon.texture = null
 		name_label.hide()
 	else:
-		icon.texture = _structure_data.resource.icon
+		icon.texture = _structure_data.icon
 		name_label.show()
-		name_label.text = _structure_data.resource.name
+		name_label.text = _structure_data.name
 
 
 func _gui_input(event: InputEvent) -> void:
