@@ -29,6 +29,7 @@ RecipeRegistry="*uid://fx45vmhtedv5"
 AudioManager="*uid://die6cn7o1wp4d"
 SaveLoad="*uid://cwne1llr8678o"
 GlobalInput="*uid://cqiq8118jja2c"
+DeveloperConsole="*uid://dnkfwfrchaoxh"
 
 [display]
 
