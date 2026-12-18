@@ -10,13 +10,14 @@ func _ready() -> void:
 
 
 
-	Console.add_command('give', _give_player_item, ['resource_id', 'amount'], 2)
+	LimboConsole.register_command( _give_player_item, "give", "Give the player a resource")
 	var resource_list := ResourceRegistry.list_resources()
-	var resource_ids = []
-	for resource in resource_list:
-		resource_ids.append(str(resource.id))
-	Console.add_command_autocomplete_list('give', resource_ids, 1)
-
+	#var resource_ids = []
+	#for resource in resource_list:
+		#resource_ids.append(str(resource.id))
+	LimboConsole.add_argument_autocomplete_source("give", 0,
+		func(): return resource_list.map(func(resource):return resource.id)
+	)
 
 func _give_player_item(resource_id:String, amount:int):
 	if Global.player_node:
@@ -24,11 +25,11 @@ func _give_player_item(resource_id:String, amount:int):
 		if r:
 			var left = Global.player_node.inventory.add_resource(r, int(amount))
 			if left>0:
-				Console.print_line("[give] Player [%s %s]. Failed to give %s" % [r.name, amount, left])
+				LimboConsole.print_line("[give] Player [%s %s]. Failed to give %s" % [r.name, amount, left])
 			else:
-				Console.print_line("[give] Player [%s %s]." % [r.name, amount])
+				LimboConsole.print_line("[give] Player [%s %s]." % [r.name, amount])
 			
 		else:
-			Console.print_error('[give] %s does not exist'%resource_id)
+			LimboConsole.error('[give] %s does not exist'%resource_id)
 	else:
-		Console.print_error('[give] not in game, cannot give')
+		LimboConsole.error('[give] not in game, cannot give')
