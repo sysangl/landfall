@@ -17,13 +17,6 @@ outline_size = 2
 
 [sub_resource type="LabelSettings" id="LabelSettings_v5rau"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ambiy"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-
 [node name="ProductionUI" type="MarginContainer" unique_id=1303456313 node_paths=PackedStringArray("player_inventory", "transfer_label", "transfer_amount", "transfer_slider", "transfer_slot", "cancel_button", "transfer_button", "inputs", "outputs")]
 anchors_preset = 15
 anchor_right = 1.0
@@ -154,7 +147,9 @@ layout_mode = 2
 
 [node name="Inputs" type="VBoxContainer" parent="HBoxContainer/MarginContainer2/HBoxContainer" unique_id=1841675318]
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/separation = 32
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer/MarginContainer2/HBoxContainer" unique_id=970838702]
 custom_minimum_size = Vector2(100, 0)
@@ -165,14 +160,9 @@ stretch_mode = 5
 
 [node name="Outputs" type="VBoxContainer" parent="HBoxContainer/MarginContainer2/HBoxContainer" unique_id=1145220909]
 layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Panel" type="Panel" parent="HBoxContainer/MarginContainer2/HBoxContainer/Outputs" unique_id=1579569583]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
-theme_override_styles/panel = SubResource("StyleBoxFlat_ambiy")
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/separation = 32
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1593701531]
 layout_mode = 2
