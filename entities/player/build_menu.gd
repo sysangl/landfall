@@ -1,8 +1,27 @@
 extends VBoxContainer
 
-func _ready() -> void:
-	pass
+@onready var tc: TabContainer = $TabContainer
 
+var _tabs:Dictionary[StructureData.StructureType, ScrollContainer]
+
+func _ready() -> void:
+	_build_build_menu()
 
 func _build_build_menu()->void:
-	pass
+	var structure_datas = StructureRegistry.list_structures()
+	for sd in structure_datas:
+		var tab = _tabs.get(sd.type, null)
+		if not tab:
+			tab =_generate_tab(sd.type)
+		
+
+func _generate_tab(type:StructureData.StructureType)->ScrollContainer:
+	var sc := ScrollContainer.new()
+	var gc := GridContainer.new()
+	gc.columns = 6
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	sc.add_child(gc)
+	tc.add_child(sc)
+	tc.set_tab_title(tc.get_tab_count()-1, StructureData.StructureType.keys()[type].capitalize())
+	_tabs[type] = sc
+	return sc

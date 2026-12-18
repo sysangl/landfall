@@ -3,7 +3,7 @@ extends Node
 var _resources: Dictionary
 
 func _ready() -> void:
-	print('Registering Resources')
+	print('Registering Resources --------------------------------------')
 	_load_resources("res://data/resources/")
 	
 func _load_resources(path:String):

@@ -3,7 +3,7 @@ extends Node
 var _structures: Dictionary
 
 func _ready() -> void:
-	print('Registering Structures')
+	print('Registering Structures -------------------------------------')
 	_load_structures("res://data/structures/")
 	
 func _load_structures(path:String):
@@ -33,3 +33,8 @@ func _load_structures(path:String):
 func get_structure(id:StringName)->StructureData:
 	return _structures.get(id, null)
 	
+func list_structures()->Array[StructureData]:
+	var result:Array[StructureData] = []
+	for sd in _structures.values():
+		result.append(sd)
+	return result
