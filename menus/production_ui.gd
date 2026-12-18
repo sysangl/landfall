@@ -73,7 +73,7 @@ func _reset_transfer()->void:
 func get_free_input_slot_idx()->int:
 	for i in _input_slots.size():
 		var slot = _input_slots[i]
-		if slot._slot_data == null:
+		if slot._slot_data == null and slot._slot_data.resource.id != transfer_slot._slot_data.resource.id:
 			return i
 	return -1
 
