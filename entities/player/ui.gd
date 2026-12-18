@@ -87,11 +87,10 @@ func _update_objectives(title:String, desc: String):
 
 func _toggle_pause_menu():
 	if pause_menu.is_visible_in_tree():
-		Input.mouse_mode = Global.previous_mouse_mode
+		Global.update_view_mode(Global.previous_view_mode)
 		pause_menu.hide()
 	else:
 		Global.update_view_mode(Global.ViewModes.GUI)
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		pause_menu.show()
 
 func _exit_to_main_menu():
