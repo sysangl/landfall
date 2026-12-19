@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dei8dutw55txy"]
 
-[ext_resource type="Script" uid="uid://kvjnvidvtyh3" path="res://structures/structure.gd" id="1_fo7cg"]
-[ext_resource type="Shader" uid="uid://c2p10b8n5u8pu" path="res://assets/shaders/build.gdshader" id="2_gexll"]
+[ext_resource type="Script" uid="uid://d3m35qryxekdk" path="res://structures/utility/radar_basic.gd" id="1_fo7cg"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="3_m8q6k"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="4_u8trp"]
 [ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="5_gkbyb"]
@@ -11,96 +10,23 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(1, 1, 0.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_j8hhg"]
-resource_local_to_scene = true
-size = Vector3(0.8, 0.5, 0.8)
+[sub_resource type="FogMaterial" id="FogMaterial_fo7cg"]
+density = -4.0
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_04klc"]
-noise_type = 3
-frequency = 0.035
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0utuf"]
-noise = SubResource("FastNoiseLite_04klc")
-
-[sub_resource type="Gradient" id="Gradient_j8hhg"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0.27688554, 0.105624475, 4.813075e-08, 0.87058824)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_iof8j"]
-gradient = SubResource("Gradient_j8hhg")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dgndt"]
-resource_local_to_scene = true
-render_priority = 1
-shader = ExtResource("2_gexll")
-shader_parameter/albedo = Color(0, 0, 0, 1)
-shader_parameter/texture_albedo = SubResource("GradientTexture1D_iof8j")
-shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_0utuf")
-shader_parameter/dissolve_value = 0.0
-shader_parameter/dissolve_size = 0.06999999843536
-shader_parameter/dissolve_colour = Color(0, 0, 0, 0)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_ryxht"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cbtgo"]
-noise = SubResource("FastNoiseLite_ryxht")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gghip"]
-resource_local_to_scene = true
-render_priority = 0
-next_pass = SubResource("ShaderMaterial_dgndt")
-shader = ExtResource("2_gexll")
-shader_parameter/albedo = Color(0, 0, 0, 1)
-shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_cbtgo")
-shader_parameter/dissolve_value = 1.0
-shader_parameter/dissolve_size = 0.0499999988824
-shader_parameter/dissolve_colour = Color(0, 0.7052353, 0.7507937, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fo7cg"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_klosm"]
+material = SubResource("StandardMaterial3D_fo7cg")
 top_radius = 0.1
 bottom_radius = 0.1
 height = 1.0
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_fo7cg"]
-noise_type = 3
-frequency = 0.035
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hhxoa"]
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gexll"]
-noise = SubResource("FastNoiseLite_fo7cg")
-
-[sub_resource type="Gradient" id="Gradient_m8q6k"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0.27688554, 0.105624475, 4.813075e-08, 0.87058824)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_u8trp"]
-gradient = SubResource("Gradient_m8q6k")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gkbyb"]
+[sub_resource type="BoxMesh" id="BoxMesh_j8hhg"]
 resource_local_to_scene = true
-render_priority = 1
-shader = ExtResource("2_gexll")
-shader_parameter/albedo = Color(0, 0, 0, 1)
-shader_parameter/texture_albedo = SubResource("GradientTexture1D_u8trp")
-shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_gexll")
-shader_parameter/dissolve_value = 0.0
-shader_parameter/dissolve_size = 0.06999999843536
-shader_parameter/dissolve_colour = Color(0, 0, 0, 0)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_qx71i"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kf4iv"]
-noise = SubResource("FastNoiseLite_qx71i")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5p0w0"]
-resource_local_to_scene = true
-render_priority = 0
-next_pass = SubResource("ShaderMaterial_gkbyb")
-shader = ExtResource("2_gexll")
-shader_parameter/albedo = Color(0, 0, 0, 1)
-shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_kf4iv")
-shader_parameter/dissolve_value = 1.0
-shader_parameter/dissolve_size = 0.0499999988824
-shader_parameter/dissolve_colour = Color(0, 0.7052353, 0.7507937, 1)
+material = SubResource("StandardMaterial3D_hhxoa")
+size = Vector3(0.8, 0.5, 0.8)
 
 [node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("health_component", "hitbox_component", "meshes", "fog_clear")]
 collision_layer = 8
@@ -109,7 +35,7 @@ script = ExtResource("1_fo7cg")
 health_component = NodePath("HealthComponent")
 hitbox_component = NodePath("HitboxComponent")
 meshes = NodePath("Meshes")
-fog_clear = NodePath("FogVolume")
+fog_clear = NodePath("HalfFog")
 metadata/_custom_type_script = "uid://kvjnvidvtyh3"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783593334]
@@ -132,19 +58,22 @@ metadata/_custom_type_script = "uid://b7pv018jrri6x"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_klosm")
 
-[node name="FogVolume" type="FogVolume" parent="." unique_id=1339928360]
-size = Vector3(10, 40, 10)
+[node name="HalfFog" type="FogVolume" parent="." unique_id=1621172435]
+size = Vector3(75, 40, 75)
+shape = 2
+material = SubResource("FogMaterial_fo7cg")
+
+[node name="NoFog" type="FogVolume" parent="." unique_id=1830271404]
+size = Vector3(0, 40, 0)
 shape = 2
 material = ExtResource("5_gkbyb")
 
 [node name="Meshes" type="Node3D" parent="." unique_id=304643138]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Meshes" unique_id=1420073514]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
-mesh = SubResource("BoxMesh_j8hhg")
-surface_material_override/0 = SubResource("ShaderMaterial_gghip")
-
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Meshes" unique_id=1414533831]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.635, 0)
 mesh = SubResource("CylinderMesh_klosm")
-surface_material_override/0 = SubResource("ShaderMaterial_5p0w0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Meshes" unique_id=1420073514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("BoxMesh_j8hhg")

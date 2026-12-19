@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://blvfox2qskj2w"]
+
+[ext_resource type="Shader" uid="uid://c2p10b8n5u8pu" path="res://assets/shaders/build.gdshader" id="1_l3xmg"]
+[ext_resource type="Texture2D" uid="uid://ci0f0q5xqbopd" path="res://assets/materials/structure_build.tres" id="2_pptl3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_l3xmg")
+shader_parameter/albedo = Color(0, 0, 0, 1)
+shader_parameter/dissolve_texture = ExtResource("2_pptl3")
+shader_parameter/dissolve_value = 0.0
+shader_parameter/dissolve_size = 0.07999999821184
+shader_parameter/dissolve_colour = Color(0, 1, 1, 1)

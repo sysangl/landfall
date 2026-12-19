@@ -27,7 +27,7 @@ func _structure_ready() -> void:
 	_production_timer.autostart = false
 	_production_timer.connect('timeout', _attempt_production)
 	add_child(_production_timer)
-	input_event.connect(_on_input_event)
+
 
 func _attempt_production():
 	if !on or !_production_timer.is_stopped():
