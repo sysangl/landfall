@@ -11,6 +11,9 @@ func _structure_ready():
 	
 
 func _on_body_entered(structure: Structure):
-	structure.power = ceili(current_power/power_area.get_overlapping_bodies().size())
+	update_power_distribution()
 	
-	
+func update_power_distribution():
+	var power_structures = power_area.get_overlapping_areas().filter(func(s): return s.has_method('update_power'))
+	for structure in power_structures:
+		structure.update_power(ceili(current_power/power_structures.size()))

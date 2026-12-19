@@ -9,7 +9,7 @@ signal finished_building
 
 @export var meshes: Node3D
 @export var fog_clear: Node3D
-@export var free: Node3D
+@export var holo_free: Node3D
 @export var prebuilt:=false
 
 var power_recieved : float = 0.0
@@ -34,7 +34,7 @@ func _ready() -> void:
 		if fog_clear:
 			fog_clear.free()
 		if free:
-			free.queue_free()
+			holo_free.queue_free()
 	else:
 		if !prebuilt:
 			set_all_mesh_som(0,preload("res://assets/materials/structure_build.tres").duplicate(true))

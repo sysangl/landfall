@@ -8,7 +8,7 @@ var power_requirements:int=40
 var on:= false
 
 func _structure_ready() -> void:
-	pass # Replace with function body.
+	pass
 
 func update_power(power:int):
 	power_recieved = power
@@ -33,4 +33,5 @@ func _process(delta: float) -> void:
 		$Meshes/Radar.rotation.y += delta*2
 
 func _structure_left_clicked():
+	pass
 	#toggle_radar()
