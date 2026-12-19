@@ -167,6 +167,9 @@ limbo_console_search_history={
 3d_physics/layer_4="Structures"
 3d_physics/layer_5="Environment"
 3d_physics/layer_6="Resources"
+3d_physics/layer_9="Player Structure"
+3d_physics/layer_10="Ally Structure"
+3d_physics/layer_11="Enemy Structure"
 3d_physics/layer_13="Scannable"
 
 [physics]

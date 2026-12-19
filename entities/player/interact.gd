@@ -81,13 +81,12 @@ func _process(delta: float) -> void:
 
 func _interact_left_click():
 	return
-	var _collider = Global.get_selected_collider()
-	if _collider is Production:
-		GlobalInput._open_production_ui(_collider)
 	
 func _interact_hold_left_click():
-	var _collider = Global.get_selected_collider()
-	if _collider is not Production:
+	var _collider:Node3D = Global.get_selected_collider()
+	if !_collider:
+		attack.emit()
+	elif !_collider.is_in_group("player_structures"):
 		attack.emit()
 
 func _build_left_click():
@@ -107,6 +106,7 @@ func _build_left_click():
 			can_build = false
 		if can_build:
 			Global.world_root.add_child(structure)
+			structure.add_to_group("player_structures")
 			structure.global_transform = marker.global_transform
 			for ra in _selected_structure.material_requirements:
 				Global.player_node.inventory.remove_resource_by_id(ra.resource.id, ra.quantity)

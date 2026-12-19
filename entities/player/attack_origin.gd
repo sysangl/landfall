@@ -30,8 +30,9 @@ func _attack():
 		for i in range(burst):
 			if audio_stream:
 				AudioManager.play_sfx(audio_stream)
-			var b = bullet.instantiate()
+			var b:Area3D = bullet.instantiate()
 			b.origin = Global.player_node
+			b.set_collision_mask_value(10, true)
 			Global.world_root.add_child(b)
 			b.transform = global_transform
 			cooldown_timer.start()
