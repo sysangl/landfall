@@ -17,6 +17,10 @@ func toggle_radar():
 		tween.tween_property($NoFog,"size",Vector3(radar_radius*2, 40, radar_radius*2),4)
 	
 	on = !on
-	
+
+func _process(delta: float) -> void:
+	if on:
+		$Meshes/Radar.rotation.y += delta*2
+
 func _structure_left_clicked():
 	toggle_radar()
