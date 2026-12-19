@@ -16,6 +16,8 @@
 
 [sub_resource type="Resource" id="Resource_j8hhg"]
 script = ExtResource("15_gx6sm")
+max_slots = 6
+max_stack_size = 40
 metadata/_custom_type_script = "uid://gsd05ieo8dme"
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bectd"]
