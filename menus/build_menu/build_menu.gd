@@ -17,7 +17,7 @@ func _build_build_menu()->void:
 		if not tab:
 			tab =_generate_tab(sd.type)
 		var slot:StructureSlotUI = _structure_slot.instantiate()
-		tab.add_child(slot)
+		tab.get_child(0).add_child(slot)
 		slot.setup(sd)
 		slot.slot_clicked.connect(_on_slot_clicked)
 
