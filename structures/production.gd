@@ -35,10 +35,15 @@ func _attempt_production():
 	_working = true
 	var current_recipe:RecipeData
 	for pr in recipes:
+		var enough = true
 		for r in pr.item_requirements:
 			if !input_inventory.has_resource(r.resource.id, r.quantity):
-				continue
-	
+				enough = false
+				break
+		if enough:
+			current_recipe = pr
+			break
+			
 	for r in current_recipe.item_requirements: 
 		input_inventory.remove_resource_by_id(r.resource.id, r.quantity)
 	produced.emit()
