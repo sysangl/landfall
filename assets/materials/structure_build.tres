@@ -2,19 +2,19 @@
 
 [ext_resource type="Shader" uid="uid://c2p10b8n5u8pu" path="res://assets/shaders/build.gdshader" id="1_dufpj"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_m8q6k"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dufpj"]
 noise_type = 2
 fractal_type = 0
 cellular_return_type = 0
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gexll"]
-noise = SubResource("FastNoiseLite_m8q6k")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2xxva"]
+noise = SubResource("FastNoiseLite_dufpj")
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_dufpj")
 shader_parameter/albedo = Color(0, 0, 0, 1)
-shader_parameter/texture_albedo = SubResource("NoiseTexture2D_gexll")
+shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_2xxva")
 shader_parameter/dissolve_value = 0.0
 shader_parameter/dissolve_size = 0.07999999821184
 shader_parameter/dissolve_colour = Color(0, 1, 1, 1)

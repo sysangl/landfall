@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://c3d28dip2qqut"]
 
 [ext_resource type="Script" uid="uid://bxmmxplq5y01s" path="res://structures/production.gd" id="1_p1i68"]
-[ext_resource type="Shader" uid="uid://c2p10b8n5u8pu" path="res://assets/shaders/build.gdshader" id="2_r04bm"]
 [ext_resource type="Script" uid="uid://dyh0wxq3g48y0" path="res://data/recipes/production_recipe.gd" id="2_va0ja"]
 [ext_resource type="Resource" uid="uid://dv7neqojxps22" path="res://data/recipes/coal_only_to_power.tres" id="3_p1i68"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="3_vm5e0"]
@@ -50,47 +49,6 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_5iv4c")
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_xiqum"]
-noise_type = 3
-frequency = 0.035
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_r04bm"]
-noise = SubResource("FastNoiseLite_xiqum")
-
-[sub_resource type="Gradient" id="Gradient_vm5e0"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0.27688554, 0.105624475, 4.813075e-08, 0.87058824)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_va0ja"]
-gradient = SubResource("Gradient_vm5e0")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_p1i68"]
-resource_local_to_scene = true
-render_priority = 1
-shader = ExtResource("2_r04bm")
-shader_parameter/albedo = Color(0, 0, 0, 1)
-shader_parameter/texture_albedo = SubResource("GradientTexture1D_va0ja")
-shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_r04bm")
-shader_parameter/dissolve_value = 0.0
-shader_parameter/dissolve_size = 0.06999999843536
-shader_parameter/dissolve_colour = Color(0, 0, 0, 0)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_v6i0c"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8nw41"]
-noise = SubResource("FastNoiseLite_v6i0c")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3e3f2"]
-resource_local_to_scene = true
-render_priority = 0
-next_pass = SubResource("ShaderMaterial_p1i68")
-shader = ExtResource("2_r04bm")
-shader_parameter/albedo = Color(0, 0, 0, 1)
-shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_8nw41")
-shader_parameter/dissolve_value = 1.0
-shader_parameter/dissolve_size = 0.0499999988824
-shader_parameter/dissolve_colour = Color(0, 0.7052353, 0.7507937, 1)
 
 [node name="CoalBurner" type="StaticBody3D" unique_id=122692038 node_paths=PackedStringArray("health_component", "hitbox_component", "meshes", "fog_clear")]
 collision_layer = 8
@@ -147,4 +105,3 @@ mesh = SubResource("QuadMesh_klosm")
 [node name="Mesh" type="MeshInstance3D" parent="Node3D" unique_id=1706310063]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, -0.5, 1, -0.5)
 mesh = SubResource("ArrayMesh_6dqp7")
-surface_material_override/0 = SubResource("ShaderMaterial_3e3f2")
