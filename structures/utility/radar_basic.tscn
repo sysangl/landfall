@@ -11,7 +11,7 @@
 size = Vector3(1, 1, 0.5)
 
 [sub_resource type="FogMaterial" id="FogMaterial_fo7cg"]
-density = -0.325
+density = -0.855
 albedo = Color(0, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fo7cg"]

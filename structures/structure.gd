@@ -32,7 +32,7 @@ func _ready() -> void:
 			fog_clear.free()
 	else:
 		if !prebuilt:
-			set_all_mesh_som(0,preload("res://assets/materials/structure_build.tres"))
+			set_all_mesh_som(0,preload("res://assets/materials/structure_build.tres").duplicate(true))
 			set_all_som_sp(0,'dissolve_value',0.0)
 		add_to_group('savable_structures')
 		health_component.connect('damaged', _damaged)
@@ -86,7 +86,7 @@ func build(delta:float)->bool:
 	if _current_build_time >= build_time:
 		AudioManager.play_sfx(preload("res://assets/audio/structure_finished_build.wav"))
 		set_all_mesh_som(0,null)
-		set_all_mnp(preload("res://assets/materials/structure_break.tres"))
+		set_all_mnp(preload("res://assets/materials/structure_break.tres").duplicate(true))
 		_built = true
 		print('finished building %s' % name)
 		return true
