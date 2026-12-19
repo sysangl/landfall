@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://58ih2rfcvwmk"]
+
+[ext_resource type="Script" uid="uid://kvjnvidvtyh3" path="res://structures/structure.gd" id="1_k66ou"]
+[ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_ucjpw"]
+[ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_wmuvj"]
+[ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="4_7rwed"]
+[ext_resource type="Shader" uid="uid://dt2bakwuidtq" path="res://assets/shaders/power_area_outline.gdshader" id="5_ucjpw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+size = Vector3(1, 1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fo7cg"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_klosm"]
+material = SubResource("StandardMaterial3D_fo7cg")
+top_radius = 0.1
+bottom_radius = 0.15
+height = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hhxoa"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_j8hhg"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_hhxoa")
+size = Vector3(0.8, 0.5, 0.8)
+
+[sub_resource type="PrismMesh" id="PrismMesh_klosm"]
+size = Vector3(1, 0.866, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ambiy"]
+size = Vector3(11, 20, 11)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k66ou"]
+render_priority = 0
+shader = ExtResource("5_ucjpw")
+shader_parameter/colour = Color(1, 0.6290876, 0.23798072, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_klosm"]
+material = SubResource("ShaderMaterial_k66ou")
+size = Vector3(11, 1, 11)
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_k66ou")
+metadata/_custom_type_script = "uid://kvjnvidvtyh3"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783593334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_jr7do")
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=1968942312]
+script = ExtResource("2_ucjpw")
+max_health = 30.0
+metadata/_custom_type_script = "uid://c17h6qqplocbk"
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=2023127036 node_paths=PackedStringArray("health_component")]
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("3_wmuvj")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://b7pv018jrri6x"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=66195586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_klosm")
+
+[node name="NoFog" type="FogVolume" parent="." unique_id=1830271404]
+size = Vector3(4, 40, 4)
+shape = 2
+material = ExtResource("4_7rwed")
+
+[node name="Meshes" type="Node3D" parent="." unique_id=304643138]
+
+[node name="Pole" type="MeshInstance3D" parent="Meshes" unique_id=1414533831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.635, 0)
+mesh = SubResource("CylinderMesh_klosm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Meshes" unique_id=1420073514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("BoxMesh_j8hhg")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Meshes" unique_id=342953672]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.5145724, -0.10811156)
+mesh = SubResource("PrismMesh_klosm")
+
+[node name="PowerArea" type="Area3D" parent="." unique_id=112987127]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PowerArea" unique_id=884487683]
+shape = SubResource("BoxShape3D_ambiy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=229565476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_klosm")

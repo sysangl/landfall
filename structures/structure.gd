@@ -11,6 +11,8 @@ signal finished_building
 @export var fog_clear: Node3D
 @export var prebuilt:=false
 
+var power_recieved : float = 0.0
+
 var hologram:=false
 var _built = false
 
