@@ -3,8 +3,7 @@
 An RTS where you land on an alien (?) planet. Build your factory and shore up defences, as the planet's inhabitants dont seem too keen on sharing...
 
 ![alt text](repo_assets/main_menu.png)
-![alt text](repo_assets/hello.png)
-![alt text](repo_assets/objective.png)
+
 
 I made this game mostly to experiment with world generation and game systems.
 
@@ -18,6 +17,8 @@ I made this game mostly to experiment with world generation and game systems.
 1. Launch the game
 2. Press Singplayer
 3. Wait for the world to load
+
+![alt text](repo_assets/scanner.png)
 
 ## Keybinds
 B - Toggle between Build and Normal mode<br>
@@ -36,12 +37,13 @@ Click - Select structure/Build structure
 
 
 ## Mining
-1. You can find Small and Large copper ore dotted around.
+1. You can find Small and Large ores or deposits dotted around.
 2. In Normal mode, click on the ore to shoot it.
 3. Keep shooting until it breaks.
 4. Copper should appear in your inventory
 
 ## Building 
+![alt text](repo_assets/building.png)
 1. Switch to Build mode, default 'B'
 2. Select a structure from the bottom left corner
 3. Make sure you have enough materials to build the structure. Required materials can be found above the build menu.
@@ -51,10 +53,16 @@ Click - Select structure/Build structure
 If you exit building mode, the structure stops building, to resume, enter Build mode and click the partially built structure (make sure no structure is selected)
 
 ## Production
+![alt text](repo_assets/production.png)
 1. In Normal mode, click on a fully built Production Structure (such as the Coal Burner)
 2. This opens up a screen, click the resources in your inventory (left side)
 3. Selecting a resource puts it into a transfer panel on the bottom, adjust how much you want to input.
 4. If the resource can be transferred, the button the 'Transfer' button should be available. Press it.
+
+## Power
+![alt text](repo_assets/power_pylon.png)
+1. In the Power tab in the Build Menu, you can find a Power Pylon. Build it anywhere
+2. In the Utility Tab, you can find a Radar. To use it, place it within the Orange outline around the power pylon. It should atomatically recieve power and turn on, revealing a greater area around it.
 
 
 ## Game console
