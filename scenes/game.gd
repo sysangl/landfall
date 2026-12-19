@@ -1,6 +1,7 @@
 extends Node3D
 
 func _ready() -> void:
+	Global.directors_loaded.connect(func(): Global.spawn_player.emit())
 	print('initialising Directors')
 	$Directors.initialise()
 

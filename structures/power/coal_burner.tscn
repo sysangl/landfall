@@ -12,6 +12,11 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
 size = Vector3(2, 2, 2)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="QuadMesh" id="QuadMesh_klosm"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stkta"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_5iv4c"]
@@ -87,12 +92,7 @@ shader_parameter/dissolve_value = 1.0
 shader_parameter/dissolve_size = 0.0499999988824
 shader_parameter/dissolve_colour = Color(0, 0.7052353, 0.7507937, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
-size = Vector3(2, 2, 2)
-
-[sub_resource type="QuadMesh" id="QuadMesh_klosm"]
-
-[node name="CoalBurner" type="StaticBody3D" unique_id=122692038 node_paths=PackedStringArray("health_component", "hitbox_component", "model", "fog_clear")]
+[node name="CoalBurner" type="StaticBody3D" unique_id=122692038 node_paths=PackedStringArray("health_component", "hitbox_component", "meshes", "fog_clear")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_p1i68")
@@ -100,18 +100,13 @@ on = false
 recipes = Array[ExtResource("2_va0ja")]([ExtResource("3_p1i68")])
 health_component = NodePath("HealthComponent")
 hitbox_component = NodePath("HitboxComponent")
-model = NodePath("Mesh")
+meshes = NodePath("Node3D")
 fog_clear = NodePath("FogVolume")
 metadata/_custom_type_script = "uid://bxmmxplq5y01s"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783593334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)
 shape = SubResource("BoxShape3D_jr7do")
-
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1706310063]
-transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, -0.5, 1, -0.5)
-mesh = SubResource("ArrayMesh_6dqp7")
-surface_material_override/0 = SubResource("ShaderMaterial_3e3f2")
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=1968942312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
@@ -146,3 +141,10 @@ metadata/_custom_type_script = "uid://pa48tl7xxy12"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
 visible = false
 mesh = SubResource("QuadMesh_klosm")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=938344242]
+
+[node name="Mesh" type="MeshInstance3D" parent="Node3D" unique_id=1706310063]
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, -0.5, 1, -0.5)
+mesh = SubResource("ArrayMesh_6dqp7")
+surface_material_override/0 = SubResource("ShaderMaterial_3e3f2")

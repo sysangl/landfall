@@ -9,6 +9,9 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_8aby5"]
 size = Vector3(3, 2, 3)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+size = Vector3(3, 2, 3)
+
 [sub_resource type="BoxMesh" id="BoxMesh_v85gy"]
 resource_local_to_scene = true
 size = Vector3(3, 2, 3)
@@ -66,16 +69,13 @@ shader_parameter/dissolve_value = 1.0
 shader_parameter/dissolve_size = 0.0499999988824
 shader_parameter/dissolve_colour = Color(0, 0.7052353, 0.7507937, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
-size = Vector3(3, 2, 3)
-
-[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("health_component", "hitbox_component", "model", "fog_clear")]
+[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("health_component", "hitbox_component", "meshes", "fog_clear")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_slou3")
 health_component = NodePath("HealthComponent")
 hitbox_component = NodePath("HitboxComponent")
-model = NodePath("MeshInstance3D")
+meshes = NodePath("Node3D")
 fog_clear = NodePath("FogVolume")
 prebuilt = true
 metadata/_custom_type_script = "uid://kvjnvidvtyh3"
@@ -83,11 +83,6 @@ metadata/_custom_type_script = "uid://kvjnvidvtyh3"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783593334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_8aby5")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1420073514]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("BoxMesh_v85gy")
-surface_material_override/0 = SubResource("ShaderMaterial_h1ei5")
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=1968942312]
 script = ExtResource("3_ys1m7")
@@ -114,3 +109,10 @@ text = "Player Base"
 size = Vector3(40, 100, 40)
 shape = 2
 material = ExtResource("5_8b1i3")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1150805397]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1420073514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_v85gy")
+surface_material_override/0 = SubResource("ShaderMaterial_h1ei5")

@@ -9,7 +9,7 @@ var _spawn_coordinates: Vector3
 
 func _ready() -> void:
 	priority = 8
-	Global.directors_loaded.connect(spawn_player)
+	Global.spawn_player.connect(spawn_player)
 
 func run():
 	print('Finding spawn coordinates')

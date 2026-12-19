@@ -34,6 +34,7 @@ func update_view_mode(mode: ViewModes):
 
 
 ## Player vars
+signal spawn_player
 @warning_ignore("unused_signal")
 signal player_loaded
 var player_node: Player

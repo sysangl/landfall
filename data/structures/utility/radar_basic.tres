@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="StructureData" format=3 uid="uid://bmc5f715ceih0"]
+
+[ext_resource type="Script" uid="uid://4wh0ev1b6hvm" path="res://scripts/resource_amount.gd" id="1_ivxlr"]
+[ext_resource type="Resource" uid="uid://damvl0ydpiblu" path="res://data/resources/items/copper.tres" id="2_m8i25"]
+[ext_resource type="Script" uid="uid://bm8gg2u3h3flc" path="res://data/structures/structure_data.gd" id="2_osfeo"]
+[ext_resource type="PackedScene" uid="uid://dei8dutw55txy" path="res://structures/utility/radar_basic.tscn" id="3_mfdrv"]
+
+[sub_resource type="Resource" id="Resource_m8i25"]
+script = ExtResource("1_ivxlr")
+resource = ExtResource("2_m8i25")
+quantity = 20
+metadata/_custom_type_script = "uid://4wh0ev1b6hvm"
+
+[resource]
+script = ExtResource("2_osfeo")
+id = &"radar_basic"
+name = "Basic Radar"
+description = "Reveals the surrounding area."
+type = 7
+scene = ExtResource("3_mfdrv")
+material_requirements = Array[ExtResource("1_ivxlr")]([SubResource("Resource_m8i25")])
+metadata/_custom_type_script = "uid://bm8gg2u3h3flc"
