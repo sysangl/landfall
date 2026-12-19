@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled;
+render_mode cull_disabled, unshaded;
 
 uniform vec4 colour : source_color;
 
@@ -13,4 +13,5 @@ void fragment() {
 	}
 	
 	ALBEDO = colour.rgb;
+	EMISSION = ALBEDO * 5.0;
 }

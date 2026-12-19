@@ -26,16 +26,16 @@ var _meshes:Array = []
 
 func _ready() -> void:
 	_built = prebuilt
-	_meshes = meshes.get_children().filter(func(n): return n is MeshInstance3D)
 	if hologram:
 		$CollisionShape3D.set_deferred('disabled', true)
 		health_component.free()
 		hitbox_component.free()
 		if fog_clear:
 			fog_clear.free()
-		if free:
+		if holo_free:
 			holo_free.queue_free()
 	else:
+		_meshes = meshes.get_children().filter(func(n): return n is MeshInstance3D)
 		if !prebuilt:
 			set_all_mesh_som(0,preload("res://assets/materials/structure_build.tres").duplicate(true))
 			set_all_som_sp(0,'dissolve_value',0.0)
@@ -73,6 +73,8 @@ func set_all_mnp_sp(shader_param:String, value)->void:
 		mesh.mesh.material.next_pass.set_shader_parameter(shader_param, value)
 func set_all_mnp(material:Material)->void:
 	for mesh in _meshes:
+		if !mesh.mesh.material:
+			mesh.mesh.material = StandardMaterial3D.new()
 		mesh.mesh.material.next_pass = material
 
 
