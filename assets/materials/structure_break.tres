@@ -1,17 +1,28 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://qqhu6s3xs1co"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://qqhu6s3xs1co"]
 
-[sub_resource type="Gradient" id="Gradient_usknb"]
-interpolation_mode = 1
-colors = PackedColorArray(0, 0, 0, 0, 0.19215687, 0.101960786, 0, 0.9411765)
+[ext_resource type="Shader" uid="uid://c2p10b8n5u8pu" path="res://assets/shaders/build.gdshader" id="1_f7gt0"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_e8yvj"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_n0ivx"]
 noise_type = 3
 frequency = 0.035
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_mns0c"]
-noise = SubResource("FastNoiseLite_e8yvj")
-color_ramp = SubResource("Gradient_usknb")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_632c6"]
+noise = SubResource("FastNoiseLite_n0ivx")
+
+[sub_resource type="Gradient" id="Gradient_fb5iv"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.27688554, 0.105624475, 4.813075e-08, 0.87058824)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_71sg0"]
+gradient = SubResource("Gradient_fb5iv")
 
 [resource]
-transparency = 1
-albedo_texture = SubResource("NoiseTexture2D_mns0c")
+resource_local_to_scene = true
+render_priority = 1
+shader = ExtResource("1_f7gt0")
+shader_parameter/albedo = Color(0, 0, 0, 1)
+shader_parameter/texture_albedo = SubResource("GradientTexture1D_71sg0")
+shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_632c6")
+shader_parameter/dissolve_value = 0.0
+shader_parameter/dissolve_size = 0.06999999843536
+shader_parameter/dissolve_colour = Color(0, 0, 0, 0)
