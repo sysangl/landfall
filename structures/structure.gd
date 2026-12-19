@@ -9,6 +9,7 @@ signal finished_building
 
 @export var meshes: Node3D
 @export var fog_clear: Node3D
+@export var free: Node3D
 @export var prebuilt:=false
 
 var power_recieved : float = 0.0
@@ -32,13 +33,14 @@ func _ready() -> void:
 		hitbox_component.free()
 		if fog_clear:
 			fog_clear.free()
+		if free:
+			free.queue_free()
 	else:
 		if !prebuilt:
 			set_all_mesh_som(0,preload("res://assets/materials/structure_build.tres").duplicate(true))
 			set_all_som_sp(0,'dissolve_value',0.0)
 		add_to_group('savable_structures')
 		health_component.connect('damaged', _damaged)
-		_structure_ready()
 		input_event.connect(_on_input_event)
 
 func load_data(structure_data: StructureData)->void:
@@ -91,6 +93,7 @@ func build(delta:float)->bool:
 		set_all_mnp(preload("res://assets/materials/structure_break.tres").duplicate(true))
 		_built = true
 		print('finished building %s' % name)
+		_structure_ready()
 		return true
 	var build_progress =  _current_build_time/build_time
 	set_all_som_sp(0,'dissolve_value',build_progress)

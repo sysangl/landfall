@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://58ih2rfcvwmk"]
 
-[ext_resource type="Script" uid="uid://kvjnvidvtyh3" path="res://structures/structure.gd" id="1_k66ou"]
+[ext_resource type="Script" uid="uid://7pn6q1mplquv" path="res://structures/power/power_pylon.gd" id="1_ucjpw"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_ucjpw"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_wmuvj"]
 [ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="4_7rwed"]
@@ -29,9 +29,6 @@ size = Vector3(0.8, 0.5, 0.8)
 [sub_resource type="PrismMesh" id="PrismMesh_klosm"]
 size = Vector3(1, 0.866, 0.4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ambiy"]
-size = Vector3(11, 20, 11)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_k66ou"]
 render_priority = 0
 shader = ExtResource("5_ucjpw")
@@ -41,10 +38,14 @@ shader_parameter/colour = Color(1, 0.6290876, 0.23798072, 1)
 material = SubResource("ShaderMaterial_k66ou")
 size = Vector3(11, 1, 11)
 
-[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ambiy"]
+size = Vector3(11, 20, 11)
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("power_area")]
 collision_layer = 8
 collision_mask = 0
-script = ExtResource("1_k66ou")
+script = ExtResource("1_ucjpw")
+power_area = NodePath("Free/PowerArea")
 metadata/_custom_type_script = "uid://kvjnvidvtyh3"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783593334]
@@ -86,11 +87,36 @@ mesh = SubResource("BoxMesh_j8hhg")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.5145724, -0.10811156)
 mesh = SubResource("PrismMesh_klosm")
 
-[node name="PowerArea" type="Area3D" parent="." unique_id=112987127]
+[node name="Free" type="Node3D" parent="." unique_id=431182341]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PowerArea" unique_id=884487683]
-shape = SubResource("BoxShape3D_ambiy")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=229565476]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Free" unique_id=229565476]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 mesh = SubResource("BoxMesh_klosm")
+
+[node name="PowerArea" type="Area3D" parent="Free" unique_id=112987127]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Free/PowerArea" unique_id=884487683]
+shape = SubResource("BoxShape3D_ambiy")
+
+[node name="Label3D" type="Label3D" parent="Free" unique_id=304854204]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 0.25015527, 2.5165792, -0.12275821)
+modulate = Color(1, 1, 0, 1)
+text = "100"
+font_size = 45
+outline_size = 2
+
+[node name="Label3D2" type="Label3D" parent="Free" unique_id=1058965780]
+transform = Transform3D(-0.49999994, 0, -0.8660255, 0, 1, 0, 0.8660255, 0, -0.49999994, -0.25058562, 2.5165792, -0.12275821)
+modulate = Color(1, 1, 0, 1)
+text = "100"
+font_size = 45
+outline_size = 2
+
+[node name="Label3D3" type="Label3D" parent="Free" unique_id=1756816439]
+transform = Transform3D(1, 0, 1.7881393e-07, 0, 1, 0, -1.7881393e-07, 0, 1, 0, 2.517, 0.32791716)
+modulate = Color(1, 1, 0, 1)
+text = "100"
+font_size = 45
+outline_size = 2
