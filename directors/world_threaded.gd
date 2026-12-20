@@ -32,9 +32,10 @@ var feature_list = []
 var feature_weights = []
 
 var resources = {
-	"res://scenes/deposits/small_copper_ore.tscn" : 1.0,
+	"res://scenes/depostits/small_large_ore.tscn" : 1.0,
+	"res://scenes/deposits/small_copper_ore.tscn" : 0.9,
 	"res://scenes/deposits/large_copper_ore.tscn" : 0.1,
-	"res://scenes/deposits/small_coal_deposit.tscn" : 0.7,
+	"res://scenes/deposits/small_coal_deposit.tscn" : 0.6,
 }
 var resource_count:=6 # per chunk
 var resource_list = []
