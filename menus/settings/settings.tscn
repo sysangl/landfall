@@ -119,6 +119,11 @@ layout_mode = 2
 text = "Toggle Inventory"
 action_selector = "toggle_inventory"
 
+[node name="Keybind11" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=1948079221 instance=ExtResource("3_jykqg")]
+layout_mode = 2
+text = "Scanner Pulse"
+action_selector = "scanner_pulse"
+
 [node name="Label" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=1677509771]
 layout_mode = 2
 text = "Build Mode"
@@ -136,8 +141,18 @@ action_selector = "build_left_click"
 
 [node name="Keybind9" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=1240325069 instance=ExtResource("3_jykqg")]
 layout_mode = 2
-text = "Deconstruct"
+text = "Deconstruct (not available)"
 action_selector = "build_deconstruct"
+
+[node name="Keybind12" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=1012483297 instance=ExtResource("3_jykqg")]
+layout_mode = 2
+text = "Build Rotate ACW"
+action_selector = "build_rotate_acw"
+
+[node name="Keybind13" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=1163191523 instance=ExtResource("3_jykqg")]
+layout_mode = 2
+text = "Build Rotate CW"
+action_selector = "build_rotate_cw"
 
 [node name="Panel" type="Panel" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer" unique_id=782235333]
 custom_minimum_size = Vector2(5, 0)
