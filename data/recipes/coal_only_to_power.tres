@@ -15,4 +15,5 @@ script = ExtResource("2_mqa6p")
 id = &"power_1"
 item_input = Array[ExtResource("1_kfun2")]([SubResource("Resource_v5rau")])
 nonmaterial_output = Array[ExtResource("1_kfun2")]([null])
+time_to_produce = 8.0
 metadata/_custom_type_script = "uid://dyh0wxq3g48y0"
