@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://b077mpjsdno45"]
+
+[ext_resource type="Script" uid="uid://4wh0ev1b6hvm" path="res://scripts/resource_amount.gd" id="1_8p3nt"]
+[ext_resource type="Script" uid="uid://dyh0wxq3g48y0" path="res://data/recipes/production_recipe.gd" id="2_rfc8c"]
+[ext_resource type="Resource" uid="uid://cdgdkpydydi" path="res://data/resources/items/iron.res" id="2_tuul4"]
+[ext_resource type="Resource" uid="uid://x7vnwpil7glf" path="res://data/resources/items/coal.res" id="3_67s2l"]
+
+[sub_resource type="Resource" id="Resource_tuul4"]
+script = ExtResource("1_8p3nt")
+resource = ExtResource("2_tuul4")
+quantity = 3
+metadata/_custom_type_script = "uid://4wh0ev1b6hvm"
+
+[sub_resource type="Resource" id="Resource_cl8i3"]
+script = ExtResource("1_8p3nt")
+resource = ExtResource("3_67s2l")
+quantity = 4
+metadata/_custom_type_script = "uid://4wh0ev1b6hvm"
+
+[resource]
+script = ExtResource("2_rfc8c")
+id = &"steel_1"
+item_input = Array[ExtResource("1_8p3nt")]([SubResource("Resource_tuul4"), SubResource("Resource_cl8i3")])
+metadata/_custom_type_script = "uid://dyh0wxq3g48y0"
