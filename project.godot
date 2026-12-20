@@ -11,9 +11,11 @@ config_version=5
 [application]
 
 config/name="Landfall"
+config/description="An open-world RTS. You've landed on an alien planet, find your origins and grow your factory. But you better shore up your defences, as the planet's inhabitants don't seem too keen on sharing..."
 run/main_scene="uid://ugt8ymfqsb82"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+boot_splash/image="uid://7ie8u0oie14b"
+config/icon="uid://7ie8u0oie14b"
 
 [audio]
 
