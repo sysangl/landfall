@@ -1,18 +1,34 @@
 [gd_scene format=3 uid="uid://dry3qhdloswa2"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4veij"]
+albedo_color = Color(0.87154186, 0.70841384, 0.5356462, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_klosm"]
+material = SubResource("StandardMaterial3D_4veij")
 size = Vector3(1, 3.9432373, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o3auc"]
+albedo_color = Color(0.87154186, 0.70841384, 0.5356462, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_o3auc"]
+material = SubResource("StandardMaterial3D_o3auc")
 size = Vector3(0.8535156, 3.0818481, 0.62231445)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(2, 5, 2)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3s2k0"]
+albedo_color = Color(0.16309181, 0.16309181, 0.16309178, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_n66ec"]
+material = SubResource("StandardMaterial3D_3s2k0")
 size = Vector3(0.8535156, 2.233963, 1.1646729)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n66ec"]
+albedo_color = Color(0.87154186, 0.70841384, 0.5356462, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_omhc1"]
+material = SubResource("StandardMaterial3D_n66ec")
 size = Vector3(0.55566406, 4.2829075, 0.7546997)
 
 [node name="RockyOutcrop1" type="StaticBody3D" unique_id=198568158]

@@ -3,15 +3,27 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(4, 5, 4)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6yp7o"]
+albedo_color = Color(0.31431612, 0.31431612, 0.3143161, 1)
+
 [sub_resource type="PrismMesh" id="PrismMesh_klosm"]
+material = SubResource("StandardMaterial3D_6yp7o")
 left_to_right = 0.2
 size = Vector3(4, 3, 4)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eoq12"]
+albedo_color = Color(0.31431612, 0.31431612, 0.3143161, 1)
+
 [sub_resource type="PrismMesh" id="PrismMesh_eoq12"]
+material = SubResource("StandardMaterial3D_eoq12")
 left_to_right = 0.2
 size = Vector3(2.455, 4.645, 2.965)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iyc7e"]
+albedo_color = Color(0.31431612, 0.31431612, 0.3143161, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_ambiy"]
+material = SubResource("StandardMaterial3D_iyc7e")
 size = Vector3(2.2358398, 4.65625, 1.5200195)
 
 [node name="Boulder1" type="StaticBody3D" unique_id=198568158]

@@ -3,18 +3,38 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(2, 5, 2)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_omhc1"]
+albedo_color = Color(0.36507434, 0.16986296, 0, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_klosm"]
+material = SubResource("StandardMaterial3D_omhc1")
 size = Vector3(0.34417725, 3.4041748, 0.38671875)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ajret"]
+albedo_color = Color(0.36507434, 0.16986296, 0, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_ajret"]
+material = SubResource("StandardMaterial3D_ajret")
 size = Vector3(0.34417725, 2.0599976, 0.38671875)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_knnab"]
+albedo_color = Color(0.1445202, 0.64613706, 0, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_qxims"]
+material = SubResource("StandardMaterial3D_knnab")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bsplj"]
+albedo_color = Color(0.06531862, 0.37076336, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_knnab"]
+material = SubResource("StandardMaterial3D_bsplj")
 size = Vector3(1, 0.67785645, 0.65966797)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pspvu"]
+albedo_color = Color(0.23739442, 0.4277495, 0.18167269, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_pspvu"]
+material = SubResource("StandardMaterial3D_pspvu")
 size = Vector3(0.70910645, 1.4884644, 0.65966797)
 
 [node name="Tree1" type="StaticBody3D" unique_id=198568158]
