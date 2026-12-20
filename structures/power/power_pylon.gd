@@ -12,7 +12,7 @@ var _consumers:Dictionary[Structure, float]={}
 func _structure_ready():
 	power_area.body_entered.connect(_on_body_entered)
 	power_area.body_exited.connect(_on_body_exited)
-	
+	_get_existing_structures()
 
 func _on_body_entered(structure: Structure):
 	if structure is PowerProduction:
@@ -34,6 +34,18 @@ func _on_body_exited(structure:Structure):
 		_update_power_distribution()
 
 
+func _get_existing_structures():
+	for structure in power_area.get_overlapping_bodies().filter(func(b): return b is Structure):
+		if structure is PowerProduction:
+			print('Power producer registered')
+			_producers[structure] = 0.0
+			structure.power_output_updated.connect(_update_power_reserves.bind(structure))
+		if structure.is_in_group('power_consumers'):
+			print('Power consumer registered')
+			_consumers[structure] = 0.0
+			#structure.power_input_updated.connect(_update_power_distribution)
+	
+	_update_power_reserves()
 
 func _update_power_reserves(power_output = 0, structure = null):
 	if structure:
