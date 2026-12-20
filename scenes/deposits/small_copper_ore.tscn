@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://con7vm56oemsh" path="res://scenes/deposits/ore.gd" id="1_cusme"]
 [ext_resource type="Script" uid="uid://4wh0ev1b6hvm" path="res://scripts/resource_amount.gd" id="2_4qrya"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_n62jj"]
-[ext_resource type="Resource" uid="uid://damvl0ydpiblu" path="res://data/resources/items/copper.tres" id="3_mcupb"]
+[ext_resource type="Resource" uid="uid://dfsyrde2vjh27" path="res://data/resources/items/copper.res" id="3_mcupb"]
 [ext_resource type="Script" uid="uid://c8u2eet58yo8w" path="res://scripts/node3d_shake.gd" id="4_mcupb"]
 
 [sub_resource type="Resource" id="Resource_l42fl"]

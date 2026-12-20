@@ -13,6 +13,7 @@ config_version=5
 config/name="Landfall"
 config/description="An open-world RTS. You've landed on an alien planet, find your origins and grow your factory. But you better shore up your defences, as the planet's inhabitants don't seem too keen on sharing..."
 run/main_scene="uid://ugt8ymfqsb82"
+config/use_custom_user_dir=true
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/image="uid://7ie8u0oie14b"
 config/icon="uid://7ie8u0oie14b"
@@ -31,7 +32,6 @@ RecipeRegistry="*uid://fx45vmhtedv5"
 AudioManager="*uid://die6cn7o1wp4d"
 SaveLoad="*uid://cwne1llr8678o"
 GlobalInput="*uid://cqiq8118jja2c"
-DeveloperConsole="uid://dnkfwfrchaoxh"
 LimboConsole="*uid://dyxornv8vwibg"
 
 [display]

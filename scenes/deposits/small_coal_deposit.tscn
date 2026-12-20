@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://4wh0ev1b6hvm" path="res://scripts/resource_amount.gd" id="2_hgp67"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="2_lmotp"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="3_hgp67"]
-[ext_resource type="Resource" uid="uid://bmormjpqtwpcn" path="res://data/resources/items/coal.tres" id="3_yshnx"]
+[ext_resource type="Resource" uid="uid://x7vnwpil7glf" path="res://data/resources/items/coal.res" id="3_yshnx"]
 [ext_resource type="Script" uid="uid://c8u2eet58yo8w" path="res://scripts/node3d_shake.gd" id="4_yshnx"]
 
 [sub_resource type="Resource" id="Resource_s3ab5"]
