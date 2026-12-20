@@ -25,6 +25,9 @@ func _ready() -> void:
 	transfer_button.pressed.connect(_confirm_transfer)
 	player_inventory.slot_clicked.connect(_player_slot_clicked)
 	transfer_slider.value_changed.connect(_update_transfer_value)
+	
+	input_inventory.slot_clicked.connect(_input_slot_clicked)
+	output_inventory.slot_clicked.connect(_output_slot_clicked)
 
 func setup(structure:Production):
 	_structure = structure
@@ -77,3 +80,15 @@ func _confirm_transfer()->void:
 		transfer_amount.text = "%s/%s" % [transfer_max, transfer_max]
 		transfer_slider.max_value = transfer_max
 		transfer_slider.value = transfer_max
+
+func _input_slot_clicked(slot_idx:int):
+	var slot = input_inventory.get_slot(slot_idx)
+	var transferred_quantity = slot.quantity
+	player_inventory._inventory.add_resource(slot.resource, transferred_quantity)
+	input_inventory._inventory.remove_resource_at(slot_idx, transferred_quantity)
+	
+func _output_slot_clicked(slot_idx:int):
+	var slot = output_inventory.get_slot(slot_idx)
+	var transferred_quantity = slot.quantity
+	player_inventory._inventory.add_resource(slot.resource, transferred_quantity)
+	output_inventory._inventory.remove_resource_at(slot_idx, transferred_quantity)

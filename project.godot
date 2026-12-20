@@ -15,6 +15,7 @@ config/description="An open-world RTS. You've landed on an alien planet, find yo
 run/main_scene="uid://ugt8ymfqsb82"
 config/use_custom_user_dir=true
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/use_filter=false
 boot_splash/image="uid://7ie8u0oie14b"
 config/icon="uid://7ie8u0oie14b"
 
