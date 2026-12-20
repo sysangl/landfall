@@ -1,7 +1,7 @@
 extends Structure
 class_name Production
 
-signal produced(resources:Dictionary[String, int])
+signal produced
 signal not_enough_resources
 signal power_input_updated
 
@@ -31,21 +31,23 @@ func _structure_ready() -> void:
 	input_inventory.build_inventory()
 	output_inventory.max_slots = max_output
 	output_inventory.build_inventory()
+	input_inventory.item_added.connect(_attempt_production)
+	input_inventory.item_updated.connect(_attempt_production)
 	
 	_production_timer.one_shot = true
 	_production_timer.autostart = false
-	_production_timer.connect('timeout', _attempt_production)
+	_production_timer.timeout.connect(_attempt_production)
 	add_child(_production_timer)
 
 
-func _attempt_production():
-	if !on or _working or !_production_timer.is_stopped():
+func _attempt_production(_args=null):
+	if !on or _working:
 		return
 	_working  =true
 	var current_recipe:RecipeData
 	for pr in recipes:
 		var enough = true
-		for r in pr.item_requirements:
+		for r in pr.item_input:
 			if !input_inventory.has_resource(r.resource.id, r.quantity):
 				enough = false
 				break
@@ -56,13 +58,16 @@ func _attempt_production():
 		_working = false
 		not_enough_resources.emit()
 		return
-	
-	for r in current_recipe.item_requirements: 
+	print('recipe %s' % current_recipe.id)
+	for r in current_recipe.item_input: 
 		input_inventory.remove_resource_by_id(r.resource.id, r.quantity)
 	for r in current_recipe.item_output:
 		output_inventory.add_resource(r.resource, r.quantity)
 	produced.emit()
-	_production_timer.start()
+	print('produced')
+	await  get_tree().create_timer(current_recipe.time_to_produce).timeout
+	_working = false
+	_attempt_production()
 
 func _on_input_event(_camera, event, _click_position, _click_normal, _shape_idx):
 	if _built:

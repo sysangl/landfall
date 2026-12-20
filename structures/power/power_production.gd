@@ -15,5 +15,6 @@ func _ready() -> void:
 func _power_production_halted():
 	power_output_updated.emit(0)
 
-func _power_produced(args):
+func _power_produced(_args=null):
+	print('producing %s power' % max_power_output)
 	power_output_updated.emit(max_power_output)

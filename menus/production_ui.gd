@@ -11,10 +11,8 @@ class_name  ProductionUI
 
 @export var inventory_slot_ui_scene: PackedScene
 
-@export var inputs: VBoxContainer
-@export var outputs: VBoxContainer
-var _input_slots:Array[InventorySlotUI]=[]
-var _output_slots:Array[InventorySlotUI]=[]
+@export var input_inventory:InventoryUI 
+@export var output_inventory: InventoryUI
 
 var _structure: Production
 
@@ -31,17 +29,11 @@ func _ready() -> void:
 func setup(structure:Production):
 	_structure = structure
 	player_inventory.setup(Global.player_node.inventory)
+	input_inventory.setup(structure.input_inventory)
+	output_inventory.setup(structure.output_inventory)
+	
 	_reset_transfer()
-	for i in structure.max_input:			
-		var sui:InventorySlotUI = inventory_slot_ui_scene.instantiate()
-		_input_slots.append(sui)
-		inputs.add_child(sui)
-		sui.update()
-	for i in structure.max_output:			
-		var sui:InventorySlotUI = inventory_slot_ui_scene.instantiate()
-		_input_slots.append(sui)
-		outputs.add_child(sui)
-		sui.update()
+	
 	
 func _player_slot_clicked(slot_idx:int):
 	var pslot = player_inventory.get_slot(slot_idx)
@@ -70,29 +62,18 @@ func _reset_transfer()->void:
 
 		
 
-func get_free_input_slot_idx()->int:
-	for i in _input_slots.size():
-		var slot = _input_slots[i]
-		if slot._slot_data != null:
-			if slot._slot_data.resource.id == transfer_slot._slot_data.resource.id:
-				return -1
-		else:
-			return i
-	return -1
-
 func _confirm_transfer()->void:
-	var idx = get_free_input_slot_idx()
-	if idx < 0:
+	var transferred_quantity = int(transfer_slider.value)
+	var remaining = input_inventory._inventory.add_resource(transfer_slot._slot_data.resource, transferred_quantity)
+	if remaining == transferred_quantity:
 		return
-	var input_slot = _input_slots[idx]
-	Global.player_node.inventory.remove_resource_at(transfer_slot.slot_index, int(transfer_slider.value))
+	Global.player_node.inventory.remove_resource_at(transfer_slot.slot_index, transferred_quantity)
 	transfer_slot.update()
-	#player_inventory._slot_uis[transfer_slot.slot_index].update()
-	var transfered_slot_data: InventoryData = transfer_slot._slot_data.duplicate()
-	transfered_slot_data.quantity = int(transfer_slider.value)
-	input_slot.setup(idx, transfered_slot_data)
-	transfer_max = transfer_slot._slot_data.quantity
-	transfer_label.text = transfer_slot._slot_data.resource.name
-	transfer_amount.text = "%s/%s" % [transfer_max, transfer_max]
-	transfer_slider.max_value = transfer_max
-	transfer_slider.value = transfer_max
+	if transfer_max == int(transfer_slider.value):
+		_reset_transfer()
+	else:
+		transfer_max = transfer_slot._slot_data.quantity
+		transfer_label.text = transfer_slot._slot_data.resource.name
+		transfer_amount.text = "%s/%s" % [transfer_max, transfer_max]
+		transfer_slider.max_value = transfer_max
+		transfer_slider.value = transfer_max

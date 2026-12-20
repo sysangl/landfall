@@ -44,6 +44,10 @@ window/stretch/aspect="expand"
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg", "res://addons/limbo_console/plugin.cfg", "res://addons/script-ide/plugin.cfg")
 
+[global_group]
+
+power_consumers=""
+
 [input]
 
 forward={

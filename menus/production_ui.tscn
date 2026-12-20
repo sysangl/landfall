@@ -17,7 +17,7 @@ outline_size = 2
 
 [sub_resource type="LabelSettings" id="LabelSettings_v5rau"]
 
-[node name="ProductionUI" type="MarginContainer" unique_id=1303456313 node_paths=PackedStringArray("player_inventory", "transfer_label", "transfer_amount", "transfer_slider", "transfer_slot", "cancel_button", "transfer_button", "inputs", "outputs")]
+[node name="ProductionUI" type="MarginContainer" unique_id=1303456313 node_paths=PackedStringArray("player_inventory", "transfer_label", "transfer_amount", "transfer_slider", "transfer_slot", "cancel_button", "transfer_button", "input_inventory", "output_inventory")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -38,8 +38,8 @@ transfer_slot = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer
 cancel_button = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/Cancel")
 transfer_button = NodePath("HBoxContainer/VBoxContainer2/MarginContainer2/Transfer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/Transfer")
 inventory_slot_ui_scene = ExtResource("3_v5rau")
-inputs = NodePath("HBoxContainer/MarginContainer2/HBoxContainer/Inputs")
-outputs = NodePath("HBoxContainer/MarginContainer2/HBoxContainer/Outputs")
+input_inventory = NodePath("HBoxContainer/MarginContainer2/HBoxContainer/Input")
+output_inventory = NodePath("HBoxContainer/MarginContainer2/HBoxContainer/Output")
 
 [node name="StructureInterface" type="Panel" parent="." unique_id=1918790046]
 layout_mode = 2
@@ -145,11 +145,10 @@ theme_override_constants/margin_bottom = 32
 [node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/MarginContainer2" unique_id=163686515]
 layout_mode = 2
 
-[node name="Inputs" type="VBoxContainer" parent="HBoxContainer/MarginContainer2/HBoxContainer" unique_id=1841675318]
+[node name="Input" parent="HBoxContainer/MarginContainer2/HBoxContainer" unique_id=353836069 instance=ExtResource("2_n6tab")]
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-theme_override_constants/separation = 32
+size_flags_vertical = 1
+grid_columns = 1
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer/MarginContainer2/HBoxContainer" unique_id=970838702]
 custom_minimum_size = Vector2(100, 0)
@@ -158,11 +157,8 @@ texture = ExtResource("2_1b0nh")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Outputs" type="VBoxContainer" parent="HBoxContainer/MarginContainer2/HBoxContainer" unique_id=1145220909]
+[node name="Output" parent="HBoxContainer/MarginContainer2/HBoxContainer" unique_id=146831333 instance=ExtResource("2_n6tab")]
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-theme_override_constants/separation = 32
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1593701531]
 layout_mode = 2

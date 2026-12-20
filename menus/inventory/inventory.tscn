@@ -19,7 +19,7 @@ script = ExtResource("1_5ksev")
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1059746929]
 layout_mode = 2
 size_flags_vertical = 3
-horizontal_scroll_mode = 3
+horizontal_scroll_mode = 5
 
 [node name="Inventory" type="GridContainer" parent="ScrollContainer" unique_id=1705933503]
 layout_mode = 2

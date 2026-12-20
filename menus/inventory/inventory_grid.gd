@@ -3,6 +3,7 @@ class_name InventoryUI
 
 signal slot_clicked(slot_idx:int)
 
+@export var grid_columns:int = 6
 @onready var grid = $ScrollContainer/Inventory
 
 var _inventory: Inventory
@@ -11,9 +12,11 @@ var _slot_uis:Array[InventorySlotUI]=[]
 var _is_setup = false
 
 func setup(inventory:Inventory)->void:
+	grid.columns = grid_columns
+	if inventory != _inventory:
+		_inventory = inventory
 	if not _is_setup:
 		_is_setup = true
-		_inventory = inventory
 		_inventory.item_added.connect(_on_slot_update)
 		_inventory.item_removed.connect(_on_slot_update)
 		_inventory.item_updated.connect(_on_slot_update)
