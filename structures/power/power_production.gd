@@ -8,6 +8,7 @@ signal power_output_updated(power:float)
 var _previous_power = 0.0
 
 func _ready() -> void:
+	super._ready()
 	not_enough_resources.connect(_power_production_halted)
 	produced.connect(_power_produced)
 

@@ -75,9 +75,13 @@ func set_all_mnp_sp(shader_param:String, value)->void:
 		mesh.mesh.material.next_pass.set_shader_parameter(shader_param, value)
 func set_all_mnp(material:Material)->void:
 	for mesh in _meshes:
-		if !mesh.mesh.material:
-			mesh.mesh.material = StandardMaterial3D.new()
-		mesh.mesh.material.next_pass = material
+		if mesh.mesh is ArrayMesh:
+			for i in mesh.mesh.get_surface_count():
+				mesh.mesh.surface_get_material(i).next_pass = material
+		else:
+			if !mesh.mesh.material:
+				mesh.mesh.material = StandardMaterial3D.new()
+			mesh.mesh.material.next_pass = material
 
 
 func can_build_material():
