@@ -50,6 +50,9 @@ func _change_insta_build(option:String):
 			Settings.instant_build = true
 		_:
 			LimboConsole.error("[cheats instant_build] %s is not a valid option" % option)
+			return
+	LimboConsole.print_line("[cheats instant_build] set to %s" % Settings.instant_build)
+
 
 func _change_build_reqs(option:String):
 	match option:
@@ -61,3 +64,5 @@ func _change_build_reqs(option:String):
 			Settings.no_build_reqs = true
 		_:
 			LimboConsole.error("[cheats no_build_requirements] %s is not a valid option" % option)
+			return
+	LimboConsole.print_line("[cheats no_build_requirements] set to %s" % Settings.no_build_reqs)
