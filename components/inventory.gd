@@ -21,6 +21,9 @@ signal fluid_inventory_full
 
 
 func _init() -> void:
+	build_inventory()
+	
+func build_inventory():
 	slots.clear()
 	for i in max_slots:
 		slots.append(InventoryData.new())

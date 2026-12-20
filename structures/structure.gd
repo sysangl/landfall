@@ -12,7 +12,7 @@ signal finished_building
 @export var holo_free: Node3D
 @export var prebuilt:=false
 
-var power_recieved : float = 0.0
+var powered : float = 0.0
 
 var hologram:=false
 var _built = false
@@ -56,6 +56,8 @@ func _on_input_event(_camera, event, _click_position, _click_normal, _shape_idx)
 		var mouse_click = event as InputEventMouseButton
 		if mouse_click and mouse_click.button_index == MOUSE_BUTTON_LEFT and mouse_click.pressed:
 			_structure_left_clicked()
+func update_power(power):
+	pass
 
 func _structure_left_clicked():
 	pass

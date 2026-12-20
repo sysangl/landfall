@@ -1,5 +1,6 @@
 extends Structure
 
+var _power_consumer
 
 @export var radar_radius = 30
 
@@ -11,7 +12,6 @@ func _structure_ready() -> void:
 	pass
 
 func update_power(power:int):
-	power_recieved = power
 	var tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
 	if power > power_requirements:
 		tween.tween_property($NoFog,"size",Vector3(radar_radius*2, 40, radar_radius*2),4)

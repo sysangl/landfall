@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://c3d28dip2qqut"]
 
-[ext_resource type="Script" uid="uid://bxmmxplq5y01s" path="res://structures/production.gd" id="1_p1i68"]
+[ext_resource type="Script" uid="uid://c22oqimylyf0x" path="res://structures/power/power_production.gd" id="1_p1i68"]
 [ext_resource type="Script" uid="uid://dyh0wxq3g48y0" path="res://data/recipes/production_recipe.gd" id="2_va0ja"]
 [ext_resource type="Resource" uid="uid://dv7neqojxps22" path="res://data/recipes/coal_only_to_power.tres" id="3_p1i68"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="3_vm5e0"]
@@ -11,6 +11,10 @@
 [ext_resource type="Script" uid="uid://pa48tl7xxy12" path="res://components/production_inventory.gd" id="6_r04bm"]
 
 [sub_resource type="Resource" id="Resource_mqa6p"]
+script = ExtResource("4_p1i68")
+metadata/_custom_type_script = "uid://gsd05ieo8dme"
+
+[sub_resource type="Resource" id="Resource_p1i68"]
 script = ExtResource("4_p1i68")
 metadata/_custom_type_script = "uid://gsd05ieo8dme"
 
@@ -60,9 +64,9 @@ shadow_mesh = SubResource("ArrayMesh_5iv4c")
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_p1i68")
-on = false
 recipes = Array[ExtResource("2_va0ja")]([ExtResource("3_p1i68")])
 input_inventory = SubResource("Resource_mqa6p")
+output_inventory = SubResource("Resource_p1i68")
 health_component = NodePath("HealthComponent")
 hitbox_component = NodePath("HitboxComponent")
 meshes = NodePath("Node3D")

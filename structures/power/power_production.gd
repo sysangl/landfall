@@ -1,30 +1,18 @@
-extends Structure
+extends Production
 class_name PowerProduction
 
+@export var max_power_output:float=0.0
 
-@export_category('Requirements')
-@export var resource_requirements : Dictionary[String, float] = {}
-var _resources := []
+signal power_output_updated(power:float)
 
-
-@export_category("Output")
-@export var efficiency : float = 100.0
-@export var power : float = 10.0
-var power_output:float=0.0
-
-@export_category("Components")
-@export var inventory : ProductionInventoryComponent
-
-var _production_progress = 0.0
+var _previous_power = 0.0
 
 func _ready() -> void:
-	_resources = resource_requirements.keys()
+	not_enough_resources.connect(_power_production_halted)
+	produced.connect(_power_produced)
 
+func _power_production_halted():
+	power_output_updated.emit(0)
 
-func _process(delta: float) -> void:
-	for r in _resources:
-		if !inventory.has_enough(r):
-			return
-	for r in _resources:
-		inventory.remove_item(r, delta * resource_requirements[r])
-	power_output = efficiency * power
+func _power_produced(args):
+	power_output_updated.emit(max_power_output)
