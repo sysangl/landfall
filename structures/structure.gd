@@ -95,7 +95,7 @@ func cant_build_material():
 
 func build(delta:float)->bool:
 	_current_build_time += delta
-	if _current_build_time >= build_time:
+	if _current_build_time >= build_time or Settings.instant_build:
 		AudioManager.play_sfx(preload("res://assets/audio/structure_finished_build.wav"))
 		set_all_mesh_som(0,null)
 		set_all_mnp(preload("res://assets/materials/structure_break.tres").duplicate(true))

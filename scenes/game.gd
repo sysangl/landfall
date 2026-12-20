@@ -12,6 +12,10 @@ func _ready() -> void:
 	LimboConsole.add_argument_autocomplete_source("give", 0,
 		func(): return resource_list.map(func(resource):return resource.id)
 	)
+	LimboConsole.register_command(_change_insta_build, "cheats instant_build", "Bypass the build time")
+	LimboConsole.add_argument_autocomplete_source("cheats instant_build", 0,
+		func(): return ['toggle','on','off']
+	)
 
 func _give_player_item(resource_id:String, amount:int):
 	if Global.player_node:
@@ -30,3 +34,14 @@ func _give_player_item(resource_id:String, amount:int):
 		
 func _exit_tree() -> void:
 	LimboConsole.unregister_command("give")
+
+func _change_insta_build(option:String):
+	match option:
+		'toggle':
+			Settings.instant_build = !Settings.instant_build
+		'on':
+			Settings.instant_build = true
+		'off':
+			Settings.instant_build = true
+		_:
+			LimboConsole.error("[cheats instant_build] %s is not a valid option" % option)
