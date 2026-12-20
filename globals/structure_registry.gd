@@ -21,6 +21,8 @@ func _load_structures(path:String):
 			if structure is StructureData:
 				if structure.id == &"":
 					push_warning("Structure at %s has no ID, skipping" % full_path)
+				elif !structure.scene:
+					push_warning("Structure at %s has no Scene, skipping" % full_path)
 				elif _structures.has(structure.id):
 					push_warning("Duplicate structure ID %s" % structure.id)
 				else:

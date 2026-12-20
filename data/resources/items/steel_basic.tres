@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ResourceData" format=3 uid="uid://uc1o47rt0b7x"]
+
+[ext_resource type="Texture2D" uid="uid://qai1gbmie8qu" path="res://assets/textures/icons/steel.png" id="1_r7wyf"]
+[ext_resource type="Script" uid="uid://boh1m0q5m751g" path="res://data/resources/resource_data.gd" id="1_s67ot"]
+
+[resource]
+script = ExtResource("1_s67ot")
+id = &"steel_basic"
+name = "Steel"
+description = "An alloy of Fe and C. Crudely refined but potentially useful in high strength applications."
+icon = ExtResource("1_r7wyf")
+metadata/_custom_type_script = "uid://boh1m0q5m751g"

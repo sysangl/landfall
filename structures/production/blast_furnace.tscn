@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://pi1s82bamsnc"]
 
-[ext_resource type="Script" uid="uid://bxmmxplq5y01s" path="res://structures/production.gd" id="1_vvd2q"]
-[ext_resource type="Script" uid="uid://dyh0wxq3g48y0" path="res://data/recipes/production_recipe.gd" id="2_nnh0x"]
-[ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_x4yes"]
-[ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_nnh0x"]
-[ext_resource type="Resource" uid="uid://b077mpjsdno45" path="res://data/recipes/bf_steel_1.tres" id="3_x4yes"]
-[ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="4_kk2a7"]
+[ext_resource type="Script" uid="uid://bxmmxplq5y01s" path="res://structures/production.gd" id="1_6yp7o"]
+[ext_resource type="Script" uid="uid://dyh0wxq3g48y0" path="res://data/recipes/production_recipe.gd" id="2_x73ao"]
+[ext_resource type="Resource" uid="uid://b077mpjsdno45" path="res://data/recipes/bf_steel_1.tres" id="3_32yhb"]
+[ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="4_rmbbq"]
+[ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="5_t7k76"]
+[ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="6_u6iek"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
 size = Vector3(2, 2, 2)
@@ -87,11 +87,15 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_bxjgh")
 
-[node name="BlastFurnace" type="StaticBody3D" unique_id=122692038]
+[node name="BlastFurnace" type="StaticBody3D" unique_id=122692038 node_paths=PackedStringArray("health_component", "hitbox_component", "meshes", "fog_clear")]
 collision_layer = 8
 collision_mask = 0
-script = ExtResource("1_vvd2q")
-recipes = Array[ExtResource("2_nnh0x")]([ExtResource("3_x4yes")])
+script = ExtResource("1_6yp7o")
+recipes = Array[ExtResource("2_x73ao")]([ExtResource("3_32yhb")])
+health_component = NodePath("HealthComponent")
+hitbox_component = NodePath("HitboxComponent")
+meshes = NodePath("Node3D")
+fog_clear = NodePath("FogVolume")
 metadata/_custom_type_script = "uid://bxmmxplq5y01s"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783593334]
@@ -100,7 +104,7 @@ shape = SubResource("BoxShape3D_jr7do")
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=1968942312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
-script = ExtResource("2_x4yes")
+script = ExtResource("4_rmbbq")
 max_health = 80.0
 metadata/_custom_type_script = "uid://c17h6qqplocbk"
 
@@ -108,7 +112,7 @@ metadata/_custom_type_script = "uid://c17h6qqplocbk"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
 collision_layer = 8
 collision_mask = 6
-script = ExtResource("3_nnh0x")
+script = ExtResource("5_t7k76")
 health_component = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://b7pv018jrri6x"
 
@@ -120,7 +124,7 @@ shape = SubResource("BoxShape3D_klosm")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
 size = Vector3(8, 40, 8)
 shape = 2
-material = ExtResource("4_kk2a7")
+material = ExtResource("6_u6iek")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=938344242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
