@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://dmljc6lh188xg"]
+
+[ext_resource type="Script" uid="uid://con7vm56oemsh" path="res://scenes/deposits/ore.gd" id="1_2jft0"]
+[ext_resource type="Script" uid="uid://4wh0ev1b6hvm" path="res://scripts/resource_amount.gd" id="2_ol63v"]
+[ext_resource type="Resource" uid="uid://cdgdkpydydi" path="res://data/resources/items/iron.res" id="3_2jft0"]
+[ext_resource type="Script" uid="uid://c8u2eet58yo8w" path="res://scripts/node3d_shake.gd" id="4_wqt4k"]
+[ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="5_vtqqw"]
+[ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="6_rbukq"]
+
+[sub_resource type="Resource" id="Resource_l42fl"]
+script = ExtResource("2_ol63v")
+resource = ExtResource("3_2jft0")
+quantity = 1
+metadata/_custom_type_script = "uid://4wh0ev1b6hvm"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+
+[sub_resource type="Gradient" id="Gradient_c2fgv"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.43360996, 0.8858921)
+colors = PackedColorArray(0.11331306, 0.11331306, 0.11331304, 1, 0.59586173, 0.3271787, 9.62615e-07, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4qp6y"]
+noise_type = 2
+seed = 1
+fractal_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7ipnr"]
+noise = SubResource("FastNoiseLite_4qp6y")
+color_ramp = SubResource("Gradient_c2fgv")
+in_3d_space = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1m2ag"]
+albedo_color = Color(0.6489566, 0.64895666, 0.64895666, 1)
+albedo_texture = SubResource("NoiseTexture2D_7ipnr")
+
+[sub_resource type="BoxMesh" id="BoxMesh_klosm"]
+material = SubResource("StandardMaterial3D_1m2ag")
+size = Vector3(0.2799414, 0.825, 0.4034619)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3mwi5"]
+material = SubResource("StandardMaterial3D_1m2ag")
+size = Vector3(0.2799414, 0.77387697, 0.4034619)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2jft0"]
+material = SubResource("StandardMaterial3D_1m2ag")
+size = Vector3(0.35159668, 1.1043946, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ol63v"]
+material = SubResource("StandardMaterial3D_1m2ag")
+size = Vector3(0.43, 0.6551758, 0.3612451)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ambiy"]
+size = Vector3(0.8, 1, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3e3n7"]
+albedo_color = Color(1, 0.7290856, 0.46431875, 1)
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.57
+
+[sub_resource type="BoxMesh" id="BoxMesh_qxims"]
+material = SubResource("StandardMaterial3D_3e3n7")
+size = Vector3(0.2, 0.2, 0.2)
+
+[node name="SmallIronOre" type="StaticBody3D" unique_id=1076044970 node_paths=PackedStringArray("hitbox", "health")]
+collision_layer = 4128
+script = ExtResource("1_2jft0")
+hitbox = NodePath("HitboxComponent")
+health = NodePath("HealthComponent")
+resources = Array[ExtResource("2_ol63v")]([SubResource("Resource_l42fl")])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1785671373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_klosm")
+
+[node name="Model" type="Node3D" parent="." unique_id=1652071022]
+script = ExtResource("4_wqt4k")
+metadata/_custom_type_script = "uid://c8u2eet58yo8w"
+
+[node name="Rock" type="MeshInstance3D" parent="Model" unique_id=620367458]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.13122894, 0.33341008, 0.05701816)
+mesh = SubResource("BoxMesh_klosm")
+
+[node name="Rock4" type="MeshInstance3D" parent="Model" unique_id=1066404778]
+transform = Transform3D(-4.371139e-08, -8.742278e-08, -1, 0, -1, 8.742278e-08, -1, 3.821371e-15, 4.371139e-08, 0.15076728, 0.22000633, -0.12581417)
+mesh = SubResource("BoxMesh_3mwi5")
+
+[node name="Rock2" type="MeshInstance3D" parent="Model" unique_id=407484866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06425397, 0.38168186, -0.16723734)
+mesh = SubResource("BoxMesh_2jft0")
+
+[node name="Rock3" type="MeshInstance3D" parent="Model" unique_id=893793142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14088973, 0.2513875, 0.10313724)
+mesh = SubResource("BoxMesh_ol63v")
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=1688901789 node_paths=PackedStringArray("health_component")]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("5_vtqqw")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://b7pv018jrri6x"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=595740481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_ambiy")
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=182506917]
+script = ExtResource("6_rbukq")
+max_health = 18.0
+free_on_kill = false
+metadata/_custom_type_script = "uid://c17h6qqplocbk"
+
+[node name="Particles" type="CPUParticles3D" parent="." unique_id=451267769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45430684, 0)
+emitting = false
+amount = 12
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("BoxMesh_qxims")
+spread = 180.0
+flatness = 0.57
+initial_velocity_min = 2.0
+initial_velocity_max = 4.0
