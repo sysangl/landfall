@@ -63,11 +63,11 @@ func _attempt_production(_args=null):
 	print('recipe %s' % current_recipe.id)
 	for r in current_recipe.item_input: 
 		input_inventory.remove_resource_by_id(r.resource.id, r.quantity)
+	await  get_tree().create_timer(current_recipe.time_to_produce).timeout
 	for r in current_recipe.item_output:
 		output_inventory.add_resource(r.resource, r.quantity)
 	produced.emit()
 	print('produced')
-	await  get_tree().create_timer(current_recipe.time_to_produce).timeout
 	_working = false
 	_attempt_production()
 
