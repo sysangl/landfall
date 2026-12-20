@@ -8,8 +8,8 @@ signal power_input_updated
 @export var on := true
 
 @export var recipes: Array[RecipeData] = []
-@export var input_inventory:Inventory=Inventory.new()
-@export var output_inventory:Inventory=Inventory.new()
+var input_inventory:Inventory
+var output_inventory:Inventory
 
 @export var power_required :float = 0.0
 
@@ -27,6 +27,8 @@ func _structure_ready() -> void:
 	for pr in recipes:
 		max_input = max(max_input, pr.item_input.size())
 		max_output = max(max_output, pr.item_output.size())
+	input_inventory = Inventory.new()
+	output_inventory = Inventory.new()
 	input_inventory.max_slots = max_input
 	input_inventory.build_inventory()
 	output_inventory.max_slots = max_output

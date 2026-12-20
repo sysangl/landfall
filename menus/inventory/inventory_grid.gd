@@ -13,9 +13,13 @@ var _is_setup = false
 
 func setup(inventory:Inventory)->void:
 	grid.columns = grid_columns
-	if inventory != _inventory:
-		_inventory = inventory
+	if inventory != _inventory and _is_setup:
+		_inventory.item_added.disconnect(_on_slot_update)
+		_inventory.item_removed.disconnect(_on_slot_update)
+		_inventory.item_updated.disconnect(_on_slot_update)
+		_is_setup = false
 	if not _is_setup:
+		_inventory = inventory
 		_is_setup = true
 		_inventory.item_added.connect(_on_slot_update)
 		_inventory.item_removed.connect(_on_slot_update)
