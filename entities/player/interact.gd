@@ -108,8 +108,9 @@ func _build_left_click():
 			Global.world_root.add_child(structure)
 			structure.add_to_group("player_structures")
 			structure.global_transform = marker.global_transform
-			for ra in _selected_structure.material_requirements:
-				Global.player_node.inventory.remove_resource_by_id(ra.resource.id, ra.quantity)
+			if !Settings.no_build_reqs:
+				for ra in _selected_structure.material_requirements:
+					Global.player_node.inventory.remove_resource_by_id(ra.resource.id, ra.quantity)
 			_current_structure = structure
 			structure.load_data(_selected_structure)
 		else:
@@ -143,6 +144,8 @@ func _on_selected_structure(sd: StructureData):
 	marker.add_child(stb)
 
 func _enough_resources(structure_data:StructureData)->bool:
+	if Settings.no_build_reqs:
+		return true
 	for ra in structure_data.material_requirements:
 		if !Global.player_node.inventory.has_resource(ra.resource.id, ra.quantity):
 			return false

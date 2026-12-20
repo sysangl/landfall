@@ -17,6 +17,11 @@ func _ready() -> void:
 		func(): return ['toggle','on','off']
 	)
 
+	LimboConsole.register_command(_change_build_reqs, "cheats no_build_requirements", "Bypass the build material requirements")
+	LimboConsole.add_argument_autocomplete_source("cheats no_build_requirements", 0,
+		func(): return ['toggle','on','off']
+	)
+
 func _give_player_item(resource_id:String, amount:int):
 	if Global.player_node:
 		var r = ResourceRegistry.get_resource(resource_id)
@@ -45,3 +50,14 @@ func _change_insta_build(option:String):
 			Settings.instant_build = true
 		_:
 			LimboConsole.error("[cheats instant_build] %s is not a valid option" % option)
+
+func _change_build_reqs(option:String):
+	match option:
+		'toggle':
+			Settings.no_build_reqs = !Settings.no_build_reqs
+		'on':
+			Settings.no_build_reqs = true
+		'off':
+			Settings.no_build_reqs = true
+		_:
+			LimboConsole.error("[cheats no_build_requirements] %s is not a valid option" % option)
