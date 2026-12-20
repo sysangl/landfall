@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody3D
 
-@export var inventory : Inventory
+var inventory : Inventory
 
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _camera: Camera3D = $CameraPivot/CameraArm/Camera3D
@@ -29,6 +29,14 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 	GlobalInput.connect("camera_zoom", _change_camera_zoom)
+	
+	if inventory == null:
+		inventory = Inventory.new()
+		inventory.max_slots = 6
+		inventory.max_stack_size = 40
+		inventory.build_inventory()
+	
+	$GUI.setup()
 
 func _change_camera_zoom(zoom_in:bool = true):
 	if zoom_in:

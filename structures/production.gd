@@ -13,6 +13,8 @@ var output_inventory:Inventory
 
 @export var power_required :float = 0.0
 
+@export var inventory_size :int = 20
+
 var _working:= false
 
 var _production_progress = 0.0
@@ -29,8 +31,10 @@ func _structure_ready() -> void:
 		max_output = max(max_output, pr.item_output.size())
 	input_inventory = Inventory.new()
 	output_inventory = Inventory.new()
+	input_inventory.max_stack_size = inventory_size
 	input_inventory.max_slots = max_input
 	input_inventory.build_inventory()
+	output_inventory.max_stack_size = inventory_size
 	output_inventory.max_slots = max_output
 	output_inventory.build_inventory()
 	input_inventory.item_added.connect(_attempt_production)

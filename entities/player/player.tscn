@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://ttq0tkcsbpav" path="res://entities/player/player.gd" id="1_symyc"]
 [ext_resource type="PackedScene" uid="uid://fikw80l0q6x5" path="res://entities/player/ui.tscn" id="2_26q78"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_sglur"]
-[ext_resource type="Script" uid="uid://cjcdq402736cw" path="res://scripts/inventory_data.gd" id="3_a1qjk"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_bls4j"]
 [ext_resource type="Shader" uid="uid://di4j10pgl6125" path="res://assets/shaders/scanner_pulse.gdshader" id="4_a1qjk"]
 [ext_resource type="Script" uid="uid://baf0k7lsjxdcq" path="res://entities/player/interact.gd" id="5_fkugw"]
@@ -12,13 +11,6 @@
 [ext_resource type="Script" uid="uid://del2pjlymsyqs" path="res://entities/player/attack_origin.gd" id="9_bectd"]
 [ext_resource type="Shader" uid="uid://bx3f83vgaa8jr" path="res://assets/shaders/grid_triplanar.gdshader" id="9_wvtmh"]
 [ext_resource type="AudioStream" uid="uid://c8v0f28vt6ema" path="res://assets/audio/armament_pop.wav" id="10_7thud"]
-[ext_resource type="Script" uid="uid://gsd05ieo8dme" path="res://components/inventory.gd" id="15_gx6sm"]
-
-[sub_resource type="Resource" id="Resource_j3ovn"]
-script = ExtResource("15_gx6sm")
-max_slots = 6
-max_stack_size = 40
-metadata/_custom_type_script = "uid://gsd05ieo8dme"
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bectd"]
 radius = 0.7271378
@@ -82,7 +74,6 @@ edge_fade = 1e-05
 collision_layer = 2
 collision_mask = 29
 script = ExtResource("1_symyc")
-inventory = SubResource("Resource_j3ovn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=978085086]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6862491, 0)

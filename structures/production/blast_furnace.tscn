@@ -92,6 +92,7 @@ collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_6yp7o")
 recipes = Array[ExtResource("2_x73ao")]([ExtResource("3_32yhb")])
+inventory_size = 50
 health_component = NodePath("HealthComponent")
 hitbox_component = NodePath("HitboxComponent")
 meshes = NodePath("Node3D")

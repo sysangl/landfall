@@ -22,7 +22,7 @@ extends Control
 
 var open_menus = Global.open_menus
 
-func _ready() -> void:
+func setup() -> void:
 	pause_menu.hide()
 	GlobalInput.connect('toggle_pause_menu', _toggle_pause_menu)
 	
