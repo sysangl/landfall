@@ -22,7 +22,10 @@ func run():
 	_chunk_bounds = MeshInstance3D.new()
 	_chunk_bounds.mesh = BoxMesh.new()
 	_chunk_bounds.mesh.size = Vector3(Global.world_director.chunk_side_length, 100,Global.world_director.chunk_side_length)
-	_chunk_bounds.mesh.material = preload("res://assets/materials/chunk_boundary.tres")
+	_chunk_bounds.set_surface_override_material(0,preload("res://assets/materials/chunk_boundary.tres"))
+	_chunk_bounds.mesh.flip_faces = true
+	add_child(_chunk_bounds)
+	_chunk_bounds.hide()
 
 func render_chunks(chunk_coord:Vector2i, load_radius:int = 3):
 	var loaded_chunk_count = (2*load_radius + 1)**2

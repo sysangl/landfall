@@ -26,6 +26,8 @@ func _ready() -> void:
 	LimboConsole.add_argument_autocomplete_source("cheats fog_of_war", 0,
 		func(): return ['toggle','on','off']
 	)
+	
+	LimboConsole.register_command(_chunk_boundaries, "debug toggle_chunk_boundaries")
 
 func _give_player_item(resource_id:String, amount:int):
 	if Global.player_node:
@@ -87,3 +89,7 @@ func _fog_of_war(option:String):
 			LimboConsole.error("[cheats fog_of_war] %s is not a valid option" % option)
 			return
 	LimboConsole.print_line("[cheats fog_of_war] set to %s" % Global.environment_director.wenvironment.environment.volumetric_fog_enabled)
+
+func _chunk_boundaries():
+	Global.chunk_director._toggle_chunk_boundaries()
+	LimboConsole.print_line("[debug toggle_chunk_boundaries] toggled")

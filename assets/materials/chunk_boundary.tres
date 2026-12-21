@@ -5,6 +5,7 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_ue2ad")
-shader_parameter/grid_colour = Color(0, 0, 0, 1)
-shader_parameter/grid_thickness = 2.0
-shader_parameter/unit = 1.0
+shader_parameter/line_width = 0.010000000475
+shader_parameter/unit = 4.00000019
+shader_parameter/line_color = Color(1, 0.5827591, 0.5642529, 1)
+shader_parameter/fill_color = Color(0, 0, 0, 0)

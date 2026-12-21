@@ -1,20 +1,19 @@
 shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, unshaded;
+render_mode unshaded;
 
-uniform vec4 grid_colour: source_color;
-uniform float grid_thickness = 2.0;
-uniform float unit = 1.0;
+uniform float line_width : hint_range(0.0, 1.0) = 0.04;
+uniform float unit : hint_range(0.0, 10.0) = 1.0;
+uniform vec4 line_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform vec4 fill_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 
 void fragment() {
-	vec4 world_pos = INV_VIEW_MATRIX * vec4(VERTEX,1.0);
-	vec3 pos = world_pos.xyz;
-	vec3 threshold = fwidth(VERTEX) * grid_thickness * .5/unit;
-	vec3 pos_wrapped = VERTEX/unit;
-	vec3 lines = step(fract(-pos_wrapped), threshold) + step(fract(pos_wrapped), threshold);
-	float line = clamp(max(lines.x, lines.y), 0.0, 1.0);
+	// Calculate world position
+	vec3 world_pos = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	vec3 grid_pos = mod(world_pos.xyz + unit * 0.5, unit) / unit - 0.5;
+	grid_pos = abs(grid_pos) * 2.0;
+	float line = min(min(step(line_width, grid_pos.x), step(line_width, grid_pos.y)), step(line_width, grid_pos.z));
 
-
-	ALPHA = clamp(grid_colour.a * line, 0.0, 1.0);
-	ALBEDO = grid_colour.rgb;
-	
+	ALBEDO = mix(line_color.rgb, fill_color.rgb, line);
+	ALPHA = mix(line_color.a, fill_color.a, line);
+	EMISSION = ALBEDO * 5.0;
 }
