@@ -38,7 +38,7 @@ func render_chunks(chunk_coord:Vector2i, load_radius:int = 3):
 	load_chunks.emit(new_loaded_chunks)
 	loaded_chunks = new_loaded_chunks
 	
-	#update_chunks.emit()
+	update_chunks.emit()
 
 func _process(_delta: float) -> void:
 	if Global.player_node:
