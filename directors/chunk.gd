@@ -9,11 +9,20 @@ var primed_chunks:Array[Vector2i] = []
 
 var player_chunk_position : Vector2i = Vector2i.ZERO
 
+var _chunk_bounds_shown:= false
+var _chunk_bounds:MeshInstance3D
+
 
 func _ready() -> void:
 	priority = 10
 	Global.chunk_director = self
 	#Global.connect('player_loaded', _register_player)
+
+func run():
+	_chunk_bounds = MeshInstance3D.new()
+	_chunk_bounds.mesh = BoxMesh.new()
+	_chunk_bounds.mesh.size = Vector3(Global.world_director.chunk_side_length, 100,Global.world_director.chunk_side_length)
+	_chunk_bounds.mesh.material = preload("res://assets/materials/chunk_boundary.tres")
 
 func render_chunks(chunk_coord:Vector2i, load_radius:int = 3):
 	var loaded_chunk_count = (2*load_radius + 1)**2
@@ -35,3 +44,10 @@ func _process(_delta: float) -> void:
 			player_chunk_position = new_player_chunk_position
 			print('Moved into ', player_chunk_position)
 			render_chunks(player_chunk_position)
+			_chunk_bounds.global_position = Vector3(new_player_chunk_position.x * Global.world_director.chunk_side_length, 0, new_player_chunk_position.y * Global.world_director.chunk_side_length)
+			
+func _toggle_chunk_boundaries():
+	if _chunk_bounds_shown:
+		_chunk_bounds.hide()
+	else:
+		_chunk_bounds.show()

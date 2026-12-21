@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bm4kvqq01vtjr"]
+
+[ext_resource type="Shader" uid="uid://di7nswk63a1x" path="res://assets/shaders/chunk_boundary_grid.gdshader" id="1_ue2ad"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ue2ad")
+shader_parameter/grid_colour = Color(0, 0, 0, 1)
+shader_parameter/grid_thickness = 2.0
+shader_parameter/unit = 1.0
