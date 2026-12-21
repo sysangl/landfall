@@ -5,7 +5,7 @@ extends Director
 class_name ThreadedWorldDirector
 
 
-@export var height_scale: float =0
+@export var height_scale: float = 0.5
 
 @export var chunk_side_length: int = 100
 var chunk_size: Vector2i
@@ -68,11 +68,6 @@ func run()->void:
 	print('Running terrain generator')
 	height_noise.seed = Global.terrain_seed
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
-	#biome_noise.seed = Global.terrain_seed
-	#biome_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	#biome_noise.fractal_type = FastNoiseLite.FRACTAL_FBM
-	#biome_noise.fractal_octaves = 3
-	
 	
 
 func _process(_delta:float)->void:
@@ -120,7 +115,7 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 	chunk.idx = idx
 	chunk.coordinates = coords
 	chunk.mesh = chunk_mesh
-	#chunk.create_trimesh_collision()
+	chunk.call_deferred("create_convex_collision",false)
 	chunk.current_state = Chunk.STATE.LOADED
 	
 	# generate chunk features
@@ -128,12 +123,12 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 		seed(Global.terrain_seed + idx * i)
 
 		var feature = feature_list[rng.rand_weighted(feature_weights)].instantiate()
-		chunk.add_child(feature)
+		chunk.call_deferred("add_child",feature)
 		seed(Global.terrain_seed + idx * i)
 		var pos_x = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
 		seed(Global.terrain_seed - idx * i)
 		var pos_y = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
-		feature.position = Vector3i(pos_x, floori(get_height_at_coordinate(pos_x, pos_y)), pos_y )
+		feature.position = Vector3i(pos_x, floori(get_height_at_coordinate(chunk_side_length*coords.x+pos_x, chunk_side_length*coords.y+pos_y)), pos_y )
 		seed(Global.terrain_seed - i**2)
 		feature.rotation.y = PI/2 * randi_range(-3,3)
 
@@ -141,12 +136,12 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 		seed(Global.terrain_seed * idx * i)
 
 		var resource = resource_list[rng.rand_weighted(resource_weights)].instantiate()
-		chunk.add_child(resource)
+		chunk.call_deferred("add_child", resource)
 		seed(Global.terrain_seed * idx * i + feature_count)
 		var pos_x = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
 		seed(Global.terrain_seed * idx * i - feature_count)
 		var pos_y = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
-		resource.position = Vector3i(pos_x, floori(get_height_at_coordinate(pos_x, pos_y)), pos_y )
+		resource.position = Vector3i(pos_x, floori(get_height_at_coordinate(chunk_side_length*coords.x+pos_x, chunk_side_length*coords.y+pos_y)), pos_y )
 		seed(Global.terrain_seed * i**2)
 		resource.rotation.y = PI/2 * randi_range(-3,3)
 	
