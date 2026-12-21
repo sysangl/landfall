@@ -52,7 +52,7 @@ func _change_insta_build(option:String):
 		'on':
 			Settings.instant_build = true
 		'off':
-			Settings.instant_build = true
+			Settings.instant_build = false
 		_:
 			LimboConsole.error("[cheats instant_build] %s is not a valid option" % option)
 			return
@@ -66,7 +66,7 @@ func _change_build_reqs(option:String):
 		'on':
 			Settings.no_build_reqs = true
 		'off':
-			Settings.no_build_reqs = true
+			Settings.no_build_reqs = false
 		_:
 			LimboConsole.error("[cheats no_build_requirements] %s is not a valid option" % option)
 			return
@@ -82,7 +82,7 @@ func _fog_of_war(option:String):
 		'on':
 			Global.environment_director.wenvironment.environment.volumetric_fog_enabled =  true
 		'off':
-			Global.environment_director.wenvironment.environment.volumetric_fog_enabled =  true
+			Global.environment_director.wenvironment.environment.volumetric_fog_enabled =  false
 		_:
 			LimboConsole.error("[cheats fog_of_war] %s is not a valid option" % option)
 			return
