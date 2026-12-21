@@ -5,7 +5,7 @@ extends Director
 class_name ThreadedWorldDirector
 
 
-@export var height_scale: float = 0.5
+@export var height_scale: float = 0
 
 @export var chunk_side_length: int = 100
 var chunk_size: Vector2i

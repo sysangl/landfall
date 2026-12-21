@@ -29,6 +29,7 @@ var colours = [
 	]
 
 var features = []
+var nav_mash := NavigationRegion3D.new()
 
 func _ready() -> void:
 	self.add_to_group('savable_terrain')
@@ -56,18 +57,23 @@ func _ready() -> void:
 	material.albedo_color = Color.DARK_OLIVE_GREEN
 	self.set_surface_override_material(0, material)
 	
+	add_child(nav_mash)
+	nav_mash.navigation_mesh = NavigationMesh.new()
+	nav_mash.bake_navigation_mesh()
+	
 	# TODO: Change to world size in chunks
 	if coordinates.x == 1:
-		_generate_boundary_wall(Vector3.RIGHT)
+		_generate_boundary_wall.call_deferred(Vector3.RIGHT)
 	if coordinates.y == 1:
-		_generate_boundary_wall(Vector3.BACK)
+		_generate_boundary_wall.call_deferred(Vector3.BACK)
 	if coordinates.x == -1:
-		_generate_boundary_wall(Vector3.LEFT)
+		_generate_boundary_wall.call_deferred(Vector3.LEFT)
 	if coordinates.y == -1:
-		_generate_boundary_wall(Vector3.FORWARD)
+		_generate_boundary_wall.call_deferred(Vector3.FORWARD)
 		
 
 func _generate_boundary_wall(side):
+	await nav_mash.bake_finished
 	var csl = Global.world_director.chunk_side_length
 	for i in range(csl/5):
 		var m = MeshInstance3D.new()
