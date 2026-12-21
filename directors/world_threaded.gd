@@ -12,7 +12,6 @@ var chunk_size: Vector2i
 
 @export var subdivides: int = 20
 
-
 var height_noise: FastNoiseLite = FastNoiseLite.new()
 var biome_noise: FastNoiseLite = preload("res://assets/noise/biome_noise.tres")
 

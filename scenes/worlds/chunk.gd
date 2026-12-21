@@ -72,7 +72,7 @@ func _generate_boundary_wall(side):
 	for i in range(csl/5):
 		var m = MeshInstance3D.new()
 		m.mesh = BoxMesh.new()
-		var ms = randi_range(6,10)
+		var ms = randi_range(6,16)
 		var dir:= Vector3.ZERO
 		if side == Vector3.RIGHT or side == Vector3.LEFT:
 			dir = Vector3.FORWARD
@@ -84,6 +84,7 @@ func _generate_boundary_wall(side):
 		m.position = (i*5-csl/2)*dir + (csl/2) * side
 		m.position.y += ms/2
 		m.rotation = Vector3(randf_range(0.0,2.0),randf_range(0.0,2.0),randf_range(0.0,2.0))
+		m.create_convex_collision()
 	
 	
 func _on_load(coords:Array[Vector2i]):

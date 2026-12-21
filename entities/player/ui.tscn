@@ -8,15 +8,18 @@
 [ext_resource type="PackedScene" uid="uid://4q4wathkyft" path="res://menus/production_ui.tscn" id="12_7seos"]
 [ext_resource type="PackedScene" uid="uid://dwi4b4fgpgs60" path="res://menus/inventory/inventory.tscn" id="13_8blfd"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o0h8l"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_e18rm"]
+sky_top_color = Color(0.5012307, 0.57497424, 0.673418, 1)
+sky_horizon_color = Color(0.14721355, 0.15098578, 0.15853903, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.14901961, 0.15294118, 0.15686275, 1)
 
-[sub_resource type="Sky" id="Sky_yvxyg"]
-sky_material = SubResource("ProceduralSkyMaterial_o0h8l")
+[sub_resource type="Sky" id="Sky_v7vch"]
+sky_material = SubResource("ProceduralSkyMaterial_e18rm")
 
 [sub_resource type="Environment" id="Environment_1redy"]
 background_mode = 2
-background_color = Color(0.7641762, 0.91535425, 0.9652749, 1)
-sky = SubResource("Sky_yvxyg")
+sky = SubResource("Sky_v7vch")
 ambient_light_source = 3
 tonemap_mode = 1
 sdfgi_use_occlusion = true

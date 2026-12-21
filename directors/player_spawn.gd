@@ -34,7 +34,7 @@ func run():
 
 	
 	var spawn_chunk = Global.global_to_chunk_coord(spawn_coordinates)
-	Global.chunk_director.render_chunks(spawn_chunk, 1)
+	Global.chunk_director.render_chunks(spawn_chunk, 0)
 	_spawn_coordinates = spawn_coordinates
 	
 func spawn_player():	

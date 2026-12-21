@@ -26,7 +26,7 @@ func run():
 	_chunk_bounds.mesh.flip_faces = true
 	add_child(_chunk_bounds)
 	_chunk_bounds.hide()
-	render_chunks(Vector2i(0,0), 5)
+	render_chunks(Vector2i(0,0), 1)
 
 func render_chunks(chunk_coord:Vector2i, load_radius:int = 3):
 	var loaded_chunk_count = (2*load_radius + 1)**2
