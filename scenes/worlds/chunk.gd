@@ -49,17 +49,42 @@ func _ready() -> void:
 	fog.size = Vector3(Global.world_director.chunk_side_length,20,Global.world_director.chunk_side_length)
 	fog.material = preload("res://assets/materials/fog_of_war.tres")
 	self.add_child(fog)
-	#
-	#var sb = StaticBody3D.new()
-	#var c = CollisionShape3D.new()
-	#var s = Shape3D.new()
 	
 	
 	var material = StandardMaterial3D.new()
 	seed(Global.terrain_seed + idx)
 	material.albedo_color = Color.DARK_OLIVE_GREEN
 	self.set_surface_override_material(0, material)
+	
+	# TODO: Change to world size in chunks
+	if coordinates.x == 1:
+		_generate_boundary_wall(Vector3.RIGHT)
+	if coordinates.y == 1:
+		_generate_boundary_wall(Vector3.BACK)
+	if coordinates.x == -1:
+		_generate_boundary_wall(Vector3.LEFT)
+	if coordinates.y == -1:
+		_generate_boundary_wall(Vector3.FORWARD)
+		
 
+func _generate_boundary_wall(side):
+	var csl = Global.world_director.chunk_side_length
+	for i in range(csl/5):
+		var m = MeshInstance3D.new()
+		m.mesh = BoxMesh.new()
+		var ms = randi_range(6,10)
+		var dir:= Vector3.ZERO
+		if side == Vector3.RIGHT or side == Vector3.LEFT:
+			dir = Vector3.FORWARD
+		elif side == Vector3.FORWARD or side == Vector3.BACK:
+			dir = Vector3.RIGHT
+			
+		m.mesh.size = Vector3(ms,ms,ms)
+		add_child(m)
+		m.position = (i*5-csl/2)*dir + (csl/2) * side
+		m.position.y += ms/2
+		m.rotation = Vector3(randf_range(0.0,2.0),randf_range(0.0,2.0),randf_range(0.0,2.0))
+	
 	
 func _on_load(coords:Array[Vector2i]):
 	if self.coordinates in coords:
