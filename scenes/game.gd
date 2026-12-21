@@ -21,6 +21,11 @@ func _ready() -> void:
 	LimboConsole.add_argument_autocomplete_source("cheats no_build_requirements", 0,
 		func(): return ['toggle','on','off']
 	)
+	
+	LimboConsole.register_command(_fog_of_war, "cheats fog_of_war", "Toggle the fog of war")
+	LimboConsole.add_argument_autocomplete_source("cheats fog_of_war", 0,
+		func(): return ['toggle','on','off']
+	)
 
 func _give_player_item(resource_id:String, amount:int):
 	if Global.player_node:
@@ -66,3 +71,19 @@ func _change_build_reqs(option:String):
 			LimboConsole.error("[cheats no_build_requirements] %s is not a valid option" % option)
 			return
 	LimboConsole.print_line("[cheats no_build_requirements] set to %s" % Settings.no_build_reqs)
+
+func _fog_of_war(option:String):
+	if !Global.environment_director:
+		LimboConsole.print_line("[cheats fog_of_war] not in game")
+		
+	match option:
+		'toggle':
+			Global.environment_director.wenvironment.environment.volumetric_fog_enabled =  !Global.environment_director.wenvironment.environment.volumetric_fog_enabled
+		'on':
+			Global.environment_director.wenvironment.environment.volumetric_fog_enabled =  true
+		'off':
+			Global.environment_director.wenvironment.environment.volumetric_fog_enabled =  true
+		_:
+			LimboConsole.error("[cheats fog_of_war] %s is not a valid option" % option)
+			return
+	LimboConsole.print_line("[cheats fog_of_war] set to %s" % Global.environment_director.wenvironment.environment.volumetric_fog_enabled)

@@ -12,6 +12,7 @@ var sun_moon := DirectionalLight3D.new()
 
 func _ready() -> void:
 	priority = 0
+	Global.environment_director = self
 	
 func run():
 	wenvironment.environment = environment
