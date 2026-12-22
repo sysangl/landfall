@@ -17,7 +17,6 @@ var player_chunk_position : Vector2i = Vector2i.ZERO
 var _chunk_bounds_shown:= false
 var _chunk_bounds:MeshInstance3D
 
-
 @export var height_scale: float = 0
 
 @export var chunk_side_length: int = 100
@@ -25,6 +24,7 @@ var chunk_size: Vector2i
 
 @export var subdivides: int = 20
 
+var rng = RandomNumberGenerator.new()
 var height_noise: FastNoiseLite = FastNoiseLite.new()
 var biome_noise: FastNoiseLite = preload("res://assets/noise/biome_noise.tres")
 
@@ -54,10 +54,9 @@ var resource_list = []
 var resource_weights = []
 
 
-
-var rng = RandomNumberGenerator.new()
-
 var nav_mash := NavigationRegion3D.new()
+
+var _chunks_to_generate:int=0
 
 
 func _ready() -> void:
@@ -83,9 +82,7 @@ func run()->void:
 	print('Running terrain generator')
 	height_noise.seed = Global.terrain_seed
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
-	add_child(nav_mash)
-	nav_mash.navigation_mesh = NavigationMesh.new()
-	nav_mash.bake_navigation_mesh()
+	Global.world_root.add_child(nav_mash)
 	
 	_chunk_bounds = MeshInstance3D.new()
 	_chunk_bounds.mesh = BoxMesh.new()
@@ -129,7 +126,7 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 	for i in range(vertex_count):
 		var vertex = vertices[i]
 		var height_value = height_noise.get_noise_2d(chunk_side_length*coords.x +vertex.x ,chunk_side_length*coords.y+ vertex.z)
-		vertex.y = height_value * height_scale # clamp(height_scale/2, height_value * height_scale, height_scale) - height_scale/2
+		vertex.y = height_value * height_scale
 		vertices[i] = vertex
 	
 	mesh_data[Mesh.ARRAY_VERTEX] = vertices
@@ -179,6 +176,11 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 func chunk_generation_finished(chunk:Chunk):
 	Global.add_child(chunk)
 	rendered_chunk.emit()
+	_chunks_to_generate -= 1
+	if _chunks_to_generate == 0:
+		nav_mash.navigation_mesh = NavigationMesh.new()
+		nav_mash.bake_navigation_mesh()
+		Global.spawn_player.emit()
 
 func get_height_at_coordinate(x:float, z:float) -> float:
 	var height_value = height_noise.get_noise_2d(x,z)
@@ -187,7 +189,9 @@ func get_height_at_coordinate(x:float, z:float) -> float:
 func render_chunks(chunk_coord:Vector2i, load_radius:int = 3):
 	var loaded_chunk_count = (2*load_radius + 1)**2
 	var new_loaded_chunks:Array[Vector2i] = []
-	rendering_chunks.emit((2*load_radius+1)**2)
+	_chunks_to_generate = (2*load_radius+1)**2
+	print('Generating %s chunks' % _chunks_to_generate)
+	rendering_chunks.emit()
 	for i in range(loaded_chunk_count):
 		var chunk = Global.chunk_idx_to_chunk_coord(i) + chunk_coord
 		if chunk not in primed_chunks and chunk not in loaded_chunks:
@@ -198,7 +202,6 @@ func render_chunks(chunk_coord:Vector2i, load_radius:int = 3):
 	
 	update_chunks.emit()
 
-			
 func _toggle_chunk_boundaries():
 	if _chunk_bounds_shown:
 		_chunk_bounds.hide()
