@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://dabqax4g0bamm"]
-
-[ext_resource type="Script" uid="uid://m4ve1u1uo0kf" path="res://entities/enemies/base_enemy.gd" id="1_20vb3"]
-
-[node name="BaseEnemy" type="CharacterBody3D" unique_id=471136010]
-script = ExtResource("1_20vb3")

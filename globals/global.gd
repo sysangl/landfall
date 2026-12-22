@@ -40,7 +40,7 @@ signal spawn_player
 @warning_ignore("unused_signal")
 signal player_loaded
 var player_node: Player
-
+var player_base_position : Vector3 = Vector3.ZERO
 
 ## World Vars
 var terrain_seed :int = randi()

@@ -30,6 +30,7 @@ func run():
 			break
 		await get_tree().create_timer(0.5).timeout
 	
+	Global.player_base_position = spawn_coordinates
 	_spawn_coordinates = spawn_coordinates
 	
 func spawn_player():	

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dabqax4g0bamm"]
+
+[ext_resource type="Script" uid="uid://m4ve1u1uo0kf" path="res://entities/enemies/enemy.gd" id="1_owq46"]
+[ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="2_wqcwe"]
+[ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="3_5lf1o"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qxims"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ambiy"]
+material = SubResource("StandardMaterial3D_qxims")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_klosm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+
+[node name="Enemy" type="CharacterBody3D" unique_id=471136010]
+collision_layer = 4
+collision_mask = 27
+script = ExtResource("1_owq46")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1050494652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_ambiy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1917251851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_klosm")
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=416665444 node_paths=PackedStringArray("health_component")]
+collision_layer = 4
+collision_mask = 258
+script = ExtResource("2_wqcwe")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://b7pv018jrri6x"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=7658146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_klosm")
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=310283949]
+script = ExtResource("3_5lf1o")
+metadata/_custom_type_script = "uid://c17h6qqplocbk"
