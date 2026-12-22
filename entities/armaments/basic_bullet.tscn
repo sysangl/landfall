@@ -15,6 +15,19 @@ emission_enabled = true
 emission = Color(1, 0.5294118, 0, 1)
 emission_energy_multiplier = 16.0
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vta1n"]
+angle_min = -720.0
+angle_max = 720.0
+spread = 180.0
+initial_velocity_max = 2.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_klosm"]
+material = SubResource("StandardMaterial3D_imog8")
+radius = 0.02
+height = 0.04
+radial_segments = 4
+rings = 1
+
 [node name="Area3D" type="Area3D" unique_id=2091946834]
 collision_layer = 0
 collision_mask = 20
@@ -27,3 +40,12 @@ shape = SubResource("BoxShape3D_klosm")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("CylinderMesh_klosm")
 surface_material_override/0 = SubResource("StandardMaterial3D_imog8")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1566107106]
+emitting = false
+amount = 16
+lifetime = 0.15000000000000002
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_vta1n")
+draw_pass_1 = SubResource("SphereMesh_klosm")
