@@ -1,6 +1,7 @@
 extends Control
 
 @onready var label: Label = $Label
+@onready var pbar : ProgressBar = $ProgressBar
 
 var _chunk_target:int = 0
 
@@ -13,9 +14,12 @@ func setup():
 func _start_chunk_render(amount:int):
 	_chunk_target = amount
 	label.text = "Rendering Chunks"
+	pbar.max_value = amount
 
 func _on_chunk_render():
-	label.text = "Rendering Chunk %s/%s" % [_chunk_target - Global.world_director._chunks_to_generate, _chunk_target]
+	var chunks = _chunk_target - Global.world_director._chunks_to_generate
+	label.text = "Rendering Chunk %s/%s" % [chunks, _chunk_target]
+	pbar.value = chunks
 
 func _on_baking_nav_mesh():
 	label.text = "Baking Navigation Mesh"
