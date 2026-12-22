@@ -54,7 +54,7 @@ var resource_list = []
 var resource_weights = []
 
 
-var nav_mash := NavigationRegion3D.new()
+var nav_region := NavigationRegion3D.new()
 
 var _chunks_to_generate:int=0
 
@@ -76,13 +76,13 @@ func _ready() -> void:
 	resource_weights = resources.values()
 	
 	Global.world_director = self
-
+	add_child(nav_region)
 
 func run()->void:
 	print('Running terrain generator')
 	height_noise.seed = Global.terrain_seed
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
-	Global.world_root.add_child(nav_mash)
+	Global.world_root.add_child(nav_region)
 	
 	_chunk_bounds = MeshInstance3D.new()
 	_chunk_bounds.mesh = BoxMesh.new()
@@ -174,12 +174,13 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 	call_deferred('chunk_generation_finished', chunk)
 
 func chunk_generation_finished(chunk:Chunk):
-	Global.add_child(chunk)
+	nav_region.add_child(chunk)
 	rendered_chunk.emit()
 	_chunks_to_generate -= 1
+	print("%s chunks to go" % _chunks_to_generate)
 	if _chunks_to_generate == 0:
-		nav_mash.navigation_mesh = NavigationMesh.new()
-		nav_mash.bake_navigation_mesh()
+		nav_region.navigation_mesh = NavigationMesh.new()
+		nav_region.bake_navigation_mesh()
 		Global.spawn_player.emit()
 
 func get_height_at_coordinate(x:float, z:float) -> float:

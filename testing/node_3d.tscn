@@ -3,9 +3,6 @@
 [ext_resource type="Environment" uid="uid://0sb2o5p2fls4" path="res://scenes/worlds/base_world/base_environment.tres" id="1_xalmp"]
 [ext_resource type="Material" uid="uid://bm4kvqq01vtjr" path="res://assets/materials/chunk_boundary.tres" id="2_4qtuw"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_klosm"]
-size = Vector2(1000, 1000)
-
 [sub_resource type="FogMaterial" id="FogMaterial_klosm"]
 density = -8.0
 edge_fade = 1e-05
@@ -13,13 +10,15 @@ edge_fade = 1e-05
 [sub_resource type="BoxMesh" id="BoxMesh_klosm"]
 material = ExtResource("2_4qtuw")
 
+[sub_resource type="NavigationMesh" id="NavigationMesh_klosm"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_klosm"]
+size = Vector2(1000, 1000)
+
 [node name="Node3D" type="Node3D" unique_id=2049770075]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1689252440]
 environment = ExtResource("1_xalmp")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=537382685]
-mesh = SubResource("PlaneMesh_klosm")
 
 [node name="FogVolume" type="FogVolume" parent="." unique_id=427112625]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.61434, 0)
@@ -28,3 +27,9 @@ material = SubResource("FogMaterial_klosm")
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1286958549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("BoxMesh_klosm")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1213279420]
+navigation_mesh = SubResource("NavigationMesh_klosm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=537382685]
+mesh = SubResource("PlaneMesh_klosm")
