@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://cq4i7srqmhq8y" path="res://directors/objectives.gd" id="9_ca42v"]
 [ext_resource type="Script" uid="uid://b1d2gawg41g03" path="res://directors/production.gd" id="10_rysoc"]
 [ext_resource type="PackedScene" uid="uid://dseuh3vcegphn" path="res://menus/loading_screen/world_loading_screen.tscn" id="10_vtaks"]
+[ext_resource type="Script" uid="uid://4fycix41ahni" path="res://directors/enemy_waves.gd" id="11_kvpfn"]
 
 [node name="Game" type="Node3D" unique_id=832803722 node_paths=PackedStringArray("directors")]
 script = ExtResource("1_yqjtg")
@@ -43,6 +44,10 @@ metadata/_custom_type_script = "uid://cq4i7srqmhq8y"
 script = ExtResource("10_rysoc")
 disabled = true
 metadata/_custom_type_script = "uid://b1d2gawg41g03"
+
+[node name="EnemyWaves" type="Node3D" parent="Directors" unique_id=1383093506]
+script = ExtResource("11_kvpfn")
+metadata/_custom_type_script = "uid://4fycix41ahni"
 
 [node name="Control" type="Control" parent="." unique_id=1419273105]
 visible = false

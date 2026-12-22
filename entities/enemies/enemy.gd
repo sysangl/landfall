@@ -1,7 +1,7 @@
 extends CharacterBody3D
 class_name Enemy
 
-@export var speed:float
+@export var speed:float = 3
 
 var _nav_agent:=NavigationAgent3D.new()
 
