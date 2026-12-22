@@ -4,6 +4,19 @@ extends Director
 ## - Biomes[br]
 class_name ThreadedWorldDirector
 
+signal load_chunks(coords:Array[Vector2i])
+signal update_chunks
+signal rendering_chunks(amount:int)
+signal rendered_chunk
+
+var loaded_chunks:Array[Vector2i] = []
+var primed_chunks:Array[Vector2i] = []
+
+var player_chunk_position : Vector2i = Vector2i.ZERO
+
+var _chunk_bounds_shown:= false
+var _chunk_bounds:MeshInstance3D
+
 
 @export var height_scale: float = 0
 
@@ -44,6 +57,9 @@ var resource_weights = []
 
 var rng = RandomNumberGenerator.new()
 
+var nav_mash := NavigationRegion3D.new()
+
+
 func _ready() -> void:
 	priority = 11
 	chunk_size = Vector2i(chunk_side_length, chunk_side_length)
@@ -67,7 +83,18 @@ func run()->void:
 	print('Running terrain generator')
 	height_noise.seed = Global.terrain_seed
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
+	add_child(nav_mash)
+	nav_mash.navigation_mesh = NavigationMesh.new()
+	nav_mash.bake_navigation_mesh()
 	
+	_chunk_bounds = MeshInstance3D.new()
+	_chunk_bounds.mesh = BoxMesh.new()
+	_chunk_bounds.mesh.size = Vector3(chunk_side_length, 100,chunk_side_length)
+	_chunk_bounds.set_surface_override_material(0,preload("res://assets/materials/chunk_boundary.tres"))
+	_chunk_bounds.mesh.flip_faces = true
+	add_child(_chunk_bounds)
+	_chunk_bounds.hide()
+	render_chunks(Vector2i(0,0), 1)
 
 func _process(_delta:float)->void:
 	if not thread.is_alive() and chunk_queue.size() > 0:
@@ -77,13 +104,16 @@ func _process(_delta:float)->void:
 		var idx = Global.chunk_coord_to_chunk_idx(chunk)
 		thread.start(_thread_generate_chunk.bind(chunk,idx))
 
-func _terrain_generator():
-	while true:
-		semaphore.wait()
+	if Global.player_node:
+		var new_player_chunk_position = Vector2i(round(Global.player_node.global_position.x / chunk_size.x), round(Global.player_node.global_position.z / chunk_size.y))
+		if player_chunk_position != new_player_chunk_position:
+			player_chunk_position = new_player_chunk_position
+			print('Moved into ', player_chunk_position)
+			#render_chunks(player_chunk_position)
+			_chunk_bounds.global_position = Vector3(new_player_chunk_position.x * chunk_side_length, 0, new_player_chunk_position.y * chunk_side_length)
 
 func queue_generate_chunk(chunk:Vector2i):
 	chunk_queue.append(chunk)
-
 
 func _thread_generate_chunk(coords:Vector2i, idx:int):
 	var plane = PlaneMesh.new()
@@ -148,7 +178,29 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 
 func chunk_generation_finished(chunk:Chunk):
 	Global.add_child(chunk)
+	rendered_chunk.emit()
 
 func get_height_at_coordinate(x:float, z:float) -> float:
 	var height_value = height_noise.get_noise_2d(x,z)
 	return height_value * height_scale
+
+func render_chunks(chunk_coord:Vector2i, load_radius:int = 3):
+	var loaded_chunk_count = (2*load_radius + 1)**2
+	var new_loaded_chunks:Array[Vector2i] = []
+	rendering_chunks.emit((2*load_radius+1)**2)
+	for i in range(loaded_chunk_count):
+		var chunk = Global.chunk_idx_to_chunk_coord(i) + chunk_coord
+		if chunk not in primed_chunks and chunk not in loaded_chunks:
+			queue_generate_chunk(chunk)
+		new_loaded_chunks.append(chunk)
+	load_chunks.emit(new_loaded_chunks)
+	loaded_chunks = new_loaded_chunks
+	
+	update_chunks.emit()
+
+			
+func _toggle_chunk_boundaries():
+	if _chunk_bounds_shown:
+		_chunk_bounds.hide()
+	else:
+		_chunk_bounds.show()

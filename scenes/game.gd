@@ -91,5 +91,6 @@ func _fog_of_war(option:String):
 	LimboConsole.print_line("[cheats fog_of_war] set to %s" % Global.environment_director.wenvironment.environment.volumetric_fog_enabled)
 
 func _chunk_boundaries():
-	Global.chunk_director._toggle_chunk_boundaries()
+	# chunk_director
+	Global.world_director._toggle_chunk_boundaries()
 	LimboConsole.print_line("[debug toggle_chunk_boundaries] toggled")
