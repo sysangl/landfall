@@ -8,6 +8,8 @@ signal load_chunks(coords:Array[Vector2i])
 signal update_chunks
 signal rendering_chunks(amount:int)
 signal rendered_chunk
+signal finished_rendering_chunks
+signal baking_nav_mesh
 
 var loaded_chunks:Array[Vector2i] = []
 var primed_chunks:Array[Vector2i] = []
@@ -76,6 +78,7 @@ func _ready() -> void:
 	resource_weights = resources.values()
 	
 	Global.world_director = self
+	nav_region.navigation_mesh = NavigationMesh.new()
 	add_child(nav_region)
 
 func run()->void:
@@ -176,7 +179,9 @@ func chunk_generation_finished(chunk:Chunk):
 	_chunks_to_generate -= 1
 	print("%s chunks to go" % _chunks_to_generate)
 	if _chunks_to_generate == 0:
-		nav_region.navigation_mesh = NavigationMesh.new()
+		finished_rendering_chunks.emit()
+		baking_nav_mesh.emit()
+		await get_tree().create_timer(1).timeout
 		nav_region.bake_navigation_mesh()
 		Global.spawn_player.emit()
 
@@ -189,7 +194,7 @@ func render_chunks(chunk_coord:Vector2i, load_radius:int = 3):
 	var new_loaded_chunks:Array[Vector2i] = []
 	_chunks_to_generate = (2*load_radius+1)**2
 	print('Generating %s chunks' % _chunks_to_generate)
-	rendering_chunks.emit()
+	rendering_chunks.emit(_chunks_to_generate)
 	for i in range(loaded_chunk_count):
 		var chunk = Global.chunk_idx_to_chunk_coord(i) + chunk_coord
 		if chunk not in primed_chunks and chunk not in loaded_chunks:

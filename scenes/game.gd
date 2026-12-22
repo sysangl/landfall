@@ -1,8 +1,14 @@
 extends Node3D
 
+@export var loading_screen:PackedScene
+
 func _ready() -> void:
 	#Global.directors_loaded.connect(func(): Global.spawn_player.emit())
 	print('initialising Directors')
+	
+	var ls = loading_screen.instantiate()
+	add_child(ls)
+	ls.setup()
 	$Directors.initialise()
 
 	AudioManager.play_music(load("res://assets/audio/bgm/Sacred.mp3"))

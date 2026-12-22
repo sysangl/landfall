@@ -9,9 +9,11 @@
 [ext_resource type="Environment" uid="uid://0sb2o5p2fls4" path="res://scenes/worlds/base_world/base_environment.tres" id="8_ir15t"]
 [ext_resource type="Script" uid="uid://cq4i7srqmhq8y" path="res://directors/objectives.gd" id="9_ca42v"]
 [ext_resource type="Script" uid="uid://b1d2gawg41g03" path="res://directors/production.gd" id="10_rysoc"]
+[ext_resource type="PackedScene" uid="uid://dseuh3vcegphn" path="res://menus/loading_screen/world_loading_screen.tscn" id="10_vtaks"]
 
 [node name="Game" type="Node3D" unique_id=832803722]
 script = ExtResource("1_yqjtg")
+loading_screen = ExtResource("10_vtaks")
 
 [node name="BaseWorld" parent="." unique_id=2011435803 instance=ExtResource("1_uwrxv")]
 
@@ -47,8 +49,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="Control" unique_id=985879515]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
