@@ -183,7 +183,7 @@ func chunk_generation_finished(chunk:Chunk):
 		baking_nav_mesh.emit()
 		await get_tree().create_timer(1).timeout
 		nav_region.bake_navigation_mesh()
-		Global.spawn_player.emit()
+
 
 func get_height_at_coordinate(x:float, z:float) -> float:
 	var height_value = height_noise.get_noise_2d(x,z)

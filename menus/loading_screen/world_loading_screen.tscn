@@ -27,7 +27,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1610346153]
+[node name="Directors" type="ProgressBar" parent="." unique_id=691365407]
+custom_minimum_size = Vector2(512, 36)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -256.0
+offset_top = -280.0
+offset_right = 256.0
+offset_bottom = -244.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Progress" type="ProgressBar" parent="." unique_id=1610346153]
 custom_minimum_size = Vector2(512, 36)
 layout_mode = 1
 anchors_preset = 7
@@ -42,18 +57,27 @@ offset_bottom = -143.99951
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="Label" type="Label" parent="." unique_id=917737080]
-custom_minimum_size = Vector2(512, 512)
+[node name="DirectorsLabel" type="Label" parent="." unique_id=1895114986]
+custom_minimum_size = Vector2(512, 64)
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
+offset_left = -256.0
+offset_top = 256.0
+offset_right = 256.0
+offset_bottom = 320.00027
 grow_horizontal = 2
-grow_vertical = 2
 horizontal_alignment = 1
+
+[node name="ProgressLabel" type="Label" parent="." unique_id=917737080]
+custom_minimum_size = Vector2(512, 256)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -256.0
+offset_top = 360.0
+offset_right = 256.0
+offset_bottom = 616.0
+grow_horizontal = 2

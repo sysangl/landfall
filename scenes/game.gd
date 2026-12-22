@@ -1,15 +1,18 @@
 extends Node3D
+class_name GameRoot
 
 @export var loading_screen:PackedScene
+@export var directors : Directors
 
 func _ready() -> void:
-	#Global.directors_loaded.connect(func(): Global.spawn_player.emit())
+	Global.game_root = self
+	Global.directors_loaded.connect(func(): Global.spawn_player.emit())
 	print('initialising Directors')
 	
 	var ls = loading_screen.instantiate()
 	add_child(ls)
 	ls.setup()
-	$Directors.initialise()
+	directors.initialise()
 
 	AudioManager.play_music(load("res://assets/audio/bgm/Sacred.mp3"))
 

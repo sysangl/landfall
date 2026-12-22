@@ -6,6 +6,7 @@ var is_menu_open:
 	get():return !open_menus.is_empty()
 
 ## Game vars
+var game_root: GameRoot
 var current_stage:int = 0
 
 @warning_ignore("unused_signal")

@@ -11,9 +11,10 @@
 [ext_resource type="Script" uid="uid://b1d2gawg41g03" path="res://directors/production.gd" id="10_rysoc"]
 [ext_resource type="PackedScene" uid="uid://dseuh3vcegphn" path="res://menus/loading_screen/world_loading_screen.tscn" id="10_vtaks"]
 
-[node name="Game" type="Node3D" unique_id=832803722]
+[node name="Game" type="Node3D" unique_id=832803722 node_paths=PackedStringArray("directors")]
 script = ExtResource("1_yqjtg")
 loading_screen = ExtResource("10_vtaks")
+directors = NodePath("Directors")
 
 [node name="BaseWorld" parent="." unique_id=2011435803 instance=ExtResource("1_uwrxv")]
 
