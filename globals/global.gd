@@ -141,7 +141,7 @@ func get_selected_coords():
 	if collision:
 		var cx = int(collision.position.x-0.5)
 		var cz = int(collision.position.z-0.5)
-		return Vector3i(cx, 0, cz)
+		return Vector3(cx, 0, cz)
 	else:
 		return null
 	

@@ -29,7 +29,7 @@ func _start_chunk_render(amount:int):
 
 func _on_chunk_render():
 	var chunks = _chunk_target - Global.world_director._chunks_to_generate
-	plabel.text = "Rendering Chunk %s/%s" % [chunks, _chunk_target]
+	plabel.text = "Rendering Chunk %s/%s" % [chunks+1, _chunk_target]
 	pbar.value = chunks
 
 func _on_baking_nav_mesh():
