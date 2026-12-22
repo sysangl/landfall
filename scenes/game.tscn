@@ -36,10 +36,12 @@ metadata/_custom_type_script = "uid://bqh62j50bii2d"
 
 [node name="ObjectivesDirector" type="Node3D" parent="Directors" unique_id=1493823630]
 script = ExtResource("9_ca42v")
+disabled = true
 metadata/_custom_type_script = "uid://cq4i7srqmhq8y"
 
 [node name="ProductionDirector" type="Node3D" parent="Directors" unique_id=2120475936]
 script = ExtResource("10_rysoc")
+disabled = true
 metadata/_custom_type_script = "uid://b1d2gawg41g03"
 
 [node name="Control" type="Control" parent="." unique_id=1419273105]

@@ -148,24 +148,24 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 	
 	# generate chunk features
 	for i in range(feature_count):
-		seed(Global.terrain_seed + idx * i)
+		seed(Global.terrain_seed + (idx+1) * i)
 		var feature = feature_list[rng.rand_weighted(feature_weights)].instantiate()
 		chunk.call_deferred("add_child",feature)
-		seed(Global.terrain_seed + idx * i)
+		seed(Global.terrain_seed + (idx+1) * i)
 		var pos_x = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
-		seed(Global.terrain_seed - idx * i)
+		seed(Global.terrain_seed - (idx+1) * i)
 		var pos_y = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
 		feature.position = Vector3i(pos_x, floori(get_height_at_coordinate(chunk_side_length*coords.x+pos_x, chunk_side_length*coords.y+pos_y)), pos_y )
 		seed(Global.terrain_seed - i**2)
 		feature.rotation.y = PI/2 * randi_range(-3,3)
 
 	for i in range(resource_count):
-		seed(Global.terrain_seed * idx * i)
+		seed(Global.terrain_seed * (idx-1) * i)
 		var resource = resource_list[rng.rand_weighted(resource_weights)].instantiate()
 		chunk.call_deferred("add_child", resource)
-		seed(Global.terrain_seed * idx * i + feature_count)
+		seed(Global.terrain_seed * (idx-2) * i + feature_count)
 		var pos_x = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
-		seed(Global.terrain_seed * idx * i - feature_count)
+		seed(Global.terrain_seed * (idx-i) * i - feature_count)
 		var pos_y = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
 		resource.position = Vector3i(pos_x, floori(get_height_at_coordinate(chunk_side_length*coords.x+pos_x, chunk_side_length*coords.y+pos_y)), pos_y )
 		seed(Global.terrain_seed * i**2)
@@ -179,10 +179,10 @@ func chunk_generation_finished(chunk:Chunk):
 	_chunks_to_generate -= 1
 	print("%s chunks to go" % _chunks_to_generate)
 	if _chunks_to_generate == 0:
-		finished_rendering_chunks.emit()
 		baking_nav_mesh.emit()
-		await get_tree().create_timer(1).timeout
 		nav_region.bake_navigation_mesh()
+		await get_tree().create_timer(1).timeout
+		finished_rendering_chunks.emit()
 
 
 func get_height_at_coordinate(x:float, z:float) -> float:

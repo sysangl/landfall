@@ -32,7 +32,6 @@ func _process(delta: float) -> void:
 
 
 func add_trauma(amount:float=1.0)->void:
-	print('Adding trauma ', amount)
 	trauma = min(trauma + amount, 1.0)
 
 func _shake()->void:

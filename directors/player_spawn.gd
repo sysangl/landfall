@@ -30,11 +30,6 @@ func run():
 			break
 		await get_tree().create_timer(0.5).timeout
 	
-	
-
-	
-	var spawn_chunk = Global.global_to_chunk_coord(spawn_coordinates)
-	#Global.chunk_director.render_chunks(spawn_chunk, 0)
 	_spawn_coordinates = spawn_coordinates
 	
 func spawn_player():	
