@@ -34,9 +34,11 @@ func _spawn_wave(enemy_count:int=-1, increment_wave:bool=true):
 		wave_number += 1
 	if enemy_count <= 0:
 		wave_size = calculate_wave_size(wave_number)
+	else:
+		wave_size = enemy_count
 	print("Spawing wave #%s with %s enemies" % [wave_number, wave_size])
 	for i in wave_size:
-		var _enemy_spawn_position = Vector3(randi_range(0,10), randi_range(5,10) ,randi_range(0,10))
+		var _enemy_spawn_position = Vector3(randi_range(0,10),0,randi_range(0,10))
 		var e:Enemy = _enemy_scene.instantiate()
 		add_child(e)
 		e.global_position = _enemy_spawn_position
