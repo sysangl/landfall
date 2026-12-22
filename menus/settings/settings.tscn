@@ -124,6 +124,11 @@ layout_mode = 2
 text = "Scanner Pulse"
 action_selector = "scanner_pulse"
 
+[node name="Keybind14" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=1279478446 instance=ExtResource("3_jykqg")]
+layout_mode = 2
+text = "Open Map"
+action_selector = "map"
+
 [node name="Label" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer/Keybinds/HBoxContainer/Left" unique_id=1677509771]
 layout_mode = 2
 text = "Build Mode"

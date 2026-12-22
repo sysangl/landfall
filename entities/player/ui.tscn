@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://v5dfso0jvl15" path="res://entities/player/minimap_camera.gd" id="2_yvxyg"]
 [ext_resource type="PackedScene" uid="uid://c1paxrhsjt0ex" path="res://menus/build_menu/build_menu.tscn" id="4_v7vch"]
 [ext_resource type="Texture2D" uid="uid://dq7fhwwhfquec" path="res://assets/textures/cursors.png" id="8_kqh8x"]
+[ext_resource type="Script" uid="uid://ulmes7chgb3e" path="res://entities/player/world_map_camera.gd" id="8_o0h8l"]
 [ext_resource type="PackedScene" uid="uid://4q4wathkyft" path="res://menus/production_ui.tscn" id="12_7seos"]
 [ext_resource type="PackedScene" uid="uid://dwi4b4fgpgs60" path="res://menus/inventory/inventory.tscn" id="13_8blfd"]
 
@@ -227,3 +228,26 @@ grow_vertical = 2
 
 [node name="InventoryUI" parent="PlayerInventory" unique_id=353836069 instance=ExtResource("13_8blfd")]
 layout_mode = 1
+
+[node name="WorldMap" type="SubViewportContainer" parent="." unique_id=564160379]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="WorldMap" unique_id=907162680]
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="WorldMap/SubViewport" unique_id=1072017278]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 70, 0)
+cull_mask = 1048319
+environment = SubResource("Environment_1redy")
+projection = 1
+size = 50.0
+script = ExtResource("8_o0h8l")

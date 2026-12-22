@@ -14,6 +14,7 @@ extends Control
 @onready var o_banner = $MarginContainer/ObjectivesBanner
 @onready var _coordinates_display = $MarginContainer/Coordinates
 @onready var _build_menu = $MarginContainer/BuildMenu
+@onready var _world_map = $WorldMap
 
 @export var _player_inventory_panel : Panel
 @export var _player_inventory : InventoryUI
@@ -44,6 +45,8 @@ func setup() -> void:
 	_player_inventory.setup(_player.inventory)
 	
 	GlobalInput.connect('close_menu', _close_top_menu)
+	
+	GlobalInput.open_map.connect(_open_world_map)
 
 func _process(_delta: float) -> void:
 	if GlobalInput.show_cursor:
@@ -98,3 +101,7 @@ func _exit_to_main_menu():
 
 func _exit_to_desktop():
 	get_tree().quit()
+
+func _open_world_map():
+	_world_map.show()
+	open_menus.append(_world_map)

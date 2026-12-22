@@ -15,6 +15,7 @@ signal close_menu
 signal b_selected_structure(structure_data:StructureData)
 signal open_production_ui(structure: Structure)
 signal scanner_pulse
+signal open_map
 
 var show_cursor := true
 
@@ -80,11 +81,16 @@ func _process(_delta:float)->void:
 			_player_inventory_open = true
 			Global.update_view_mode(Global.ViewModes.GUI)
 			show_cursor = false
+		
+
 
 	## In interaction mode
 	if Global.view_mode == Global.ViewModes.NORMAL:
 		if Input.is_action_just_pressed("scanner_pulse"):
 			scanner_pulse.emit()
+		if Input.is_action_just_pressed("map"):
+			open_map.emit()
+			Global.update_view_mode(Global.ViewModes.GUI)
 		if not hovering_control:
 			if Input.is_action_just_pressed("zoom_in"):
 				camera_zoom.emit(true)
@@ -94,7 +100,6 @@ func _process(_delta:float)->void:
 				interact_hold_left_click.emit()
 			if Input.is_action_just_pressed("left_click"):
 				interact_left_click.emit()
-
 	## In Build Mode
 	elif Global.view_mode == Global.ViewModes.BUILD:
 		if not hovering_control:
