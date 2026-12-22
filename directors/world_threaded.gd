@@ -82,7 +82,6 @@ func run()->void:
 	print('Running terrain generator')
 	height_noise.seed = Global.terrain_seed
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
-	Global.world_root.add_child(nav_region)
 	
 	_chunk_bounds = MeshInstance3D.new()
 	_chunk_bounds.mesh = BoxMesh.new()
@@ -147,7 +146,6 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 	# generate chunk features
 	for i in range(feature_count):
 		seed(Global.terrain_seed + idx * i)
-
 		var feature = feature_list[rng.rand_weighted(feature_weights)].instantiate()
 		chunk.call_deferred("add_child",feature)
 		seed(Global.terrain_seed + idx * i)
@@ -160,7 +158,6 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 
 	for i in range(resource_count):
 		seed(Global.terrain_seed * idx * i)
-
 		var resource = resource_list[rng.rand_weighted(resource_weights)].instantiate()
 		chunk.call_deferred("add_child", resource)
 		seed(Global.terrain_seed * idx * i + feature_count)
