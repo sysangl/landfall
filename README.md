@@ -25,7 +25,7 @@ B - Toggle between Build and Normal mode<br>
 WASD - Move player relative to camera<br>
 Middle click drag - Rotate camera<br>
 ESC - Pause menu/Close topmost menu<br>
-\` (grave/backtick) - Game console
+&grave; (grave/backtick) - Game console
 
 ### Normal Mode
 Click - Interact/Shoot<br>
@@ -67,7 +67,7 @@ If you exit building mode, the structure stops building, to resume, enter Build 
 
 ## Game console
 You can use this console to give yourself items. <br>
-Enter `give <resource_id> <amount>` <br>
+Enter <code>give &lt;resource_id&gt; &lt;amount&gt;</code> <br>
 The resource ids should autocomplete. <br>
 Press enter to enter the command. <br>
-CLose the console by pressing \` again. <br>
+CLose the console by pressing &grave; again. <br>
