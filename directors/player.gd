@@ -11,6 +11,7 @@ func _ready() -> void:
 	priority = 8
 	Global.spawn_player.connect(spawn_player)
 	Global.player = PlayerData.new()
+	Global.player.inventory = Inventory.new(6,40)
 
 func run():
 	print('Finding spawn coordinates')

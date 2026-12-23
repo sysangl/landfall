@@ -20,7 +20,11 @@ signal fluid_inventory_full
 @export var max_tank_volume:int=100
 
 
-func _init() -> void:
+func _init(slot_count=-1, max_slot_size=-1) -> void:
+	if slot_count > 0:
+		max_slots = slot_count
+	if max_slot_size > 0:
+		max_stack_size = max_slot_size
 	build_inventory()
 	
 func build_inventory():
