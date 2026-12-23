@@ -64,7 +64,6 @@ func _process(delta: float) -> void:
 		if _current_structure:
 			var is_finished = _current_structure.build(delta)
 			if is_finished:
-				Global.world_director.nav_region.bake_navigation_mesh()
 				_current_structure = null
 	
 		if stb:

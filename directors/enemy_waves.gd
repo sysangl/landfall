@@ -30,6 +30,7 @@ func _start_waves():
 	wave_timer.start()
 
 func _spawn_wave(enemy_count:int=-1, increment_wave:bool=true):
+	Global.world_director.nav_region.bake_navigation_mesh()
 	if increment_wave:
 		wave_number += 1
 	if enemy_count <= 0:

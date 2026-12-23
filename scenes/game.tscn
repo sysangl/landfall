@@ -15,9 +15,9 @@
 [sub_resource type="NavigationMesh" id="NavigationMesh_kvpfn"]
 geometry_parsed_geometry_type = 1
 geometry_collision_mask = 4294901785
+cell_size = 1.0
 agent_radius = 0.0
-agent_max_climb = 0.0
-edge_max_error = 0.1
+edge_max_error = 0.25
 vertices_per_polygon = 12.0
 
 [node name="Game" type="Node3D" unique_id=832803722 node_paths=PackedStringArray("directors")]
