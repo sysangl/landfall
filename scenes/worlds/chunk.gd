@@ -29,9 +29,13 @@ var colours = [
 	]
 
 var features = []
+var wr:int = 0
 
 func _ready() -> void:
 	self.add_to_group('savable_terrain')
+	
+	wr =Global.world_director.world_radius
+	
 	# chunk_director
 	Global.world_director.connect('update_chunks', _on_update)
 	Global.world_director.connect('load_chunks', _on_load)
@@ -59,13 +63,13 @@ func _ready() -> void:
 
 	
 	# TODO: Change to world size in chunks
-	if coordinates.x == 1:
+	if coordinates.x == wr:
 		_generate_boundary_wall.call_deferred(Vector3.RIGHT)
-	if coordinates.y == 1:
+	if coordinates.y == wr:
 		_generate_boundary_wall.call_deferred(Vector3.BACK)
-	if coordinates.x == -1:
+	if coordinates.x == -wr:
 		_generate_boundary_wall.call_deferred(Vector3.LEFT)
-	if coordinates.y == -1:
+	if coordinates.y == -wr:
 		_generate_boundary_wall.call_deferred(Vector3.FORWARD)
 		
 

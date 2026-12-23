@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://b1d2gawg41g03" path="res://directors/production.gd" id="10_rysoc"]
 [ext_resource type="PackedScene" uid="uid://dseuh3vcegphn" path="res://menus/loading_screen/world_loading_screen.tscn" id="10_vtaks"]
 [ext_resource type="Script" uid="uid://4fycix41ahni" path="res://directors/enemy_waves.gd" id="11_kvpfn"]
+[ext_resource type="Script" uid="uid://ctvvkfivomr8n" path="res://scripts/world_void.gd" id="12_dinhu"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_kvpfn"]
 geometry_parsed_geometry_type = 1
@@ -18,7 +19,8 @@ geometry_collision_mask = 4294901785
 cell_size = 1.0
 agent_radius = 0.0
 edge_max_error = 0.25
-vertices_per_polygon = 12.0
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_klosm"]
 
 [node name="Game" type="Node3D" unique_id=832803722 node_paths=PackedStringArray("directors")]
 script = ExtResource("1_yqjtg")
@@ -84,3 +86,10 @@ size = Vector2i(1920, 1080)
 render_target_update_mode = 0
 
 [node name="Camera3D" type="Camera3D" parent="Control/SubViewportContainer/SubViewport" unique_id=1337007368]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1920348150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+script = ExtResource("12_dinhu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1502272624]
+shape = SubResource("WorldBoundaryShape3D_klosm")

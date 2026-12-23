@@ -19,6 +19,8 @@ var player_chunk_position : Vector2i = Vector2i.ZERO
 var _chunk_bounds_shown:= false
 var _chunk_bounds:MeshInstance3D
 
+var world_radius = 3
+
 @export var height_scale: float = 0
 
 @export var chunk_side_length: int = 100
@@ -95,7 +97,7 @@ func run()->void:
 	_chunk_bounds.mesh.flip_faces = true
 	add_child(_chunk_bounds)
 	_chunk_bounds.hide()
-	render_chunks(Vector2i(0,0), 1)
+	render_chunks(Vector2i(0,0), world_radius)
 	
 	var ground_plane := StaticBody3D.new()
 	var ground_shape:= CollisionShape3D.new()
@@ -105,6 +107,8 @@ func run()->void:
 	ground_plane.add_child(ground_shape)
 	nav_region.add_child(ground_plane)
 	Global.world_ground_rid = ground_plane.get_rid()
+	
+	await finished_rendering_chunks
 
 func _process(_delta:float)->void:
 	if not thread.is_alive() and chunk_queue.size() > 0:
