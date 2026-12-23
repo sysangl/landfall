@@ -56,8 +56,14 @@ func _physics_process(delta: float) -> void:
 	_camera_input_direction = Vector2.ZERO
 	
 	var raw_input := Input.get_vector("left", "right", "forward","back")
-	var forward : Vector3 = _camera.global_basis.z
-	var right : Vector3 = _camera.global_basis.x
+	var forward : Vector3
+	var right : Vector3
+	if Global.view_mode == Global.ViewModes.MAP:
+		forward = Vector3.FORWARD
+		right = Vector3.RIGHT
+	else:
+		forward = _camera.global_basis.z
+		right = _camera.global_basis.x
 	var move_direction := forward * raw_input.y + right * raw_input.x
 	move_direction.y = 0.0
 	move_direction = move_direction.normalized()
