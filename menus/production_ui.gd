@@ -70,9 +70,9 @@ func _confirm_transfer()->void:
 	var remaining = input_inventory._inventory.add_resource(transfer_slot._slot_data.resource, transferred_quantity)
 	if remaining == transferred_quantity:
 		return
-	Global.player_node.inventory.remove_resource_at(transfer_slot.slot_index, transferred_quantity)
+	Global.player_node.inventory.remove_resource_at(transfer_slot.slot_index, transferred_quantity-remaining)
 	transfer_slot.update()
-	if transfer_max == int(transfer_slider.value):
+	if remaining <= 0:
 		_reset_transfer()
 	else:
 		transfer_max = transfer_slot._slot_data.quantity
