@@ -13,21 +13,14 @@ class_name StructureAttackOrigin
 var cooldown_timer := Timer.new()
 
 func _ready():
-	get_parent().connect('attack', _attack)
+	#get_parent().connect('attack', _attack)
 	cooldown_timer.wait_time = cooldown
 	cooldown_timer.autostart = false
 	cooldown_timer.one_shot = true
 	add_child(cooldown_timer)
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	var coords = Global.get_selected_world_coords()
-	if coords:
-		coords.y = self.global_position.y
-		look_at(coords, Vector3.UP, true)
-
+	
 func _attack():
-	if cooldown_timer.time_left == 0.0:
+	if cooldown_timer.is_stopped():
 		for i in range(burst):
 			if audio_stream:
 				AudioManager.play_sfx(audio_stream)

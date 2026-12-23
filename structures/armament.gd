@@ -16,18 +16,20 @@ func _structure_ready() -> void:
 
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if target:
-		gun_mesh.look_at(target.position)
+		gun_mesh.look_at(target.position, Vector3.UP,true)
 		attack_origin._attack()
 		
 
 func _on_body_exit(body):
 	if body == target:
 		target = null
+		print('lost target')
 
 func _on_body_enter(body):
 	if !target:
 		if body is Enemy:
-			body = target
+			target = body
+			print('target acquired')
 		

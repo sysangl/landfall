@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://bkprbvlevc6ww"]
+
+[ext_resource type="Script" uid="uid://cm5hi52mnk3k8" path="res://structures/armament.gd" id="1_yy2m0"]
+[ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_mo68p"]
+[ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_hjf8p"]
+[ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="4_qqrwq"]
+[ext_resource type="Script" uid="uid://dxo40hq0ti7al" path="res://structures/armaments/attack_origin.gd" id="5_mo68p"]
+[ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="6_qqrwq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+size = Vector3(1, 1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jr7do"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_j8hhg"]
+material = SubResource("StandardMaterial3D_jr7do")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ambiy"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_klosm"]
+material = SubResource("StandardMaterial3D_ambiy")
+size = Vector3(0.2, 0.2, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_klosm"]
+height = 10.0
+radius = 15.0
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("gun_mesh", "attack_range", "attack_origin", "health_component", "hitbox_component", "meshes", "fog_clear", "holo_free")]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_yy2m0")
+gun_mesh = NodePath("Node3D/Gun")
+attack_range = NodePath("ToFree/Area3D")
+attack_origin = NodePath("Node3D/Gun/StructureAttackOrigin")
+health_component = NodePath("HealthComponent")
+hitbox_component = NodePath("HitboxComponent")
+meshes = NodePath("Node3D")
+fog_clear = NodePath("FogVolume")
+holo_free = NodePath("ToFree")
+metadata/_custom_type_script = "uid://kvjnvidvtyh3"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783593334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_jr7do")
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=1968942312]
+script = ExtResource("2_mo68p")
+max_health = 50.0
+metadata/_custom_type_script = "uid://c17h6qqplocbk"
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=2023127036 node_paths=PackedStringArray("health_component")]
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("3_hjf8p")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://b7pv018jrri6x"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=66195586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_klosm")
+
+[node name="FogVolume" type="FogVolume" parent="." unique_id=1339928360]
+size = Vector3(10, 40, 10)
+shape = 2
+material = ExtResource("4_qqrwq")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=652292934]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1420073514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_j8hhg")
+
+[node name="Gun" type="MeshInstance3D" parent="Node3D" unique_id=187448195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7248663, 0)
+mesh = SubResource("BoxMesh_klosm")
+
+[node name="StructureAttackOrigin" type="Marker3D" parent="Node3D/Gun" unique_id=673330233 node_paths=PackedStringArray("struct_origin")]
+script = ExtResource("5_mo68p")
+bullet = ExtResource("6_qqrwq")
+struct_origin = NodePath("../../..")
+metadata/_custom_type_script = "uid://dxo40hq0ti7al"
+
+[node name="ToFree" type="Node3D" parent="." unique_id=177200349]
+
+[node name="Area3D" type="Area3D" parent="ToFree" unique_id=1166137243]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ToFree/Area3D" unique_id=2086618069]
+shape = SubResource("CylinderShape3D_klosm")

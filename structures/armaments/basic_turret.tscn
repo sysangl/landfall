@@ -27,10 +27,13 @@ size = Vector3(0.2, 0.2, 1)
 height = 10.0
 radius = 15.0
 
-[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("health_component", "hitbox_component", "meshes", "fog_clear", "holo_free")]
+[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("gun_mesh", "attack_range", "attack_origin", "health_component", "hitbox_component", "meshes", "fog_clear", "holo_free")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_yy2m0")
+gun_mesh = NodePath("Node3D/Gun")
+attack_range = NodePath("ToFree/Area3D")
+attack_origin = NodePath("Node3D/Gun/StructureAttackOrigin")
 health_component = NodePath("HealthComponent")
 hitbox_component = NodePath("HitboxComponent")
 meshes = NodePath("Node3D")
@@ -76,12 +79,17 @@ mesh = SubResource("BoxMesh_klosm")
 [node name="StructureAttackOrigin" type="Marker3D" parent="Node3D/Gun" unique_id=673330233 node_paths=PackedStringArray("struct_origin")]
 script = ExtResource("5_mo68p")
 bullet = ExtResource("6_qqrwq")
+burst = 6
+burst_wait = 0.05
+cooldown = 2.0
 struct_origin = NodePath("../../..")
 metadata/_custom_type_script = "uid://dxo40hq0ti7al"
 
 [node name="ToFree" type="Node3D" parent="." unique_id=177200349]
 
 [node name="Area3D" type="Area3D" parent="ToFree" unique_id=1166137243]
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ToFree/Area3D" unique_id=2086618069]
 shape = SubResource("CylinderShape3D_klosm")
