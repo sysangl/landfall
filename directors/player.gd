@@ -1,6 +1,6 @@
 extends Director
-## Spawns the Player and starting Structures
-class_name PlayerSpawnDirector
+## Manages the player, such spawns and inventory, etc.
+class_name PlayerDirector
 
 var ignore_spawn_checks: bool =true
 var starter_base = load("res://structures/nexus/nexus_starter.tscn")
@@ -10,6 +10,7 @@ var _spawn_coordinates: Vector3
 func _ready() -> void:
 	priority = 8
 	Global.spawn_player.connect(spawn_player)
+	Global.player = PlayerData.new()
 
 func run():
 	print('Finding spawn coordinates')
@@ -44,3 +45,4 @@ func spawn_player():
 	var p_spawn_z = randi_range(4,6)*[-1,1].pick_random()
 	var p_spawn_y = Global.world_director.get_height_at_coordinate(p_spawn_x, p_spawn_z) + 10
 	player.global_position = _spawn_coordinates + Vector3(p_spawn_x, p_spawn_y ,p_spawn_z)
+	Global.player.node = player

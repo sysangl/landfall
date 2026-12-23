@@ -118,8 +118,8 @@ func _process(_delta:float)->void:
 		var idx = Global.chunk_coord_to_chunk_idx(chunk)
 		thread.start(_thread_generate_chunk.bind(chunk,idx))
 
-	if Global.player_node:
-		var new_player_chunk_position = Vector2i(round(Global.player_node.global_position.x / chunk_size.x), round(Global.player_node.global_position.z / chunk_size.y))
+	if Global.player.node:
+		var new_player_chunk_position = Vector2i(round(Global.player.node.global_position.x / chunk_size.x), round(Global.player.node.global_position.z / chunk_size.y))
 		if player_chunk_position != new_player_chunk_position:
 			player_chunk_position = new_player_chunk_position
 			print('Moved into ', player_chunk_position)

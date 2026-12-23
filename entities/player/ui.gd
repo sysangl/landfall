@@ -1,7 +1,6 @@
 extends Control
 
 @export var pause_menu : Control
-@export var _player : Player
 @export var cursor: Control
 @export var _settings_scene:PackedScene
 
@@ -43,23 +42,23 @@ func setup() -> void:
 	
 	_player_inventory_panel.hide()
 	GlobalInput.toggle_player_inventory.connect(_toggle_player_inventory)
-	_player_inventory.setup(_player.inventory)
+	_player_inventory.setup(Global.player.inventory)
 	
 	GlobalInput.connect('close_menu', _close_top_menu)
 	
 	GlobalInput.open_map.connect(_open_world_map)
 	
-	_player.health_component.damaged.connect(_on_damage)
-	_health_bar.max_value = _player.health_component.max_health
-	_health_bar.value = _player.health_component.health
+	Global.player.health_component.damaged.connect(_on_damage)
+	_health_bar.max_value = Global.player.health_component.max_health
+	_health_bar.value = Global.player.health_component.health
 
 func _process(_delta: float) -> void:
 	if GlobalInput.show_cursor:
 		cursor.position = get_window().get_mouse_position()
-	_coordinates_display.text = str(round(Global.player_node.global_position))
+	_coordinates_display.text = str(round(Global.player.node.global_position))
 
 func _on_damage(attack:Attack):
-	_health_bar.value = _player.health_component.health
+	_health_bar.value = Global.player.health_component.health
 
 func _close_top_menu():
 	var m = open_menus.pop_back()

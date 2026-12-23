@@ -40,7 +40,7 @@ func update_view_mode(mode: ViewModes):
 signal spawn_player
 @warning_ignore("unused_signal")
 signal player_loaded
-var player_node: Player
+var player:PlayerData
 var player_base_position : Vector3 = Vector3.ZERO
 
 ## World Vars
@@ -125,7 +125,7 @@ func global_to_chunk_coord(coord:Vector3)->Vector2i:
 	
 
 func get_selected_coords():
-	if get_viewport().gui_get_hovered_control() or not player_node:
+	if get_viewport().gui_get_hovered_control() or not player.node:
 		return null
 	
 	var mouse_pos: Vector2
@@ -133,10 +133,10 @@ func get_selected_coords():
 		mouse_pos = GlobalInput._previous_mouse_position
 	else:
 		mouse_pos = get_viewport().get_mouse_position()
-	var from = player_node._camera.project_ray_origin(mouse_pos)
-	var to = from + player_node._camera.project_ray_normal(mouse_pos) * 1000
+	var from = player.node._camera.project_ray_origin(mouse_pos)
+	var to = from + player.node._camera.project_ray_normal(mouse_pos) * 1000
 	
-	var space_state = player_node.get_world_3d().direct_space_state
+	var space_state = player.node.get_world_3d().direct_space_state
 	var query = PhysicsRayQueryParameters3D.create(from, to,1)
 	var collision = space_state.intersect_ray(query)
 	if collision:
@@ -147,7 +147,7 @@ func get_selected_coords():
 		return null
 	
 func get_selected_world_coords():
-	if get_viewport().gui_get_hovered_control() or not player_node:
+	if get_viewport().gui_get_hovered_control() or not player.node:
 		return null
 	
 	var mouse_pos: Vector2
@@ -155,10 +155,10 @@ func get_selected_world_coords():
 		mouse_pos = GlobalInput._previous_mouse_position
 	else:
 		mouse_pos = get_viewport().get_mouse_position()
-	var from = player_node._camera.project_ray_origin(mouse_pos)
-	var to = from + player_node._camera.project_ray_normal(mouse_pos) * 1000
+	var from = player.node._camera.project_ray_origin(mouse_pos)
+	var to = from + player.node._camera.project_ray_normal(mouse_pos) * 1000
 	
-	var space_state = player_node.get_world_3d().direct_space_state
+	var space_state = player.node.get_world_3d().direct_space_state
 	var query = PhysicsRayQueryParameters3D.create(from, to,1)
 	var collision = space_state.intersect_ray(query)
 	if collision:
@@ -170,7 +170,7 @@ func get_selected_world_coords():
 
 
 func get_selected_collider(ignore:Array[RID]=[]):
-	if get_viewport().gui_get_hovered_control() or not player_node:
+	if get_viewport().gui_get_hovered_control() or not player.node:
 		return null
 	
 	var mouse_pos: Vector2
@@ -178,10 +178,10 @@ func get_selected_collider(ignore:Array[RID]=[]):
 		mouse_pos = GlobalInput._previous_mouse_position
 	else:
 		mouse_pos = get_viewport().get_mouse_position()
-	var from = player_node._camera.project_ray_origin(mouse_pos)
-	var to = from + player_node._camera.project_ray_normal(mouse_pos) * 1000
+	var from = player.node._camera.project_ray_origin(mouse_pos)
+	var to = from + player.node._camera.project_ray_normal(mouse_pos) * 1000
 	
-	var space_state = player_node.get_world_3d().direct_space_state
+	var space_state = player.node.get_world_3d().direct_space_state
 	ignore.append(world_ground_rid)
 	var query = PhysicsRayQueryParameters3D.create(from, to, 0xFFFFFFFF, ignore)
 	var collision = space_state.intersect_ray(query)

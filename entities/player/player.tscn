@@ -70,12 +70,12 @@ radius = 45.0
 density = -8.0
 edge_fade = 1e-05
 
-[node name="Player" type="CharacterBody3D" unique_id=169714778 node_paths=PackedStringArray("health_component", "hitbox_component")]
+[node name="Player" type="CharacterBody3D" unique_id=169714778 node_paths=PackedStringArray("_health_component", "_hitbox_component")]
 collision_layer = 2
 collision_mask = 29
 script = ExtResource("1_symyc")
-health_component = NodePath("HealthComponent")
-hitbox_component = NodePath("HitboxComponent")
+_health_component = NodePath("HealthComponent")
+_hitbox_component = NodePath("HitboxComponent")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=978085086]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6862491, 0)
@@ -116,8 +116,7 @@ ignore_occlusion_culling = true
 gi_mode = 0
 mesh = SubResource("PrismMesh_klosm")
 
-[node name="GUI" parent="." unique_id=1317640193 node_paths=PackedStringArray("_player") instance=ExtResource("2_26q78")]
-_player = NodePath("..")
+[node name="GUI" parent="." unique_id=1317640193 instance=ExtResource("2_26q78")]
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=514136897]
 script = ExtResource("2_sglur")

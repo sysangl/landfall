@@ -35,10 +35,10 @@ func _on_hit(attack:Attack):
 			if _damage >= after_damage:
 				_damage -= after_damage
 				for resource in resources:
-					Global.player_node.inventory.add_resource(resource.resource, resource.quantity)
+					Global.player.inventory.add_resource(resource.resource, resource.quantity)
 		else:
 				for resource in resources:
-					Global.player_node.inventory.add_resource(resource.resource, resource.quantity)
+					Global.player.inventory.add_resource(resource.resource, resource.quantity)
 	if $Model is Node3DShake:
 		$Model.add_trauma(1)
 
@@ -50,7 +50,7 @@ func _on_destroyed(attack:Attack):
 	hitbox.monitoring = false
 	if gained_on == GainEvents.DESTROY and attack.origin and attack.origin is Player:
 			for resource in resources:
-				Global.player_node.inventory.add_resource(resource.resource, resource.quantity)
+				Global.player.inventory.add_resource(resource.resource, resource.quantity)
 	await get_tree().create_timer(2).timeout
 	self.free()
 	

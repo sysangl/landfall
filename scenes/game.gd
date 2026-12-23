@@ -39,10 +39,10 @@ func _ready() -> void:
 	LimboConsole.register_command(_chunk_boundaries, "debug toggle_chunk_boundaries")
 
 func _give_player_item(resource_id:String, amount:int):
-	if Global.player_node:
+	if Global.player.node:
 		var r = ResourceRegistry.get_resource(resource_id)
 		if r:
-			var left = Global.player_node.inventory.add_resource(r, int(amount))
+			var left = Global.player.inventory.add_resource(r, int(amount))
 			if left>0:
 				LimboConsole.print_line("[give] Player [%s %s]. Failed to give %s" % [r.name, amount, left])
 			else:

@@ -1,8 +1,6 @@
 class_name Player
 extends CharacterBody3D
 
-var inventory : Inventory
-
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _camera: Camera3D = $CameraPivot/CameraArm/Camera3D
 
@@ -16,8 +14,8 @@ var inventory : Inventory
 @export var rotation_speed := 5.0
 
 @export_category("Components")
-@export var health_component:HealthComponent
-@export var hitbox_component:HitboxComponent
+@export var _health_component:HealthComponent
+@export var _hitbox_component:HitboxComponent
 
 @onready var _last_input_direction := global_basis.z
 
@@ -27,19 +25,12 @@ var mouse_sensitivity = 0.5
 
 func _ready() -> void:
 	add_to_group('savable_player')
-	Global.player_node = self
 	Global.player_loaded.emit()
+	Global.player.health_component = _health_component
+	Global.player.hitbox_component = _hitbox_component
 
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-
 	GlobalInput.connect("camera_zoom", _change_camera_zoom)
-	
-	if inventory == null:
-		inventory = Inventory.new()
-		inventory.max_slots = 6
-		inventory.max_stack_size = 40
-		inventory.build_inventory()
-	
 	$GUI.setup()
 
 func _change_camera_zoom(zoom_in:bool = true):

@@ -45,5 +45,5 @@ func _generate_objective(type:ObjectiveTypes):
 
 func _body_entered_objective_area(body):
 	print('enter')
-	if body == Global.player_node: 
+	if body == Global.player.node: 
 		objective_updated.emit('Nothing', 'You find nothing... (you\'ve finished the game)')
