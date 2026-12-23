@@ -79,9 +79,9 @@ mesh = SubResource("BoxMesh_klosm")
 [node name="StructureAttackOrigin" type="Marker3D" parent="Node3D/Gun" unique_id=673330233 node_paths=PackedStringArray("struct_origin")]
 script = ExtResource("5_mo68p")
 bullet = ExtResource("6_qqrwq")
-burst = 6
+burst = 3
 burst_wait = 0.05
-cooldown = 2.0
+cooldown = 0.5
 struct_origin = NodePath("../../..")
 metadata/_custom_type_script = "uid://dxo40hq0ti7al"
 

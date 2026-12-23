@@ -26,6 +26,10 @@ func _on_body_exit(body):
 	if body == target:
 		target = null
 		print('lost target')
+		var new_targets = attack_range.get_overlapping_bodies()
+		if !new_targets.is_empty():
+			new_targets.sort_custom( func(a,b): return a.global_position.distance_squared_to(global_position)<b.global_position.distance_squared_to(global_position) )
+			target = new_targets[0]
 
 func _on_body_enter(body):
 	if !target:
