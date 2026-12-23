@@ -10,8 +10,10 @@ func _on_body_enter(body):
 		a.damage_type = a.DAMAGE_TYPES.VOID
 		a.attack_damage = 1e9
 		body.health_component.damage(a)
-		body.free()
+		body.queue_free()
 		await get_tree().create_timer(1).timeout
 		Global.spawn_player.emit()
+	else:
+		body.queue_free()
 func _reset_player():
 	pass

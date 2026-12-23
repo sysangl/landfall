@@ -16,9 +16,6 @@
 [sub_resource type="NavigationMesh" id="NavigationMesh_kvpfn"]
 geometry_parsed_geometry_type = 1
 geometry_collision_mask = 4294901785
-cell_size = 1.0
-agent_radius = 0.0
-edge_max_error = 0.25
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_klosm"]
 
@@ -89,6 +86,7 @@ render_target_update_mode = 0
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1920348150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+collision_mask = 2
 script = ExtResource("12_dinhu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1502272624]
