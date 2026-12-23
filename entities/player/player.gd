@@ -15,6 +15,10 @@ var inventory : Inventory
 @export var stopping_speed := 40.0
 @export var rotation_speed := 5.0
 
+@export_category("Components")
+@export var health_component:HealthComponent
+@export var hitbox_component:HitboxComponent
+
 @onready var _last_input_direction := global_basis.z
 
 var _camera_input_direction:= Vector2.ZERO

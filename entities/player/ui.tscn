@@ -85,7 +85,7 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, 40)
 text = "(100,0,100)"
 
-[node name="ProgressBar" type="ProgressBar" parent="MarginContainer" unique_id=2003060716]
+[node name="HealthBar" type="ProgressBar" parent="MarginContainer" unique_id=2003060716]
 custom_minimum_size = Vector2(256, 32)
 layout_mode = 2
 size_flags_horizontal = 0

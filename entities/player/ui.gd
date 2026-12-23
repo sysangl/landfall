@@ -15,6 +15,7 @@ extends Control
 @onready var _coordinates_display = $MarginContainer/Coordinates
 @onready var _build_menu = $MarginContainer/BuildMenu
 @onready var _world_map = $WorldMap
+@onready var _health_bar:ProgressBar = $MarginContainer/HealthBar
 
 @export var _player_inventory_panel : Panel
 @export var _player_inventory : InventoryUI
@@ -47,11 +48,18 @@ func setup() -> void:
 	GlobalInput.connect('close_menu', _close_top_menu)
 	
 	GlobalInput.open_map.connect(_open_world_map)
+	
+	_player.health_component.damaged.connect(_on_damage)
+	_health_bar.max_value = _player.health_component.max_health
+	_health_bar.value = _player.health_component.health
 
 func _process(_delta: float) -> void:
 	if GlobalInput.show_cursor:
 		cursor.position = get_window().get_mouse_position()
 	_coordinates_display.text = str(round(Global.player_node.global_position))
+
+func _on_damage(attack:Attack):
+	_health_bar.value = _player.health_component.health
 
 func _close_top_menu():
 	var m = open_menus.pop_back()
