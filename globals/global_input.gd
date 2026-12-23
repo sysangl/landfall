@@ -16,6 +16,7 @@ signal b_selected_structure(structure_data:StructureData)
 signal open_production_ui(structure: Structure)
 signal scanner_pulse
 signal open_map
+signal world_map_zoom(zoom_in:bool)
 
 var show_cursor := true
 
@@ -35,6 +36,8 @@ func _on_view_mode_updated(mode:Global.ViewModes)->void:
 			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 		Global.ViewModes.GUI:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		Global.ViewModes.MAP:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _process(_delta:float)->void:
 	var hovering_control = get_viewport().gui_get_hovered_control() != null
@@ -51,7 +54,7 @@ func _process(_delta:float)->void:
 		else:
 			toggle_pause_menu.emit()
 	
-	if Global.view_mode != Global.ViewModes.GUI:
+	if Global.view_mode != Global.ViewModes.GUI and Global.view_mode != Global.ViewModes.MAP:
 		if Input.is_action_just_pressed("rotate_camera"):
 			_previous_mouse_mode = Input.mouse_mode
 			_previous_mouse_position = get_window().get_mouse_position()
@@ -83,14 +86,13 @@ func _process(_delta:float)->void:
 			show_cursor = false
 		
 
-
 	## In interaction mode
 	if Global.view_mode == Global.ViewModes.NORMAL:
 		if Input.is_action_just_pressed("scanner_pulse"):
 			scanner_pulse.emit()
 		if Input.is_action_just_pressed("map"):
 			open_map.emit()
-			Global.update_view_mode(Global.ViewModes.GUI)
+			Global.update_view_mode(Global.ViewModes.MAP)
 		if not hovering_control:
 			if Input.is_action_just_pressed("zoom_in"):
 				camera_zoom.emit(true)
@@ -110,6 +112,11 @@ func _process(_delta:float)->void:
 				build_rotate.emit(false)
 			if Input.is_action_just_pressed("build_rotate_cw"):
 				build_rotate.emit(true)
+	elif Global.view_mode == Global.ViewModes.MAP:
+			if Input.is_action_just_pressed("zoom_in"):
+				world_map_zoom.emit(true)
+			elif Input.is_action_just_pressed("zoom_out"):
+				world_map_zoom.emit(false)
 
 func _open_production_ui(collider):
 	Global.update_view_mode(Global.ViewModes.GUI)

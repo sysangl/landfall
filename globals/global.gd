@@ -20,7 +20,8 @@ var environment_director: EnvironmentDirector
 enum ViewModes {
 	NORMAL,
 	BUILD,
-	GUI
+	GUI,
+	MAP
 }
 var previous_view_mode: ViewModes
 var view_mode: ViewModes
