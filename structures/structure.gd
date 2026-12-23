@@ -37,7 +37,7 @@ func _ready() -> void:
 			holo_free.queue_free()
 	else:
 		if !prebuilt:
-			set_all_mesh_som(0,preload("res://assets/materials/structure_build.tres").duplicate(true))
+			set_all_mesh_som(0,load("res://assets/materials/structure_build.tres"))
 			set_all_som_sp(0,'dissolve_value',0.0)
 		add_to_group('savable_structures')
 		health_component.connect('damaged', _damaged)
@@ -85,20 +85,20 @@ func set_all_mnp(material:Material)->void:
 
 
 func can_build_material():
-	set_all_mesh_som(0,preload("res://assets/materials/wireframe-green.tres"))
+	set_all_mesh_som(0,load("res://assets/materials/wireframe-green.tres"))
 
 func no_resource_material():
-	set_all_mesh_som(0,preload("res://assets/materials/wireframe-orange.tres"))
+	set_all_mesh_som(0,load("res://assets/materials/wireframe-orange.tres"))
 
 func cant_build_material():
-	set_all_mesh_som(0,preload("res://assets/materials/wireframe-red.tres"))
+	set_all_mesh_som(0,load("res://assets/materials/wireframe-red.tres"))
 
 func build(delta:float)->bool:
 	_current_build_time += delta
 	if _current_build_time >= build_time or Settings.instant_build:
-		AudioManager.play_sfx(preload("res://assets/audio/structure_finished_build.wav"))
+		AudioManager.play_sfx(load("res://assets/audio/structure_finished_build.wav"))
 		set_all_mesh_som(0,null)
-		set_all_mnp(preload("res://assets/materials/structure_break.tres").duplicate(true))
+		set_all_mnp(load("res://assets/materials/structure_break.tres"))
 		_built = true
 		print('finished building %s' % name)
 		_structure_ready()

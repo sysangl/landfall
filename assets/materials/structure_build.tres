@@ -11,6 +11,7 @@ cellular_return_type = 0
 noise = SubResource("FastNoiseLite_dufpj")
 
 [resource]
+resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("1_dufpj")
 shader_parameter/albedo = Color(0, 0, 0, 1)
