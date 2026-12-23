@@ -6,6 +6,7 @@
 [ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="4_qqrwq"]
 [ext_resource type="Script" uid="uid://dxo40hq0ti7al" path="res://structures/armaments/attack_origin.gd" id="5_mo68p"]
 [ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="6_qqrwq"]
+[ext_resource type="Shader" uid="uid://cme7bt5fxon1v" path="res://assets/shaders/turret_range_outline.gdshader" id="7_qqrwq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
 
@@ -26,6 +27,17 @@ size = Vector3(0.2, 0.2, 1)
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_klosm"]
 height = 10.0
 radius = 15.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hjf8p"]
+render_priority = 0
+shader = ExtResource("7_qqrwq")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/width = 0.002000000095
+
+[sub_resource type="QuadMesh" id="QuadMesh_klosm"]
+material = SubResource("ShaderMaterial_hjf8p")
+size = Vector2(30, 30)
+orientation = 1
 
 [node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("gun_mesh", "attack_range", "attack_origin", "health_component", "hitbox_component", "meshes", "fog_clear", "holo_free")]
 collision_layer = 8
@@ -93,3 +105,7 @@ collision_mask = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ToFree/Area3D" unique_id=2086618069]
 shape = SubResource("CylinderShape3D_klosm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1389094308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4041326, 0)
+mesh = SubResource("QuadMesh_klosm")
