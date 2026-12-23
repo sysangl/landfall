@@ -26,6 +26,8 @@ var chunk_size: Vector2i
 
 @export var subdivides: int = 20
 
+@export var nav_mesh := NavigationMesh.new()
+
 var rng = RandomNumberGenerator.new()
 var height_noise: FastNoiseLite = FastNoiseLite.new()
 var biome_noise: FastNoiseLite = preload("res://assets/noise/biome_noise.tres")
@@ -78,7 +80,7 @@ func _ready() -> void:
 	resource_weights = resources.values()
 	
 	Global.world_director = self
-	nav_region.navigation_mesh = NavigationMesh.new()
+	nav_region.navigation_mesh = nav_mesh
 	add_child(nav_region)
 
 func run()->void:
@@ -94,6 +96,15 @@ func run()->void:
 	add_child(_chunk_bounds)
 	_chunk_bounds.hide()
 	render_chunks(Vector2i(0,0), 1)
+	
+	var ground_plane := StaticBody3D.new()
+	var ground_shape:= CollisionShape3D.new()
+	ground_shape.shape = BoxShape3D.new()
+	ground_shape.shape.size = Vector3(500,10,500)
+	ground_shape.position.y = -5
+	ground_plane.add_child(ground_shape)
+	nav_region.add_child(ground_plane)
+	Global.world_ground_rid = ground_plane.get_rid()
 
 func _process(_delta:float)->void:
 	if not thread.is_alive() and chunk_queue.size() > 0:

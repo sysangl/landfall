@@ -64,6 +64,7 @@ func _process(delta: float) -> void:
 		if _current_structure:
 			var is_finished = _current_structure.build(delta)
 			if is_finished:
+				Global.world_director.nav_region.bake_navigation_mesh()
 				_current_structure = null
 	
 		if stb:
@@ -105,7 +106,7 @@ func _build_left_click():
 		if marker.global_position.distance_squared_to(Global.player_node.global_position) > max_build_range or !_enough_resources(_selected_structure):
 			can_build = false
 		if can_build:
-			Global.world_root.add_child(structure)
+			Global.world_director.nav_region.add_child(structure)
 			structure.add_to_group("player_structures")
 			structure.global_transform = marker.global_transform
 			if !Settings.no_build_reqs:

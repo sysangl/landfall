@@ -33,5 +33,5 @@ func _physics_process(_delta: float) -> void:
 		return
 	var current_pos: Vector3 = global_position
 	var next_path_pos:Vector3 = _nav_agent.get_next_path_position()
-	velocity = current_pos.direction_to(next_path_pos) * speed
+	velocity = current_pos.direction_to(next_path_pos) * speed + get_gravity()
 	move_and_slide()

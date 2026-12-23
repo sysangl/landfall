@@ -12,6 +12,14 @@
 [ext_resource type="PackedScene" uid="uid://dseuh3vcegphn" path="res://menus/loading_screen/world_loading_screen.tscn" id="10_vtaks"]
 [ext_resource type="Script" uid="uid://4fycix41ahni" path="res://directors/enemy_waves.gd" id="11_kvpfn"]
 
+[sub_resource type="NavigationMesh" id="NavigationMesh_kvpfn"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 4294901785
+agent_radius = 0.0
+agent_max_climb = 0.0
+edge_max_error = 0.1
+vertices_per_polygon = 12.0
+
 [node name="Game" type="Node3D" unique_id=832803722 node_paths=PackedStringArray("directors")]
 script = ExtResource("1_yqjtg")
 loading_screen = ExtResource("10_vtaks")
@@ -24,6 +32,7 @@ script = ExtResource("3_vtaks")
 
 [node name="WorldDirector" type="Node3D" parent="Directors" unique_id=1774154570]
 script = ExtResource("4_kvpfn")
+nav_mesh = SubResource("NavigationMesh_kvpfn")
 metadata/_custom_type_script = "uid://csoiuc40obnd0"
 
 [node name="PlayerSpawnDirector" type="Node3D" parent="Directors" unique_id=1345973215]
