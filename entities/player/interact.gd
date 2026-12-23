@@ -100,11 +100,8 @@ func _build_left_click():
 		return
 	
 	if _selected_structure and can_build:
-		var structure:Structure = _selected_structure.scene.instantiate()
-
-		if marker.global_position.distance_squared_to(Global.player_node.global_position) > max_build_range or !_enough_resources(_selected_structure):
-			can_build = false
-		if can_build:
+		if marker.global_position.distance_squared_to(Global.player_node.global_position) <= max_build_range and _enough_resources(_selected_structure):
+			var structure:Structure = _selected_structure.scene.duplicate_deep().instantiate()
 			Global.world_director.nav_region.add_child(structure)
 			structure.add_to_group("player_structures")
 			structure.global_transform = marker.global_transform
@@ -113,8 +110,6 @@ func _build_left_click():
 					Global.player_node.inventory.remove_resource_by_id(ra.resource.id, ra.quantity)
 			_current_structure = structure
 			structure.load_data(_selected_structure)
-		else:
-			structure.queue_free()
 
 func _toggle_build_mode(on: bool):
 	if stb:

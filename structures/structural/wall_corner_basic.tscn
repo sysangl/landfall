@@ -13,7 +13,6 @@ size = Vector3(1, 1, 0.5)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jr7do"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_j8hhg"]
-resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_jr7do")
 
 [node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("health_component", "hitbox_component", "meshes", "fog_clear")]
