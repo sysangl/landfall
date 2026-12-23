@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bx4u6w3tqi2yn"]
+
+[ext_resource type="Shader" uid="uid://y0qjcv8foqg5" path="res://assets/shaders/flat_parallax_grass.gdshader" id="1_n8pmk"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_61070"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sqjxc"]
+noise = SubResource("FastNoiseLite_61070")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_imxp1"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bjuqj"]
+noise = SubResource("FastNoiseLite_imxp1")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_n8pmk")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_bjuqj")
+shader_parameter/layers = 5
+shader_parameter/depth_scale = 0.2
+shader_parameter/depth_strength = 0.4
+shader_parameter/detail_noise_texture = SubResource("NoiseTexture2D_sqjxc")
+shader_parameter/shape_detail_mix_factor = 0.4
+shader_parameter/detail_scale = Vector2(4, 4)
+shader_parameter/highlight_color = Color(0.576, 0.757, 0.424, 1)
+shader_parameter/base_color = Color(0.341, 0.569, 0.282, 1)
+shader_parameter/mix_amount = 0.0

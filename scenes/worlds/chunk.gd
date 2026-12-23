@@ -55,9 +55,10 @@ func _ready() -> void:
 	self.add_child(fog)
 	
 	
-	var material = StandardMaterial3D.new()
-	seed(Global.terrain_seed + idx)
-	material.albedo_color = Color.DARK_OLIVE_GREEN
+	#var material = StandardMaterial3D.new()
+	#seed(Global.terrain_seed + idx)
+	#material.albedo_color = Color.DARK_OLIVE_GREEN
+	var material = preload("res://assets/materials/parallax_grass.tres")
 	self.set_surface_override_material(0, material)
 	
 
