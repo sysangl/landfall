@@ -12,6 +12,7 @@ var _nav_agent:=NavigationAgent3D.new()
 
 func _ready() -> void:
 	add_child(_nav_agent)
+	_nav_agent.target_desired_distance = 10
 	actor_setup.call_deferred()
 	if hitbox:
 		pass

@@ -14,7 +14,7 @@ var _enemy_scene = preload("res://entities/enemies/enemy.tscn")
 
 
 var wave_timer := Timer.new()
-@export var wave_wait:float = 60
+@export var wave_wait:float = 90
 
 func _ready() -> void:
 	priority = 1
@@ -26,7 +26,7 @@ func _ready() -> void:
 	Global.directors_loaded.connect(_start_waves)
 
 func _start_waves():
-	_spawn_wave(10, false)
+	#_spawn_wave(10, false)
 	wave_timer.start()
 
 func _spawn_wave(enemy_count:int=-1, increment_wave:bool=true):

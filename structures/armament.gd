@@ -1,0 +1,33 @@
+extends Structure
+class_name Armament
+
+
+var target : Node3D
+
+@export var gun_mesh:MeshInstance3D
+@export var attack_range:Area3D
+@export var attack_origin: StructureAttackOrigin
+
+var attack_timer:Timer=Timer.new()
+
+func _structure_ready() -> void:
+	attack_range.body_entered.connect(_on_body_enter)
+	attack_range.body_exited.connect(_on_body_exit)
+
+
+
+func _process(delta: float) -> void:
+	if target:
+		gun_mesh.look_at(target.position)
+		attack_origin._attack()
+		
+
+func _on_body_exit(body):
+	if body == target:
+		target = null
+
+func _on_body_enter(body):
+	if !target:
+		if body is Enemy:
+			body = target
+		

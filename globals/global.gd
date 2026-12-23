@@ -190,3 +190,8 @@ func get_selected_collider(ignore:Array[RID]=[]):
 		return collision.collider
 	else:
 		return null
+
+func get_nearest_node_in_group(group:StringName, position:Vector3):
+	var nodes = get_tree().get_nodes_in_group(group)
+	nodes.sort_custom( func(a,b): return a.global_position.distance_to_squared(position)<b.global_position.distance_to_squared(position) )
+	return nodes[0]

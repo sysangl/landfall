@@ -1,5 +1,5 @@
 extends Marker3D
-
+class_name PlayerAttackOrigin
 
 @export var bullet: PackedScene
 

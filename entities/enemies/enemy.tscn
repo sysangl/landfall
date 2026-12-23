@@ -17,7 +17,7 @@ material = SubResource("StandardMaterial3D_qxims")
 
 [node name="Enemy" type="CharacterBody3D" unique_id=471136010 node_paths=PackedStringArray("hitbox", "health")]
 collision_layer = 4
-collision_mask = 27
+collision_mask = 31
 script = ExtResource("1_owq46")
 enemy_data = ExtResource("2_msovg")
 hitbox = NodePath("HitboxComponent")
