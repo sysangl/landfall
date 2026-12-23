@@ -10,16 +10,11 @@ var target : Node3D
 @export var attack_origin: StructureAttackOrigin
 @export var rotation_speed:= 120.0
 
-var reacquire_timer:Timer=Timer.new()
-
 func _structure_ready() -> void:
 	attack_range.body_entered.connect(_on_body_enter)
 	attack_range.body_exited.connect(_on_body_exit)
 	find_closest_target()
-	reacquire_timer.wait_time=0.5
-	reacquire_timer.one_shot = false
-	reacquire_timer.timeout.connect(_reacquire)
-	add_child(reacquire_timer)
+
 
 func find_closest_target():
 	var new_targets = attack_range.get_overlapping_bodies()
