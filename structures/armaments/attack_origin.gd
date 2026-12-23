@@ -13,7 +13,7 @@ class_name StructureAttackOrigin
 var cooldown_timer := Timer.new()
 
 func _ready():
-	#get_parent().connect('attack', _attack)
+	struct_origin.connect('attack', _attack)
 	cooldown_timer.wait_time = cooldown
 	cooldown_timer.autostart = false
 	cooldown_timer.one_shot = true
