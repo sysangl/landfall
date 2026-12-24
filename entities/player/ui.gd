@@ -1,8 +1,9 @@
 extends Control
+class_name PlayerUI
 
 @export var pause_menu : Control
 @export var cursor: Control
-@export var _settings_scene:PackedScene
+@export var _settings_scene:PackedScene 
 @export var _database_scene:PackedScene
 
 @onready var _continue_btn = $PauseMenu/CenterContainer/VBoxContainer/Continue
@@ -26,6 +27,8 @@ extends Control
 var open_menus = Global.open_menus
 
 func setup() -> void:
+	Global.player.ui = self
+	
 	pause_menu.hide()
 	GlobalInput.connect('toggle_pause_menu', _toggle_pause_menu)
 	
@@ -70,6 +73,7 @@ func _close_top_menu():
 
 func _open_database():
 	Global.main_root.add_child(_database_scene.instantiate())
+	Global.update_view_mode(Global.ViewModes.EXTERNAL_UI)
 
 func _open_production_ui(structure:Structure):
 	open_menus.append(_production_ui)
@@ -84,6 +88,7 @@ func _toggle_build_menu(on:bool)->void:
 
 func _open_settings():
 	Global.main_root.add_child(_settings_scene.instantiate())
+	Global.update_view_mode(Global.ViewModes.EXTERNAL_UI)
 
 func _toggle_player_inventory(open:bool):
 	if open:

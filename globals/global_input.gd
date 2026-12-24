@@ -17,11 +17,10 @@ signal open_production_ui(structure: Structure)
 signal scanner_pulse
 signal open_map
 signal world_map_zoom(zoom_in:bool)
+signal hide_cursor
+signal show_cursor
 
-var show_cursor := true
 
-var _build_mode := false
-var _player_inventory_open := false
 var _previous_mouse_position: Vector2 = Vector2.ZERO
 var _previous_mouse_mode:Input.MouseMode
 
@@ -38,54 +37,25 @@ func _on_view_mode_updated(mode:Global.ViewModes)->void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		Global.ViewModes.MAP:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		Global.ViewModes.EXTERNAL_UI:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _process(_delta:float)->void:
-	var hovering_control = get_viewport().gui_get_hovered_control() != null
-	
 	if !Global.is_in_game:
 		return
+		
+	var hovering_control = get_viewport().gui_get_hovered_control() != null
 	
 	## Universal actions
-	if Input.is_action_just_pressed("escape"):
+	if Input.is_action_just_pressed("escape") and Global.view_mode != Global.ViewModes.EXTERNAL_UI:
 		if Global.is_menu_open:
 			close_menu.emit()
 			if !Global.is_menu_open:
 				Global.update_view_mode(Global.previous_view_mode)
 		else:
 			toggle_pause_menu.emit()
-	
-	if Global.view_mode != Global.ViewModes.GUI and Global.view_mode != Global.ViewModes.MAP:
-		if Input.is_action_just_pressed("rotate_camera"):
-			_previous_mouse_mode = Input.mouse_mode
-			_previous_mouse_position = get_window().get_mouse_position()
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-			show_cursor = false
-		if Input.is_action_just_released("rotate_camera"):
-			Input.mouse_mode = _previous_mouse_mode
-			Input.warp_mouse(_previous_mouse_position)
-			show_cursor = true
+
 			
-		if Input.is_action_just_pressed('build_mode'):
-			if _build_mode:
-				Global.update_view_mode(Global.ViewModes.NORMAL)
-			else:
-				Global.update_view_mode(Global.ViewModes.BUILD)
-			_build_mode = !_build_mode
-			toggle_build_mode.emit(_build_mode)
-
-	if Input.is_action_just_pressed("toggle_inventory"):
-		if _player_inventory_open:
-			toggle_player_inventory.emit(false)
-			_player_inventory_open = false
-			Global.update_view_mode(Global.ViewModes.NORMAL)
-			show_cursor = true
-		elif Global.view_mode == Global.ViewModes.NORMAL:
-			toggle_player_inventory.emit(true)
-			_player_inventory_open = true
-			Global.update_view_mode(Global.ViewModes.GUI)
-			show_cursor = false
-		
-
 	## In interaction mode
 	if Global.view_mode == Global.ViewModes.NORMAL:
 		if Input.is_action_just_pressed("scanner_pulse"):
@@ -102,6 +72,23 @@ func _process(_delta:float)->void:
 				interact_hold_left_click.emit()
 			if Input.is_action_just_pressed("left_click"):
 				interact_left_click.emit()
+		if Input.is_action_just_pressed("rotate_camera"):
+			_previous_mouse_mode = Input.mouse_mode
+			_previous_mouse_position = get_window().get_mouse_position()
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			hide_cursor.emit()
+		if Input.is_action_just_released("rotate_camera"):
+			Input.mouse_mode = _previous_mouse_mode
+			Input.warp_mouse(_previous_mouse_position)
+			show_cursor.emit()
+		if Input.is_action_just_pressed('build_mode'):
+			Global.update_view_mode(Global.ViewModes.BUILD)
+			toggle_build_mode.emit(true)
+		if Input.is_action_just_pressed("toggle_inventory"):
+			toggle_player_inventory.emit(true)
+			Global.update_view_mode(Global.ViewModes.GUI)
+			show_cursor.emit()
+
 	## In Build Mode
 	elif Global.view_mode == Global.ViewModes.BUILD:
 		if not hovering_control:
@@ -112,6 +99,18 @@ func _process(_delta:float)->void:
 				build_rotate.emit(false)
 			if Input.is_action_just_pressed("build_rotate_cw"):
 				build_rotate.emit(true)
+		if Input.is_action_just_pressed('build_mode'):
+			Global.update_view_mode(Global.ViewModes.NORMAL)
+			toggle_build_mode.emit(false)
+
+	elif Global.view_mode == Global.ViewModes.GUI:
+		if Input.is_action_just_pressed("toggle_inventory"):
+			if Global.player.ui._player_inventory_panel.visible:
+				toggle_player_inventory.emit(false)
+				Global.update_view_mode(Global.ViewModes.NORMAL)
+				show_cursor.emit()
+
+	## World Map
 	elif Global.view_mode == Global.ViewModes.MAP:
 			if Input.is_action_just_pressed("zoom_in"):
 				world_map_zoom.emit(true)

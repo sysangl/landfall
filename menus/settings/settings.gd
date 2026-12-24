@@ -11,6 +11,7 @@ func _ready() -> void:
 	exit_btn.pressed.connect(_cancel_settings)
 
 func _cancel_settings()->void:
+	Global.update_view_mode(Global.previous_view_mode)
 	self.queue_free()
 
 func _save_settings()->void:

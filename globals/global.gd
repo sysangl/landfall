@@ -23,7 +23,8 @@ enum ViewModes {
 	NORMAL,
 	BUILD,
 	GUI,
-	MAP
+	MAP,
+	EXTERNAL_UI
 }
 var previous_view_mode: ViewModes
 var view_mode: ViewModes
