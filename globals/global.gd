@@ -26,8 +26,8 @@ enum ViewModes {
 	MAP,
 	EXTERNAL_UI
 }
-var previous_view_mode: ViewModes
-var view_mode: ViewModes
+var previous_view_mode: ViewModes = ViewModes.EXTERNAL_UI
+var view_mode: ViewModes = ViewModes.EXTERNAL_UI
 
 signal view_mode_updated(mode: ViewModes)
 
