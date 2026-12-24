@@ -58,7 +58,7 @@ func _on_input_event(_camera, event, _click_position, _click_normal, _shape_idx)
 		var mouse_click = event as InputEventMouseButton
 		if mouse_click and mouse_click.button_index == MOUSE_BUTTON_LEFT and mouse_click.pressed:
 			_structure_left_clicked()
-func update_power(power):
+func update_power(_power):
 	pass
 
 func _structure_left_clicked():

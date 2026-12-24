@@ -18,8 +18,6 @@ var _structure: Production
 
 var transfer_max : int = 0
 
-var _player_slot_ui : InventorySlotUI
-
 func _ready() -> void:
 	cancel_button.pressed.connect(_reset_transfer)
 	transfer_button.pressed.connect(_confirm_transfer)

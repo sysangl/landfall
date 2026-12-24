@@ -1,7 +1,5 @@
 extends Structure
 
-var _power_consumer
-
 @export var radar_radius = 30
 
 var power_requirements:float=40.0

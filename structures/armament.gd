@@ -22,7 +22,7 @@ func find_closest_target():
 		new_targets.sort_custom( func(a,b): return a.global_position.distance_squared_to(global_position)<b.global_position.distance_squared_to(global_position) )
 		target = new_targets[0]
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if target:
 		turret.look_at(target.position, Vector3.UP,true)
 		attack.emit()

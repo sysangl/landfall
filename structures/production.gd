@@ -3,6 +3,7 @@ class_name Production
 
 signal produced
 signal not_enough_resources
+@warning_ignore("unused_signal")
 signal power_input_updated
 
 @export var on := true
@@ -16,8 +17,6 @@ var output_inventory:Inventory
 @export var inventory_size :int = 20
 
 var _working:= false
-
-var _production_progress = 0.0
 
 var _production_timer:=Timer.new()
 

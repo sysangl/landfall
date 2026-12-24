@@ -6,7 +6,7 @@ signal spawned_wave(enemy_count:int, wave_count:int)
 var enemies = {
 	"res://entities/enemies/enemy.tscn"	:1.0
 }
-var _enemy_list:Array[Enemy] = []
+#var _enemy_list:Array[Enemy] = []
 var wave_size = 0
 var wave_number = 0
 

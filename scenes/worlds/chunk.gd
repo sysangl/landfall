@@ -76,11 +76,11 @@ func _ready() -> void:
 
 func _generate_boundary_wall(side):
 	#await nav_mash.bake_finished
-	var csl = Global.world_director.chunk_side_length
+	var csl = float(Global.world_director.chunk_side_length)
 	for i in range(csl/5):
 		var m = MeshInstance3D.new()
 		m.mesh = BoxMesh.new()
-		var ms = randi_range(6,16)
+		var ms = float(randi_range(6,16))
 		var dir:= Vector3.ZERO
 		if side == Vector3.RIGHT or side == Vector3.LEFT:
 			dir = Vector3.FORWARD

@@ -2,7 +2,9 @@ extends Director
 ## Assigns and keeps track of Objectives. [br]
 class_name ObjectivesDirector
 
+@warning_ignore("unused_signal")
 signal objective_completed
+@warning_ignore("unused_signal")
 signal objective_stage_completed
 signal objective_updated(title:String, description:String)
 
