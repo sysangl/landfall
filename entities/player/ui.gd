@@ -57,7 +57,7 @@ func _process(_delta: float) -> void:
 		cursor.position = get_window().get_mouse_position()
 	_coordinates_display.text = str(round(Global.player.node.global_position))
 
-func _on_damage(attack:Attack):
+func _on_damage():
 	_health_bar.value = Global.player.health_component.health
 
 func _close_top_menu():

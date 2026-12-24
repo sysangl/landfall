@@ -2,28 +2,42 @@
 
 [ext_resource type="Shader" uid="uid://y0qjcv8foqg5" path="res://assets/shaders/flat_parallax_grass.gdshader" id="1_n8pmk"]
 
+[sub_resource type="Gradient" id="Gradient_ojruo"]
+colors = PackedColorArray(0.24307644, 0.5747478, 0, 0.6509804, 0.78431374, 0.3254902, 0, 0.6509804)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2o5ee"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_n8pmk"]
+noise = SubResource("FastNoiseLite_2o5ee")
+color_ramp = SubResource("Gradient_ojruo")
+
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_61070"]
+frequency = 0.05
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sqjxc"]
 noise = SubResource("FastNoiseLite_61070")
 seamless = true
+invert = true
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_imxp1"]
+noise_type = 4
+frequency = 0.5033
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bjuqj"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2o5ee"]
 noise = SubResource("FastNoiseLite_imxp1")
 seamless = true
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_n8pmk")
-shader_parameter/noise_texture = SubResource("NoiseTexture2D_bjuqj")
-shader_parameter/layers = 5
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_2o5ee")
+shader_parameter/layers = 20
 shader_parameter/depth_scale = 0.2
 shader_parameter/depth_strength = 0.4
 shader_parameter/detail_noise_texture = SubResource("NoiseTexture2D_sqjxc")
 shader_parameter/shape_detail_mix_factor = 0.4
-shader_parameter/detail_scale = Vector2(4, 4)
+shader_parameter/detail_scale = Vector2(20, 20)
 shader_parameter/highlight_color = Color(0.576, 0.757, 0.424, 1)
-shader_parameter/base_color = Color(0.341, 0.569, 0.282, 1)
-shader_parameter/mix_amount = 0.0
+shader_parameter/base_color = Color(0.14452004, 0.26144344, 0.11421054, 1)
+shader_parameter/mix_amount = 0.0490000023275
+shader_parameter/colour_noise_texture = SubResource("NoiseTexture2D_n8pmk")

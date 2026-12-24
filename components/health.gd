@@ -41,7 +41,7 @@ func update():
 func damage(attack: Attack):
 	health = snappedf(health-attack.attack_damage,0.1)
 	if attack.attack_damage > 0:
-		damaged.emit(attack)
+		damaged.emit()
 	if health <= 0.05 and alive:
 		alive = false
 		if free_on_kill:

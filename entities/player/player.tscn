@@ -93,6 +93,7 @@ spring_length = 15.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
 cull_mask = 1048063
 current = true
+fov = 37.849285
 
 [node name="ScannerPulse" type="MeshInstance3D" parent="CameraPivot/CameraArm/Camera3D" unique_id=2136229618 node_paths=PackedStringArray("origin_node")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, -0.481)
@@ -104,7 +105,7 @@ speed = 40.0
 [node name="Model" type="Node3D" parent="." unique_id=4308275]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Model" unique_id=1745010540]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.21498775, 1.2485919e-08)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.5, 0)
 layers = 2
 mesh = SubResource("BoxMesh_qiwj3")
 
@@ -144,7 +145,7 @@ scanner_pulse = NodePath("../CameraPivot/CameraArm/Camera3D/ScannerPulse")
 top_level = true
 
 [node name="Attack" type="Marker3D" parent="Interact" unique_id=621326155]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.5460701, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.9215728, 0)
 script = ExtResource("9_bectd")
 bullet = ExtResource("7_26q78")
 burst = 3
@@ -155,7 +156,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24203753)
 mesh = SubResource("BoxMesh_klosm")
 
 [node name="Attack2" type="Marker3D" parent="Interact" unique_id=1849186007]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.5460701, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.9215728, 0)
 script = ExtResource("9_bectd")
 bullet = ExtResource("7_26q78")
 burst = 3
