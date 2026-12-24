@@ -5,6 +5,8 @@ var open_menus = []
 var is_menu_open:
 	get():return !open_menus.is_empty()
 
+var main_root : Node
+
 ## Game vars
 var game_root: GameRoot
 var current_stage:int = 0
@@ -196,3 +198,8 @@ func get_nearest_node_in_group(group:StringName, position:Vector3):
 	var nodes = get_tree().get_nodes_in_group(group)
 	nodes.sort_custom( func(a,b): return a.global_position.distance_to_squared(position)<b.global_position.distance_to_squared(position) )
 	return nodes[0]
+
+
+func pause_game():
+	pass
+	#Global.game_root.process_mode = Node.PROCESS_MODE_PAUSABLE

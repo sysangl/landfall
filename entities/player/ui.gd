@@ -69,7 +69,7 @@ func _close_top_menu():
 		m.hide()
 
 func _open_database():
-	add_child(_database_scene.instantiate())
+	Global.main_root.add_child(_database_scene.instantiate())
 
 func _open_production_ui(structure:Structure):
 	open_menus.append(_production_ui)
@@ -83,7 +83,7 @@ func _toggle_build_menu(on:bool)->void:
 		_build_menu.hide()
 
 func _open_settings():
-	add_child(_settings_scene.instantiate())
+	Global.main_root.add_child(_settings_scene.instantiate())
 
 func _toggle_player_inventory(open:bool):
 	if open:

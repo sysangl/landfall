@@ -20,6 +20,7 @@ geometry_collision_mask = 4294901785
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_klosm"]
 
 [node name="Game" type="Node3D" unique_id=832803722 node_paths=PackedStringArray("directors")]
+process_mode = 1
 script = ExtResource("1_yqjtg")
 loading_screen = ExtResource("10_vtaks")
 directors = NodePath("Directors")

@@ -16,10 +16,11 @@ func _ready() -> void:
 	
 func _enter_singleplayer():
 	Global.is_in_game = true
-	get_tree().change_scene_to_file("res://scenes/game.tscn")
+	Global.main_root.add_child(preload("res://scenes/game.tscn").instantiate())
+	self.queue_free()
 
 func _open_settings():
-	get_tree().current_scene.add_child(_settings_scene.instantiate())
+	Global.main_root.add_child(_settings_scene.instantiate())
 
 func _exit_to_desktop():
 	get_tree().quit()
