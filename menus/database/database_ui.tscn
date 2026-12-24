@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8ya0dp2wvsg5"]
 
-[ext_resource type="Script" uid="uid://ddg0xcidfqsi2" path="res://menus/inventory/inventory_grid.gd" id="1_8sya5"]
+[ext_resource type="Script" uid="uid://e3hqawin3urd" path="res://menus/database/database_ui.gd" id="1_er0wa"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxims"]
 bg_color = Color(0.08965943, 0.08965946, 0.089659385, 1)
@@ -22,13 +22,15 @@ border_width_top = 2
 border_color = Color(0, 1, 1, 0.7490196)
 corner_detail = 1
 
-[node name="DatabaseUi" type="Control" unique_id=2071868923]
+[node name="DatabaseUi" type="Control" unique_id=2071868923 node_paths=PackedStringArray("resource_tab")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_er0wa")
+resource_tab = NodePath("VBoxContainer/MarginContainer/MarginContainer/HBoxContainer/TabContainer/MarginContainer/Resource")
 
 [node name="Panel" type="Panel" parent="." unique_id=1634320922]
 layout_mode = 1
@@ -66,12 +68,16 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="TabContainer" type="TabContainer" parent="VBoxContainer/MarginContainer/MarginContainer" unique_id=1457434730]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/MarginContainer" unique_id=1508790383]
 layout_mode = 2
+
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer/MarginContainer/MarginContainer/HBoxContainer" unique_id=1457434730]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_styles/tab_selected = SubResource("StyleBoxFlat_ixhwq")
 current_tab = 0
 
-[node name="Resources" type="MarginContainer" parent="VBoxContainer/MarginContainer/MarginContainer/TabContainer" unique_id=1740756057]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/MarginContainer/MarginContainer/HBoxContainer/TabContainer" unique_id=1740756057]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
@@ -79,13 +85,16 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 metadata/_tab_index = 0
 
-[node name="InventoryUI" type="MarginContainer" parent="VBoxContainer/MarginContainer/MarginContainer/TabContainer/Resources" unique_id=689886494]
+[node name="Resource" type="ScrollContainer" parent="VBoxContainer/MarginContainer/MarginContainer/HBoxContainer/TabContainer/MarginContainer" unique_id=97655269]
 layout_mode = 2
-script = ExtResource("1_8sya5")
-grid_columns = 12
-metadata/_custom_type_script = "uid://ddg0xcidfqsi2"
+horizontal_scroll_mode = 3
 
-[node name="Structures" type="MarginContainer" parent="VBoxContainer/MarginContainer/MarginContainer/TabContainer" unique_id=1552900115]
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/MarginContainer/HBoxContainer/TabContainer/MarginContainer/Resource" unique_id=1101153467]
+layout_mode = 2
+text = "Entry"
+expand_icon = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/MarginContainer/MarginContainer/HBoxContainer/TabContainer" unique_id=1552900115]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 16
@@ -94,13 +103,7 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 metadata/_tab_index = 1
 
-[node name="InventoryUI" type="MarginContainer" parent="VBoxContainer/MarginContainer/MarginContainer/TabContainer/Structures" unique_id=468742176]
-layout_mode = 2
-script = ExtResource("1_8sya5")
-grid_columns = 12
-metadata/_custom_type_script = "uid://ddg0xcidfqsi2"
-
-[node name="Enemies" type="MarginContainer" parent="VBoxContainer/MarginContainer/MarginContainer/TabContainer" unique_id=413479163]
+[node name="MarginContainer3" type="MarginContainer" parent="VBoxContainer/MarginContainer/MarginContainer/HBoxContainer/TabContainer" unique_id=413479163]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 16
@@ -109,11 +112,9 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 metadata/_tab_index = 2
 
-[node name="InventoryUI" type="MarginContainer" parent="VBoxContainer/MarginContainer/MarginContainer/TabContainer/Enemies" unique_id=1176149155]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/MarginContainer/MarginContainer/HBoxContainer" unique_id=1681712368]
 layout_mode = 2
-script = ExtResource("1_8sya5")
-grid_columns = 12
-metadata/_custom_type_script = "uid://ddg0xcidfqsi2"
+size_flags_horizontal = 3
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=922029909]
 layout_mode = 2

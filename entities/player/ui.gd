@@ -3,9 +3,11 @@ extends Control
 @export var pause_menu : Control
 @export var cursor: Control
 @export var _settings_scene:PackedScene
+@export var _database_scene:PackedScene
 
 @onready var _continue_btn = $PauseMenu/CenterContainer/VBoxContainer/Continue
 @onready var _settings_btn = $PauseMenu/CenterContainer/VBoxContainer/Settings
+@onready var _database_btn = $PauseMenu/CenterContainer/VBoxContainer/Database
 @onready var _main_menu_btn = $PauseMenu/CenterContainer/VBoxContainer/MainMenu
 @onready var _desktop_btn = $PauseMenu/CenterContainer/VBoxContainer/Desktop
 @onready var o_title = $MarginContainer/Objectives/Title
@@ -29,6 +31,7 @@ func setup() -> void:
 	
 	_continue_btn.connect('pressed', _toggle_pause_menu)
 	_settings_btn.connect('pressed', _open_settings)
+	_database_btn.connect('pressed', _open_database)
 	_main_menu_btn.connect('pressed', _exit_to_main_menu)
 	_desktop_btn.connect('pressed', _exit_to_desktop)
 	o_banner.hide()
@@ -64,6 +67,9 @@ func _close_top_menu():
 	var m = open_menus.pop_back()
 	if m:
 		m.hide()
+
+func _open_database():
+	add_child(_database_scene.instantiate())
 
 func _open_production_ui(structure:Structure):
 	open_menus.append(_production_ui)
