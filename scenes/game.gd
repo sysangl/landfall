@@ -38,6 +38,7 @@ func _ready() -> void:
 	
 	LimboConsole.register_command(_chunk_boundaries, "debug toggle_chunk_boundaries")
 
+
 func _give_player_item(resource_id:String, amount:int):
 	if Global.player.node:
 		var r = ResourceRegistry.get_resource(resource_id)
@@ -52,9 +53,6 @@ func _give_player_item(resource_id:String, amount:int):
 			LimboConsole.error('[give] %s does not exist'%resource_id)
 	else:
 		LimboConsole.error('[give] not in game, cannot give')
-		
-func _exit_tree() -> void:
-	LimboConsole.unregister_command("give")
 
 func _change_insta_build(option:String):
 	match option:
@@ -103,3 +101,10 @@ func _chunk_boundaries():
 	# chunk_director
 	Global.world_director._toggle_chunk_boundaries()
 	LimboConsole.print_line("[debug toggle_chunk_boundaries] toggled")
+
+func _exit_tree() -> void:
+	LimboConsole.unregister_command("give")
+	LimboConsole.unregister_command("cheats instant_build")
+	LimboConsole.unregister_command("cheats no_build_requirements")
+	LimboConsole.unregister_command("cheats fog_of_war")
+	LimboConsole.unregister_command("debug toggle_chunk_boundaries")

@@ -306,6 +306,7 @@ func register_command(p_func: Callable, p_name: String = "", p_desc: String = ""
 	_commands[name] = p_func
 	_command_descriptions[name] = p_desc
 
+
 ## Same as register_command but will unregister any existing command of the same name
 func overwrite_command(p_func: Callable, p_name: String = "", p_desc: String = "") -> void:
 	var name: String = p_name

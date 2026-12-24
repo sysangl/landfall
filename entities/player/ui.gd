@@ -115,7 +115,10 @@ func _toggle_pause_menu():
 		pause_menu.show()
 
 func _exit_to_main_menu():
-	get_tree().change_scene_to_file("res://menus/main_menu.tscn")
+	Global.main_root.add_child(preload("res://menus/main_menu.tscn").instantiate())
+	var gr = Global.game_root
+	Global.game_root = null
+	gr.queue_free()
 
 func _exit_to_desktop():
 	get_tree().quit()

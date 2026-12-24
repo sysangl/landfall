@@ -110,6 +110,9 @@ func run()->void:
 	
 	await finished_rendering_chunks
 
+func _exit_tree() -> void:
+	thread.wait_to_finish()
+
 func _process(_delta:float)->void:
 	if not thread.is_alive() and chunk_queue.size() > 0:
 		if thread.is_started():
