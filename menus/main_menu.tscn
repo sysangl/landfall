@@ -148,6 +148,11 @@ disabled = true
 text = "Custom"
 alignment = 0
 
+[node name="Database" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1735959728]
+layout_mode = 2
+text = "Database"
+alignment = 0
+
 [node name="Settings" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1617160472]
 layout_mode = 2
 text = "Settings"

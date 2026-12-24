@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c8ya0dp2wvsg5"]
 
+[ext_resource type="Theme" uid="uid://w7n7on17euem" path="res://assets/themes/database.tres" id="1_8a7w4"]
 [ext_resource type="Script" uid="uid://e3hqawin3urd" path="res://menus/database/database_ui.gd" id="1_er0wa"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxims"]
@@ -29,8 +30,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_8a7w4")
 script = ExtResource("1_er0wa")
-resource_tab = NodePath("MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer/MarginContainer/Resource")
+resource_tab = NodePath("MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer/MarginContainer/ScrollContainer/Resources")
 exit_btn = NodePath("MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/Exit")
 
 [node name="Panel" type="Panel" parent="." unique_id=1634320922]
@@ -76,6 +78,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/tab_selected = SubResource("StyleBoxFlat_ixhwq")
 current_tab = 0
+tab_0/title = "Resources"
+tab_1/title = "Structures"
+tab_2/title = "Enemies"
+tab_2/disabled = true
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer" unique_id=1740756057]
 layout_mode = 2
@@ -84,10 +90,16 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 metadata/_tab_index = 0
+metadata/_tab_name = "Resources"
 
-[node name="Resource" type="ScrollContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer/MarginContainer" unique_id=97655269]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer/MarginContainer" unique_id=97655269]
 layout_mode = 2
 horizontal_scroll_mode = 3
+
+[node name="Resources" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer/MarginContainer/ScrollContainer" unique_id=682989338]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer" unique_id=1552900115]
 visible = false
@@ -97,6 +109,7 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 metadata/_tab_index = 1
+metadata/_tab_name = "Structures"
 
 [node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer" unique_id=413479163]
 visible = false
@@ -106,6 +119,7 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 metadata/_tab_index = 2
+metadata/_tab_name = "Enemies"
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1681712368]
 layout_mode = 2

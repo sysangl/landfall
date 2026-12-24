@@ -1,6 +1,6 @@
 extends Control
 
-@export var resource_tab:ScrollContainer
+@export var resource_tab:VBoxContainer
 @export var exit_btn :Button
 
 func _ready() -> void:
@@ -11,6 +11,8 @@ func _ready() -> void:
 		b.expand_icon = true
 		b.icon = resource.icon
 		b.text = resource.name
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.alignment =HORIZONTAL_ALIGNMENT_LEFT
 		resource_tab.add_child(b)
 
 func _exit_database():
