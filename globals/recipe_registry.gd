@@ -42,6 +42,9 @@ func list_recipes()->Array[RecipeData]:
 func filter_recipes_by_input(recipes:Array[RecipeData], resources:Array[StringName])->Array[RecipeData]:
 	return recipes.filter(recipe_contains_all_inputs.bind(resources))
 
+func filter_recipes_by_output(recipes:Array[RecipeData],resource:StringName)->Array[RecipeData]:
+	return recipes.filter(recipe_contains_all_outputs.bind(resource))
+
 func any_recipe_contain_all_inputs(recipes:Array[RecipeData], resources:Array[StringName])->bool:
 	return recipes.any(recipe_contains_all_inputs.bind(resources))
 
@@ -54,6 +57,9 @@ func recipe_contains_all_inputs(recipe:RecipeData, resources:Array[StringName])-
 			return false
 	return true
 
-
-	
+func recipe_contains_all_outputs(recipe:RecipeData, resource:StringName)->bool:
+	var recipe_outputs = []
+	for ra in recipe.item_output:
+		recipe_outputs.append(ra.resource.id)
+	return resource in recipe_outputs
 	

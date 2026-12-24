@@ -6,9 +6,15 @@ extends Control
 @export var id_label: Label
 @export var info_content: ScrollContainer
 
+var resource_list:Array[ResourceData]
+var recipe_list:Array[RecipeData]
+
 func _ready() -> void:
 	exit_btn.pressed.connect(_exit_database)
-	var resource_list := ResourceRegistry.list_resources()
+	
+	recipe_list = RecipeRegistry.list_recipes()
+	
+	resource_list = ResourceRegistry.list_resources()
 	for resource in resource_list:
 		var b := Button.new()
 		b.expand_icon = true
@@ -37,3 +43,13 @@ func _display_resource(resource : ResourceData):
 	description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info_content.add_child(description)
 	
+	description.append_text("\n\n")
+	
+	var recipes := RecipeRegistry.filter_recipes_by_output(recipe_list, resource.id)	
+	for recipe in recipes:
+		var rec_desc:String = ""
+		for i in recipe.item_input.size():
+			rec_desc += recipe.item_input[i].resource.name
+			if i != recipe.item_input.size()-1:
+				rec_desc += ' + '
+		description.append_text("\n%s = %s" % [rec_desc, resource.name])	
