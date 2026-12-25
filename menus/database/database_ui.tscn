@@ -147,7 +147,7 @@ theme_override_constants/separation = 16
 
 [node name="Name" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/Info/VBoxContainer/HBoxContainer" unique_id=1228178587]
 layout_mode = 2
-text = "Resource Name"
+text = "..."
 label_settings = SubResource("LabelSettings_klosm")
 vertical_alignment = 1
 

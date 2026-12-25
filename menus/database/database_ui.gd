@@ -9,6 +9,8 @@ extends Control
 var resource_list:Array[ResourceData]
 var recipe_list:Array[RecipeData]
 
+var _inv_slot_ui = preload("res://menus/inventory/inventory_slot.tscn")
+
 func _ready() -> void:
 	exit_btn.pressed.connect(_exit_database)
 	
@@ -37,19 +39,40 @@ func _display_resource(resource : ResourceData):
 	for c in info_content.get_children():
 		c.queue_free()
 	
+	var content = VBoxContainer.new()
+	info_content.add_child(content)
+	
 	var description := RichTextLabel.new()
 	description.text = resource.description
 	description.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info_content.add_child(description)
+	content.add_child(description)
 	
-	description.append_text("\n\n")
+	var recipe_container:=HBoxContainer.new()
+	content.add_child(recipe_container)
 	
 	var recipes := RecipeRegistry.filter_recipes_by_output(recipe_list, resource.id)	
 	for recipe in recipes:
-		var rec_desc:String = ""
 		for i in recipe.item_input.size():
-			rec_desc += recipe.item_input[i].resource.name
-			if i != recipe.item_input.size()-1:
-				rec_desc += ' + '
-		description.append_text("\n%s = %s" % [rec_desc, resource.name])	
+			var r_btn : InventorySlotUI = _inv_slot_ui.instantiate()
+			var r_data : InventoryData = InventoryData.new()
+			r_data.resource = recipe.item_input[i].resource
+			r_data.quantity = recipe.item_input[i].quantity
+			recipe_container.add_child(r_btn)
+			r_btn.setup(-1, r_data)
+
+		var arrow = TextureRect.new()
+		arrow.custom_minimum_size = Vector2(120,120)
+		arrow.custom_maximum_size = Vector2(120,120)
+		arrow.update_minimum_size()
+		arrow.update_maximum_size()
+		arrow.texture = preload("res://assets/icons/right-long-solid-full.svg")
+		recipe_container.add_child(arrow)
+
+		for i in recipe.item_output.size():
+			var r_btn : InventorySlotUI = _inv_slot_ui.instantiate()
+			var r_data : InventoryData = InventoryData.new()
+			r_data.resource = recipe.item_output[i].resource
+			r_data.quantity = recipe.item_output[i].quantity
+			recipe_container.add_child(r_btn)
+			r_btn.setup(-1, r_data)
