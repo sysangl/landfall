@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dere62ga28rle"]
 
-[ext_resource type="Theme" uid="uid://dwtc82ds8akx3" path="res://assets/themes/settings.tres" id="1_2e4a5"]
+[ext_resource type="Theme" uid="uid://w7n7on17euem" path="res://assets/themes/database.tres" id="1_50vup"]
 [ext_resource type="Script" uid="uid://c6gaxej2kaqs4" path="res://menus/settings/settings.gd" id="2_n0cus"]
 [ext_resource type="PackedScene" uid="uid://u0p5hmlj7qlg" path="res://menus/settings/keybind_option.tscn" id="3_jykqg"]
 [ext_resource type="PackedScene" uid="uid://c5fownqvi6utt" path="res://menus/settings/audio_bus.tscn" id="4_50vup"]
@@ -30,7 +30,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_2e4a5")
+theme = ExtResource("1_50vup")
 script = ExtResource("2_n0cus")
 
 [node name="Panel" type="Panel" parent="." unique_id=380733354]

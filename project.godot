@@ -29,11 +29,11 @@ Global="*uid://dtwbdcmuftkrh"
 Settings="*uid://codxt44pp4hqa"
 GlobalInput="*uid://cqiq8118jja2c"
 ResourceRegistry="*uid://cfddiuik26hkb"
-StructureRegistry="*uid://s2muxhyo46n3"
 RecipeRegistry="*uid://fx45vmhtedv5"
+StructureRegistry="*uid://s2muxhyo46n3"
 EnemyRegistry="*uid://4436jh3qmta7"
-AudioManager="*uid://die6cn7o1wp4d"
 SaveLoad="*uid://cwne1llr8678o"
+AudioManager="*uid://die6cn7o1wp4d"
 LimboConsole="*uid://dyxornv8vwibg"
 
 [display]

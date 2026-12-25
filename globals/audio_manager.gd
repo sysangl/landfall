@@ -24,6 +24,7 @@ var _mute_db:= -80.0
 var fade_time := 2.0
 
 func _ready() -> void:
+
 	get_tree().node_added.connect(_on_node_added)
 	for i in _sfx_pool_size:
 		var p = AudioStreamPlayer.new()
@@ -42,6 +43,8 @@ func _ready() -> void:
 	_music_player = _music_player_1
 	add_child(_music_player_1)
 	add_child(_music_player_2)
+	
+	_load_settings()
 
 func play_sfx(stream: AudioStream):
 	if stream == null:
@@ -104,6 +107,15 @@ func _apply_volume(bus:String):
 	if bus_idx < 0:
 		return
 	AudioServer.set_bus_volume_linear(bus_idx, get_volume(bus))
+
+func _load_settings():
+	for bus in Settings.config.get_section_keys("Audio"):
+		var volume = Settings.config.get_value("Audio", bus, 1.0)
+		set_volume(bus, volume)
+
+func _update_settings():
+	for bus in _volumes.keys():
+		Settings.config.set_value("Audio", bus, _volumes[bus])
 
 func _on_node_added(node:Node)->void:
 	if not (node is BaseButton or node is Slider) or node.has_meta('_ui_sounds'):
