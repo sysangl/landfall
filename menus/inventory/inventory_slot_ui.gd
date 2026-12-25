@@ -23,11 +23,11 @@ func update():
 		name_label.hide()
 	else:
 		icon.texture = _slot_data.resource.icon
+		name_label.text = _slot_data.resource.name
 		if _slot_data.quantity > 1:
 			amount_label.text = str(_slot_data.quantity)
 			amount_label.show()
 			name_label.show()
-			name_label.text = _slot_data.resource.name
 		else:
 			amount_label.hide()
 
