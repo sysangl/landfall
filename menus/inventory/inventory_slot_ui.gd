@@ -1,7 +1,7 @@
 extends Panel
 class_name InventorySlotUI
 
-signal slot_clicked(slot_index:int)
+signal slot_clicked(slot_index:int, mouse_idx)
 
 @onready var name_label = $Name
 @onready var amount_label = $Amount

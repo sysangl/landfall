@@ -11,6 +11,8 @@ var recipe_list:Array[RecipeData]
 
 var _inv_slot_ui = preload("res://menus/inventory/inventory_slot.tscn")
 
+var currently_displayed_id : StringName = &""
+
 func _ready() -> void:
 	exit_btn.pressed.connect(_exit_database)
 	
@@ -33,6 +35,11 @@ func _exit_database():
 
 
 func _display_resource(resource : ResourceData):
+	if currently_displayed_id == resource.id:
+		return
+	currently_displayed_id = resource.id
+	
+	print('Displaying %s' % resource.name)
 	name_label.text = resource.name
 	id_label.text = "id:%s" % resource.id
 	
@@ -40,6 +47,8 @@ func _display_resource(resource : ResourceData):
 		c.queue_free()
 	
 	var content = VBoxContainer.new()
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info_content.add_child(content)
 	
 	var description := RichTextLabel.new()
@@ -60,6 +69,7 @@ func _display_resource(resource : ResourceData):
 			r_data.quantity = recipe.item_input[i].quantity
 			recipe_container.add_child(r_btn)
 			r_btn.setup(-1, r_data)
+			r_btn.slot_clicked.connect(func(_idx,_mbtn):_display_resource(recipe.item_input[i].resource))
 
 		var arrow = TextureRect.new()
 		arrow.custom_minimum_size = Vector2(120,120)
@@ -76,3 +86,4 @@ func _display_resource(resource : ResourceData):
 			r_data.quantity = recipe.item_output[i].quantity
 			recipe_container.add_child(r_btn)
 			r_btn.setup(-1, r_data)
+			r_btn.slot_clicked.connect(func(_idx,_mbtn):_display_resource(recipe.item_output[i].resource))
