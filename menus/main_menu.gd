@@ -19,7 +19,6 @@ func _ready() -> void:
 	desktop_btn.connect("pressed", _exit_to_desktop)
 	credits_btn.connect("pressed", _open_credits)
 	AudioManager.play_music(preload("res://assets/audio/bgm/main_menu_music.ogg"))
-	$SubViewportContainer/SubViewport/Node3D/FlameParticles.emitting = true
 	
 func _enter_singleplayer():
 	Global.is_in_game = true

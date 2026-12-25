@@ -137,6 +137,14 @@ size = Vector3(0.365, 0.26, 0.23)
 [sub_resource type="BoxMesh" id="BoxMesh_rqbgu"]
 size = Vector3(1.395, 1.847, 1.355)
 
+[sub_resource type="Gradient" id="Gradient_rqbgu"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.3051724)
+colors = PackedColorArray(0, 0, 0, 0.23921569, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ambiy"]
+gradient = SubResource("Gradient_rqbgu")
+
 [sub_resource type="LabelSettings" id="LabelSettings_klosm"]
 font_size = 96
 
@@ -178,13 +186,13 @@ transform = Transform3D(0.6791608, 0.44848615, 0.58103424, -0.5510476, 0.8344738
 mesh = SubResource("BoxMesh_ambiy")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1228795746]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.533, 0.629, 1.28)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.333, 0.259, 1.28)
 light_color = Color(1, 0.6753471, 0.4557367, 1)
-light_energy = 0.375
+light_energy = 0.1
 light_volumetric_fog_energy = 1.93
-light_size = 0.668
 shadow_enabled = true
-shadow_blur = 0.426
+shadow_bias = 0.0
+shadow_blur = 10.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1667243644]
 environment = SubResource("Environment_klosm")
@@ -227,6 +235,15 @@ mesh = SubResource("BoxMesh_mns0c")
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1619921342]
 transform = Transform3D(0.6791608, 0.44848615, 0.58103424, -0.5510476, 0.8344738, 0, -0.48485786, -0.32017753, 0.81387913, 1.27768, -0.18407655, 0.24622948)
 mesh = SubResource("BoxMesh_rqbgu")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=484267292]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_ambiy")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=423956235]
 layout_mode = 1
