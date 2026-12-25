@@ -33,7 +33,7 @@ font_color = Color(0.595443, 0.59544307, 0.59544307, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_klosm"]
 bg_color = Color(1, 1, 1, 1)
 
-[node name="DatabaseUi" type="Control" unique_id=2071868923 node_paths=PackedStringArray("resource_tab", "exit_btn", "name_label", "id_label", "info_content")]
+[node name="DatabaseUi" type="Control" unique_id=2071868923 node_paths=PackedStringArray("resource_tab", "structure_tabs", "exit_btn", "name_label", "id_label", "info_content")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,6 +43,7 @@ grow_vertical = 2
 theme = ExtResource("1_8a7w4")
 script = ExtResource("1_er0wa")
 resource_tab = NodePath("MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer/MarginContainer/ScrollContainer/Resources")
+structure_tabs = NodePath("MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer/MarginContainer2/Structures")
 exit_btn = NodePath("MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/Exit")
 name_label = NodePath("MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/Info/VBoxContainer/HBoxContainer/Name")
 id_label = NodePath("MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/Info/VBoxContainer/HBoxContainer/ID")
@@ -123,6 +124,11 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 metadata/_tab_index = 1
 metadata/_tab_name = "Structures"
+
+[node name="Structures" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer/MarginContainer2" unique_id=737289917]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer" unique_id=413479163]
 visible = false
