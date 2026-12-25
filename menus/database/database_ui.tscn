@@ -23,6 +23,27 @@ border_width_top = 2
 border_color = Color(0, 1, 1, 0.7490196)
 corner_detail = 1
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8a7w4"]
+content_margin_left = 15.0
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(7.123351e-06, 0.9119739, 0.9209013, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_er0wa"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [sub_resource type="LabelSettings" id="LabelSettings_klosm"]
 font_size = 32
 outline_size = 3
@@ -33,7 +54,7 @@ font_color = Color(0.595443, 0.59544307, 0.59544307, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_klosm"]
 bg_color = Color(1, 1, 1, 1)
 
-[node name="DatabaseUi" type="Control" unique_id=2071868923 node_paths=PackedStringArray("resource_tab", "structure_tabs", "exit_btn", "name_label", "id_label", "info_content")]
+[node name="DatabaseUi" type="Control" unique_id=2071868923 node_paths=PackedStringArray("resource_tab", "structure_tabs", "exit_btn", "name_label", "id_label", "info_content", "structure_type_options")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -48,6 +69,7 @@ exit_btn = NodePath("MarginContainer/MarginContainer/VBoxContainer/HBoxContainer
 name_label = NodePath("MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/Info/VBoxContainer/HBoxContainer/Name")
 id_label = NodePath("MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/Info/VBoxContainer/HBoxContainer/ID")
 info_content = NodePath("MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/Info/VBoxContainer/InfoContent")
+structure_type_options = NodePath("MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer/MarginContainer2/Structures/OptionButton")
 
 [node name="Panel" type="Panel" parent="." unique_id=1634320922]
 layout_mode = 1
@@ -91,13 +113,14 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/tab_selected = SubResource("StyleBoxFlat_ixhwq")
-current_tab = 0
+current_tab = 1
 tab_0/title = "Resources"
 tab_1/title = "Structures"
 tab_2/title = "Enemies"
 tab_2/disabled = true
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer" unique_id=1740756057]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
@@ -116,7 +139,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer" unique_id=1552900115]
-visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
@@ -129,6 +151,20 @@ metadata/_tab_name = "Structures"
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="OptionButton" type="OptionButton" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer/MarginContainer2/Structures" unique_id=712199600]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_8a7w4")
+selected = 0
+item_count = 1
+popup/item_0/text = "All"
+popup/item_0/id = 0
+
+[node name="Panel" type="Panel" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer/MarginContainer2/Structures" unique_id=1097225016]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_er0wa")
 
 [node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer" unique_id=413479163]
 visible = false
@@ -159,7 +195,7 @@ vertical_alignment = 1
 
 [node name="ID" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/Info/VBoxContainer/HBoxContainer" unique_id=1187112200]
 layout_mode = 2
-text = "Resource Name"
+text = "id:unknown"
 label_settings = SubResource("LabelSettings_er0wa")
 vertical_alignment = 1
 

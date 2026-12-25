@@ -40,3 +40,9 @@ func list_structures()->Array[StructureData]:
 	for sd in _structures.values():
 		result.append(sd)
 	return result
+
+func list_structures_by_type()->Dictionary[StructureData.StructureType, Array]:
+	var result:Dictionary[StructureData.StructureType, Array]={}
+	for sd in _structures.values():
+		result.get_or_add(sd.type,[]).append(sd)
+	return result
