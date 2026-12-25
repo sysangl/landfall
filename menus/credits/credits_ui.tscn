@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bxeloylgl7370"]
 
 [ext_resource type="Theme" uid="uid://w7n7on17euem" path="res://assets/themes/database.tres" id="1_6rr14"]
-[ext_resource type="Script" uid="uid://e3hqawin3urd" path="res://menus/database/database_ui.gd" id="2_k6bnk"]
+[ext_resource type="Script" uid="uid://cpnp6oiax2yl3" path="res://menus/credits/credits_ui.gd" id="2_sanxd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxims"]
 bg_color = Color(0.08965943, 0.08965946, 0.089659385, 1)
@@ -23,7 +23,7 @@ border_width_top = 2
 border_color = Color(0, 1, 1, 0.7490196)
 corner_detail = 1
 
-[node name="CreditsUI" type="Control" unique_id=2071868923 node_paths=PackedStringArray("resource_tab", "structure_tabs", "exit_btn", "name_label", "id_label", "info_content", "structure_type_options")]
+[node name="CreditsUI" type="Control" unique_id=2071868923 node_paths=PackedStringArray("exit_btn")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,14 +31,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_6rr14")
-script = ExtResource("2_k6bnk")
-resource_tab = NodePath("")
-structure_tabs = NodePath("")
+script = ExtResource("2_sanxd")
 exit_btn = NodePath("MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/Exit")
-name_label = NodePath("")
-id_label = NodePath("")
-info_content = NodePath("")
-structure_type_options = NodePath("")
 
 [node name="Panel" type="Panel" parent="." unique_id=1634320922]
 layout_mode = 1
@@ -96,7 +90,23 @@ layout_mode = 2
 bbcode_enabled = true
 text = "[b][font_size=32]Game Design & Programming[/font_size][/b]
 [b][font_size=32]Modeling & Materials[/font_size][/b]
-Niko [i](github.com/sysangl)[/i]"
+Niko [i](github.com/sysangl)[/i]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[b][font_size=96]VALI[/font_size][/b]"
 horizontal_alignment = 1
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer" unique_id=1221442044]
@@ -114,7 +124,12 @@ text = "[b][font_size=32]OpenGameArt.org[/font_size][/b]
 
 [b]Background Music[/b]
 [i]Southern Pastures[/i] by Matthew Pablo
-[i]Sacred[/i] by Johan Brodd"
+[i]Sacred[/i] by Johan Brodd
+
+
+[b][font_size=32]GodotShaders.com[/font_size][/b]
+[i]Flat Parallax Turf[/i] by NotDurris
+[i]Wireframe shader[/i] by Melisek"
 horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=922029909]
