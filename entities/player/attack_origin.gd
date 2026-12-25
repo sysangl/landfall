@@ -22,7 +22,7 @@ func _ready():
 func _process(_delta: float) -> void:
 	var coords = Global.get_selected_world_coords()
 	if coords:
-		coords.y = self.global_position.y
+		coords.y = self.global_position.y - 0.5
 		look_at(coords, Vector3.UP, true)
 
 func _attack():

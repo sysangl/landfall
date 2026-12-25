@@ -53,10 +53,11 @@ shape = SubResource("BoxShape3D_klosm")
 script = ExtResource("3_5lf1o")
 metadata/_custom_type_script = "uid://c17h6qqplocbk"
 
-[node name="Area3D" type="Area3D" parent="." unique_id=2086452912]
-collision_layer = 4
+[node name="Area3D" type="Area3D" parent="." unique_id=359398474]
+collision_layer = 0
 collision_mask = 10
 script = ExtResource("5_twyc1")
+metadata/_custom_type_script = "uid://b4p6tcydqhss8"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1221345186]
 shape = SubResource("SphereShape3D_ambiy")
@@ -65,7 +66,7 @@ shape = SubResource("SphereShape3D_ambiy")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5794327, 0)
 script = ExtResource("6_w4yt1")
 bullet = ExtResource("7_ipr6v")
-cooldown = 0.5
+cooldown = 0.2
 enemy_origin = NodePath("..")
 attack_component = NodePath("../Area3D")
 collision_mask = 10

@@ -8,6 +8,7 @@ var target
 
 func _ready() -> void:
 	body_entered.connect(_on_body_enter)
+	body_exited.connect(_on_body_exit)
 	_get_closest_target()
 
 func _get_closest_target():
