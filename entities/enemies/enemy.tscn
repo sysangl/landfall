@@ -4,6 +4,9 @@
 [ext_resource type="Resource" uid="uid://deqvtwt22aqw6" path="res://data/enemies/testing_enemy.res" id="2_msovg"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="2_wqcwe"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="3_5lf1o"]
+[ext_resource type="Script" uid="uid://b4p6tcydqhss8" path="res://components/attack_area.gd" id="5_twyc1"]
+[ext_resource type="Script" uid="uid://crsu8dctgr1yh" path="res://scripts/enemy_attack_origin.gd" id="6_w4yt1"]
+[ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="7_ipr6v"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qxims"]
 albedo_color = Color(1, 0, 0, 1)
@@ -16,6 +19,9 @@ size = Vector3(0.8, 1, 0.8)
 radius = 0.4
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ambiy"]
+radius = 10.0
 
 [node name="Enemy" type="CharacterBody3D" unique_id=471136010 node_paths=PackedStringArray("hitbox", "health") groups=["enemy"]]
 collision_layer = 4
@@ -47,3 +53,21 @@ shape = SubResource("BoxShape3D_klosm")
 [node name="HealthComponent" type="Node3D" parent="." unique_id=310283949]
 script = ExtResource("3_5lf1o")
 metadata/_custom_type_script = "uid://c17h6qqplocbk"
+
+[node name="Area3D" type="Area3D" parent="." unique_id=2086452912]
+collision_layer = 4
+collision_mask = 10
+script = ExtResource("5_twyc1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1221345186]
+shape = SubResource("SphereShape3D_ambiy")
+
+[node name="EnemyAttackOrigin" type="Marker3D" parent="." unique_id=474449877 node_paths=PackedStringArray("enemy_origin", "attack_component")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5794327, 0)
+script = ExtResource("6_w4yt1")
+bullet = ExtResource("7_ipr6v")
+cooldown = 0.5
+enemy_origin = NodePath("..")
+attack_component = NodePath("../Area3D")
+collision_mask = 2
+metadata/_custom_type_script = "uid://crsu8dctgr1yh"

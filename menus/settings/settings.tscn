@@ -65,6 +65,8 @@ layout_mode = 2
 size_flags_vertical = 3
 current_tab = 0
 switch_on_drag_hover = false
+tab_1/disabled = true
+tab_2/disabled = true
 
 [node name="Keybinds" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1768040240]
 layout_mode = 2
