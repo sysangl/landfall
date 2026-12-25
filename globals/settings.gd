@@ -35,5 +35,5 @@ func _setup_config():
 
 func save():
 	config.save(settings_file_path)
-	
+	print(config.encode_to_text())
 	

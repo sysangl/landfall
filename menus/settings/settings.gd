@@ -15,4 +15,5 @@ func _cancel_settings()->void:
 	self.queue_free()
 
 func _save_settings()->void:
+	AudioManager._update_settings()
 	Settings.save()
