@@ -113,14 +113,13 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/tab_selected = SubResource("StyleBoxFlat_ixhwq")
-current_tab = 1
+current_tab = 0
 tab_0/title = "Resources"
 tab_1/title = "Structures"
 tab_2/title = "Enemies"
 tab_2/disabled = true
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer" unique_id=1740756057]
-visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
@@ -139,6 +138,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer" unique_id=1552900115]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16

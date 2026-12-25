@@ -8,6 +8,8 @@ extends Control
 @export var info_content: ScrollContainer
 @export var structure_type_options: OptionButton
 
+@onready var _tabs:TabContainer = $MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer
+
 var resource_list:Array[ResourceData]
 var recipe_list:Array[RecipeData]
 var structure_dict:Dictionary[StructureData.StructureType, Array]
@@ -56,6 +58,13 @@ func _exit_database():
 	Global.update_view_mode(Global.previous_view_mode)
 	self.queue_free()
 
+func display_entry(data):
+	if data is ResourceData:
+		_tabs.current_tab = 0
+		_display_resource(data)
+	elif data is StructureData:
+		_tabs.current_tab = 1
+		_display_structure(data)
 
 func _display_resource(resource : ResourceData):
 	if currently_displayed_id == resource.id:
@@ -92,7 +101,7 @@ func _display_resource(resource : ResourceData):
 			r_data.quantity = recipe.item_input[i].quantity
 			recipe_container.add_child(r_btn)
 			r_btn.setup(-1, r_data)
-			r_btn.slot_clicked.connect(func(_idx,_mbtn):_display_resource(recipe.item_input[i].resource))
+			r_btn.slot_clicked.connect(func(_idx,_mbtn):display_entry(recipe.item_input[i].resource))
 
 		var arrow = TextureRect.new()
 		arrow.custom_minimum_size = Vector2(120,120)
@@ -109,7 +118,7 @@ func _display_resource(resource : ResourceData):
 			r_data.quantity = recipe.item_output[i].quantity
 			recipe_container.add_child(r_btn)
 			r_btn.setup(-1, r_data)
-			r_btn.slot_clicked.connect(func(_idx,_mbtn):_display_resource(recipe.item_output[i].resource))
+			r_btn.slot_clicked.connect(func(_idx,_mbtn):display_entry(recipe.item_output[i].resource))
 
 func _filter_structures(idx):
 	idx -= 1
@@ -122,4 +131,35 @@ func _filter_structures(idx):
 
 
 func _display_structure(structure:StructureData):
-	pass
+	if currently_displayed_id == structure.id:
+		return
+	currently_displayed_id = structure.id
+	
+	name_label.text = structure.name
+	id_label.text = "id:%s" % structure.id
+	
+	for c in info_content.get_children():
+		c.queue_free()
+	
+	var content = VBoxContainer.new()
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info_content.add_child(content)
+	
+	var description := RichTextLabel.new()
+	description.text = structure.description
+	description.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.add_child(description)
+	
+	var reqs_container:=HBoxContainer.new()
+	content.add_child(reqs_container)
+	
+	for i in structure.material_requirements.size():
+		var r_btn : InventorySlotUI = _inv_slot_ui.instantiate()
+		var r_data : InventoryData = InventoryData.new()
+		r_data.resource = structure.material_requirements[i].resource
+		r_data.quantity = structure.material_requirements[i].quantity
+		reqs_container.add_child(r_btn)
+		r_btn.setup(-1, r_data)
+		r_btn.slot_clicked.connect(func(_idx,_mbtn):display_entry(structure.material_requirements[i].resource))
