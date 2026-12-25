@@ -24,6 +24,8 @@ signal show_cursor
 var _previous_mouse_position: Vector2 = Vector2.ZERO
 var _previous_mouse_mode:Input.MouseMode
 
+var raw_movement_input := Vector2.ZERO
+
 func _ready() -> void:
 	Global.view_mode_updated.connect(_on_view_mode_updated)
 
@@ -58,6 +60,7 @@ func _process(_delta:float)->void:
 			
 	## In interaction mode
 	if Global.view_mode == Global.ViewModes.NORMAL:
+		raw_movement_input = Input.get_vector("left", "right", "forward","back")
 		if Input.is_action_just_pressed("scanner_pulse"):
 			scanner_pulse.emit()
 		if Input.is_action_just_pressed("map"):
@@ -112,10 +115,13 @@ func _process(_delta:float)->void:
 
 	## World Map
 	elif Global.view_mode == Global.ViewModes.MAP:
-			if Input.is_action_just_pressed("zoom_in"):
-				world_map_zoom.emit(true)
-			elif Input.is_action_just_pressed("zoom_out"):
-				world_map_zoom.emit(false)
+		raw_movement_input = Input.get_vector("left", "right", "forward","back")
+		if Input.is_action_just_pressed("zoom_in"):
+			world_map_zoom.emit(true)
+		elif Input.is_action_just_pressed("zoom_out"):
+			world_map_zoom.emit(false)
+	else:
+		raw_movement_input = Vector2.ZERO
 
 func _open_production_ui(collider):
 	Global.update_view_mode(Global.ViewModes.GUI)
