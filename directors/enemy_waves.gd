@@ -22,6 +22,8 @@ func _ready() -> void:
 	Global.directors_loaded.connect(_start_waves)
 	_enemy_data = EnemyRegistry.get_enemy('testing_enemy')
 
+func _exit_tree() -> void:
+	Global.directors_loaded.disconnect(_start_waves)
 
 func _start_waves():
 	#_spawn_wave(10, false)

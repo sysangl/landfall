@@ -116,9 +116,8 @@ func _toggle_pause_menu():
 
 func _exit_to_main_menu():
 	Global.main_root.add_child(preload("res://menus/main_menu.tscn").instantiate())
-	var gr = Global.game_root
+	Global.game_root.queue_free()
 	Global.game_root = null
-	gr.queue_free()
 
 func _exit_to_desktop():
 	get_tree().quit()

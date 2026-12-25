@@ -37,7 +37,13 @@ func update_view_mode(mode: ViewModes):
 	view_mode = mode
 	view_mode_updated.emit(mode)
 
-
+func exit_game():
+	player.node.queue_free()
+	player.node = null
+	world_root.queue_free()
+	world_root = null
+	game_root.queue_free()
+	game_root = null
 
 ## Player vars
 @warning_ignore("unused_signal")
