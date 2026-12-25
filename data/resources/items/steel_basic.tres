@@ -7,6 +7,6 @@
 script = ExtResource("1_s67ot")
 id = &"steel_basic"
 name = "Steel"
-description = "An alloy of Fe and C. Crudely refined but potentially useful in high strength applications."
+description = "An alloy of [b]Fe[/b] and [b]C[/b]. Crudely refined but potentially useful in high strength applications."
 icon = ExtResource("1_r7wyf")
 metadata/_custom_type_script = "uid://boh1m0q5m751g"

@@ -84,7 +84,7 @@ func _display_resource(resource : ResourceData):
 	info_content.add_child(content)
 	
 	var description := RichTextLabel.new()
-	description.text = resource.description
+	description.append_text(resource.description)
 	description.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_child(description)
