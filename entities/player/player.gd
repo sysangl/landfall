@@ -32,6 +32,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	GlobalInput.connect("camera_zoom", _change_camera_zoom)
 	$GUI.setup()
+	Global.update_view_mode(Global.ViewModes.NORMAL)
 
 func _change_camera_zoom(zoom_in:bool = true):
 	if zoom_in:
