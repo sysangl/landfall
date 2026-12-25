@@ -2,7 +2,7 @@
 
 An RTS where you land on an alien (?) planet. Build your factory and shore up defences, as the planet's inhabitants dont seem too keen on sharing...
 
-![alt text](repo_assets/main_menu.png)
+![The main menu of Landfall, with options on the left side](repo_assets/main_menu.png)
 
 
 I made this game mostly to experiment with world generation and game systems.
@@ -18,7 +18,7 @@ I made this game mostly to experiment with world generation and game systems.
 2. Press Singplayer
 3. Wait for the world to load
 
-![alt text](repo_assets/scanner.png)
+![A demonstration of the Scanner Pulse ability](repo_assets/scanner.png)
 
 ## Keybinds
 B - Toggle between Build and Normal mode<br>
@@ -43,7 +43,7 @@ Click - Select structure/Build structure
 4. Copper should appear in your inventory
 
 ## Building 
-![alt text](repo_assets/building.png)
+![Showcase of the Build mode](repo_assets/building.png)
 1. Switch to Build mode, default 'B'
 2. Select a structure from the bottom left corner
 3. Make sure you have enough materials to build the structure. Required materials can be found above the build menu.
@@ -53,16 +53,23 @@ Click - Select structure/Build structure
 If you exit building mode, the structure stops building, to resume, enter Build mode and click the partially built structure (make sure no structure is selected)
 
 ## Production
-![alt text](repo_assets/production.png)
+![A screenshot of the Production UI](repo_assets/production.png)
 1. In Normal mode, click on a fully built Production Structure (such as the Coal Burner)
 2. This opens up a screen, click the resources in your inventory (left side)
 3. Selecting a resource puts it into a transfer panel on the bottom, adjust how much you want to input.
 4. If the resource can be transferred, the button the 'Transfer' button should be available. Press it.
 
 ## Power
-![alt text](repo_assets/power_pylon.png)
+![A bird's eye view of a power layout, with a Pylon and Radar](repo_assets/power_pylon.png)
 1. In the Power tab in the Build Menu, you can find a Power Pylon. Build it anywhere
 2. In the Utility Tab, you can find a Radar. To use it, place it within the Orange outline around the power pylon. It should atomatically recieve power and turn on, revealing a greater area around it.
+
+
+## Database
+
+If you're ever unsure of the materials required to build a structure, or how to obtain a resource, you can check out the Database. It contains all the information about Resources, Structures, Enemies and whatever else you may find.
+![The database entry of a Coal Burner](repo_assets/database-structure.png)
+![The database entry for Steel](repo_assets/database-resource.png)
 
 
 ## Game console
