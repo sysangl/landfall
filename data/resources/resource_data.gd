@@ -3,7 +3,7 @@ class_name ResourceData
 
 @export var id: StringName = &""
 @export var name: String = ""
-@export var description: String = ""
+@export_multiline() var description: String = ""
 @export var icon: Texture2D
 @export var type:ResourceType
 @export var stackable : bool = true

@@ -147,7 +147,7 @@ func _display_structure(structure:StructureData):
 	info_content.add_child(content)
 	
 	var description := RichTextLabel.new()
-	description.text = structure.description
+	description.append_text(structure.description)
 	description.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_child(description)
