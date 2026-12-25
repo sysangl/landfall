@@ -1,7 +1,8 @@
 extends CharacterBody3D
 class_name Enemy
 
-@export var enemy_data:EnemyData
+var enemy_data:EnemyData
+@export var id:StringName=&""
 @export var speed:float = 3
 
 @export_category("Components")
@@ -14,6 +15,7 @@ func _ready() -> void:
 	add_child(_nav_agent)
 	_nav_agent.target_desired_distance = 10
 	actor_setup.call_deferred()
+	enemy_data=EnemyRegistry.get_enemy(id)
 	if hitbox:
 		pass
 	if health:

@@ -3,15 +3,11 @@ class_name EnemyWaves
 
 signal spawned_wave(enemy_count:int, wave_count:int)
 
-var enemies = {
-	"res://entities/enemies/enemy.tscn"	:1.0
-}
 #var _enemy_list:Array[Enemy] = []
 var wave_size = 0
 var wave_number = 0
 
-var _enemy_scene = preload("res://entities/enemies/enemy.tscn")
-
+var _enemy_data:EnemyData
 
 var wave_timer := Timer.new()
 @export var wave_wait:float = 90
@@ -24,6 +20,8 @@ func _ready() -> void:
 	wave_timer.timeout.connect(_spawn_wave)
 	add_child(wave_timer)
 	Global.directors_loaded.connect(_start_waves)
+	_enemy_data = EnemyRegistry.get_enemy('testing_enemy')
+
 
 func _start_waves():
 	#_spawn_wave(10, false)
@@ -40,7 +38,7 @@ func _spawn_wave(enemy_count:int=-1, increment_wave:bool=true):
 	print("Spawing wave #%s with %s enemies" % [wave_number, wave_size])
 	for i in wave_size:
 		var _enemy_spawn_position = Vector3(randi_range(0,10),0,randi_range(0,10))
-		var e:Enemy = _enemy_scene.instantiate()
+		var e:Enemy = _enemy_data.scene.instantiate()
 		add_child(e)
 		e.global_position = _enemy_spawn_position
 	spawned_wave.emit(wave_number)

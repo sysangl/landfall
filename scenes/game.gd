@@ -38,6 +38,8 @@ func _ready() -> void:
 	
 	LimboConsole.register_command(_chunk_boundaries, "debug toggle_chunk_boundaries")
 
+	LimboConsole.register_command(_spawn_entity, "spawn")
+
 
 func _give_player_item(resource_id:String, amount:int):
 	if Global.player.node:
@@ -54,6 +56,9 @@ func _give_player_item(resource_id:String, amount:int):
 	else:
 		LimboConsole.error('[give] not in game, cannot give')
 
+func _spawn_entity():
+	pass
+
 func _change_insta_build(option:String):
 	match option:
 		'toggle':
@@ -66,7 +71,6 @@ func _change_insta_build(option:String):
 			LimboConsole.error("[cheats instant_build] %s is not a valid option" % option)
 			return
 	LimboConsole.print_line("[cheats instant_build] set to %s" % Settings.instant_build)
-
 
 func _change_build_reqs(option:String):
 	match option:
