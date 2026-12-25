@@ -8,9 +8,10 @@ var inventory_update_frequency = 0.1
 var instant_build = false
 var no_build_reqs = false
 
-var config = ConfigFile.new()
+var config := ConfigFile.new()
 
 var settings_file_path = "user://settings.cfg"
+
 
 func _ready() -> void:
 	var err = config.load(settings_file_path)
@@ -28,7 +29,7 @@ func _setup_default_config():
 	outfile.flush()
 	outfile.close()
 	infile.close()
-	var err = config.load(settings_file_path)
+	var _err = config.load(settings_file_path)
 
 func _setup_config():
 	pass
