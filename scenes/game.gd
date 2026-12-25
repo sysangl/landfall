@@ -39,6 +39,11 @@ func _ready() -> void:
 	LimboConsole.register_command(_chunk_boundaries, "debug toggle_chunk_boundaries")
 
 	LimboConsole.register_command(_spawn_entity, "spawn")
+	var entity_list := EnemyRegistry.list_enemies()
+	LimboConsole.add_argument_autocomplete_source("spawn", 0,
+		func(): return entity_list.map(func(entity):return entity.id)
+	)
+
 
 
 func _give_player_item(resource_id:String, amount:int):
@@ -56,8 +61,14 @@ func _give_player_item(resource_id:String, amount:int):
 	else:
 		LimboConsole.error('[give] not in game, cannot give')
 
-func _spawn_entity():
-	pass
+func _spawn_entity(enemy_id:String, x:int, y:int, z:int):
+	var enemy_data :EnemyData= EnemyRegistry.get_enemy(enemy_id)
+	if !enemy_data:
+		LimboConsole.error("[spawn] %s is not a valid enemy id" % enemy_id)
+	var e:Enemy=enemy_data.scene.instantiate()
+	Global.world_root.add_child(e)
+	e.global_position = Vector3(x,y,z)
+	LimboConsole.print_line("[spawn] spawned %s at (%s,%s,%s)" % [enemy_id,x,y,z])
 
 func _change_insta_build(option:String):
 	match option:
@@ -112,3 +123,4 @@ func _exit_tree() -> void:
 	LimboConsole.unregister_command("cheats no_build_requirements")
 	LimboConsole.unregister_command("cheats fog_of_war")
 	LimboConsole.unregister_command("debug toggle_chunk_boundaries")
+	LimboConsole.unregister_command("spawn")
