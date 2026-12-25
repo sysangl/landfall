@@ -3,8 +3,50 @@
 [ext_resource type="Script" uid="uid://c2jnaq7ktfx8w" path="res://menus/main_menu.gd" id="1_8gy84"]
 [ext_resource type="Script" uid="uid://dtg03gy1ttdwv" path="res://menus/main_menu/main_menu_3d.gd" id="2_ij7vn"]
 [ext_resource type="AudioStream" uid="uid://42jctvmqml8j" path="res://assets/audio/ui/Toom Click.wav" id="2_yjgyn"]
+[ext_resource type="Shader" uid="uid://y0qjcv8foqg5" path="res://assets/shaders/flat_parallax_grass.gdshader" id="4_rqbgu"]
+
+[sub_resource type="Gradient" id="Gradient_ojruo"]
+colors = PackedColorArray(0.24307644, 0.5747478, 0, 0.6509804, 0.78431374, 0.3254902, 0, 0.6509804)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2o5ee"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_n8pmk"]
+noise = SubResource("FastNoiseLite_2o5ee")
+color_ramp = SubResource("Gradient_ojruo")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_61070"]
+frequency = 0.05
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sqjxc"]
+noise = SubResource("FastNoiseLite_61070")
+seamless = true
+invert = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_imxp1"]
+noise_type = 4
+frequency = 0.5033
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2o5ee"]
+noise = SubResource("FastNoiseLite_imxp1")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oblsv"]
+render_priority = 0
+shader = ExtResource("4_rqbgu")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_2o5ee")
+shader_parameter/layers = 20
+shader_parameter/depth_scale = 0.2
+shader_parameter/depth_strength = 0.4
+shader_parameter/detail_noise_texture = SubResource("NoiseTexture2D_sqjxc")
+shader_parameter/shape_detail_mix_factor = 0.354000016815
+shader_parameter/detail_scale = Vector2(20, 20)
+shader_parameter/highlight_color = Color(0.9801521, 0.80276954, 0.7511752, 1)
+shader_parameter/base_color = Color(0.30175808, 0.18851423, 0.23793823, 1)
+shader_parameter/mix_amount = 0.0490000023275
+shader_parameter/colour_noise_texture = SubResource("NoiseTexture2D_n8pmk")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_klosm"]
+material = SubResource("ShaderMaterial_oblsv")
 size = Vector2(36.105, 14.52)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ambiy"]
@@ -22,22 +64,81 @@ sky_material = SubResource("ProceduralSkyMaterial_qxims")
 [sub_resource type="Environment" id="Environment_klosm"]
 background_mode = 2
 sky = SubResource("Sky_ambiy")
+glow_enabled = true
+glow_bloom = 0.16
 fog_enabled = true
 fog_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
 fog_density = 1.0
 fog_aerial_perspective = 1.0
 fog_height = 0.15
 fog_height_density = 0.449
 fog_depth_curve = 0.8122585
 fog_depth_begin = 5.5
-fog_depth_end = 22.5
+fog_depth_end = 4000.0
 volumetric_fog_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_klosm"]
 size = Vector3(0.7772217, 0.13769531, 0.08691406)
 
+[sub_resource type="Curve" id="Curve_skgsw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1v3u1"]
+curve = SubResource("Curve_skgsw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_klosm"]
+lifetime_randomness = 0.41
+emission_shape_scale = Vector3(0.24, 0.315, 0.275)
+emission_shape = 1
+emission_sphere_radius = 1.0
+initial_velocity_max = 0.19999999
+radial_velocity_min = -1.0700223
+radial_velocity_max = 1.4299777
+gravity = Vector3(0.99, 2.215, -4.065)
+tangential_accel_min = -2.4000022
+tangential_accel_max = 1.9499977
+alpha_curve = SubResource("CurveTexture_1v3u1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mns0c"]
+albedo_color = Color(1, 0.78431374, 0, 1)
+roughness = 0.05
+emission_enabled = true
+emission = Color(1, 0.7137255, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qxims"]
+material = SubResource("StandardMaterial3D_mns0c")
+size = Vector3(0.01, 0.01, 0.01)
+
+[sub_resource type="Gradient" id="Gradient_skgsw"]
+offsets = PackedFloat32Array(0.48755187, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 0.3647059, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1v3u1"]
+fractal_type = 2
+fractal_octaves = 2
+fractal_gain = 15.985
+fractal_weighted_strength = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_usknb"]
+noise = SubResource("FastNoiseLite_1v3u1")
+color_ramp = SubResource("Gradient_skgsw")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e8yvj"]
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission_texture = SubResource("NoiseTexture2D_usknb")
+
+[sub_resource type="BoxMesh" id="BoxMesh_mns0c"]
+material = SubResource("StandardMaterial3D_e8yvj")
+size = Vector3(0.365, 0.26, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rqbgu"]
+size = Vector3(1.395, 1.847, 1.355)
+
 [sub_resource type="LabelSettings" id="LabelSettings_klosm"]
-font_size = 64
+font_size = 96
 
 [node name="MainMenu" type="Control" unique_id=830558487]
 layout_mode = 3
@@ -77,11 +178,13 @@ transform = Transform3D(0.6791608, 0.44848615, 0.58103424, -0.5510476, 0.8344738
 mesh = SubResource("BoxMesh_ambiy")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1228795746]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.533175, 0.013605833, 1.2795916)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.533, 0.629, 1.28)
 light_color = Color(1, 0.6753471, 0.4557367, 1)
 light_energy = 0.375
 light_volumetric_fog_energy = 1.93
 light_size = 0.668
+shadow_enabled = true
+shadow_blur = 0.426
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1667243644]
 environment = SubResource("Environment_klosm")
@@ -99,12 +202,31 @@ transform = Transform3D(0.06358597, -0.28780589, 0.9555752, 0.22594689, 0.936801
 mesh = SubResource("BoxMesh_klosm")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1688200768]
-transform = Transform3D(0.651552, -0.46699828, -0.5978232, 0, -0.788057, 0.61560225, -0.75860393, -0.40109688, -0.5134602, 0, 0, 0)
-light_energy = 0.036
+transform = Transform3D(0.5049932, -0.37835658, -0.77577585, 0.0920914, -0.87005126, 0.484283, -0.85819644, -0.31600195, -0.40452656, 0, 0, 0)
+light_energy = 0.32
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
+light_angular_distance = 3.61
 light_specular = 0.0
 light_bake_mode = 1
+light_cull_mask = 4294967294
+
+[node name="FlameParticles" type="GPUParticles3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=667688163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44489327, 0.14499098, 1.1359733)
+emitting = false
+amount = 128
+lifetime = 1.1
+preprocess = 10.0
+process_material = SubResource("ParticleProcessMaterial_klosm")
+draw_pass_1 = SubResource("BoxMesh_qxims")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1279798595]
+transform = Transform3D(0.7202715, -0.50210506, 0.47864333, 0.5766443, 0.04982849, -0.8154744, 0.38560376, 0.86336994, 0.32542604, -0.5053851, -0.08792603, 1.0375338)
+mesh = SubResource("BoxMesh_mns0c")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1619921342]
+transform = Transform3D(0.6791608, 0.44848615, 0.58103424, -0.5510476, 0.8344738, 0, -0.48485786, -0.32017753, 0.81387913, 1.27768, -0.18407655, 0.24622948)
+mesh = SubResource("BoxMesh_rqbgu")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=423956235]
 layout_mode = 1
@@ -129,7 +251,9 @@ text = "LANDFALL"
 label_settings = SubResource("LabelSettings_klosm")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=501135162]
+custom_minimum_size = Vector2(270, 0)
 layout_mode = 2
+size_flags_horizontal = 0
 
 [node name="Singleplayer" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=782443127]
 layout_mode = 2
