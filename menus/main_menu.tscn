@@ -282,6 +282,11 @@ layout_mode = 2
 text = "Settings"
 alignment = 0
 
+[node name="Credits" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=231580494]
+layout_mode = 2
+text = "Credits"
+alignment = 0
+
 [node name="Desktop" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1509130994]
 layout_mode = 2
 text = "Quit To Desktop"
