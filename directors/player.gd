@@ -38,6 +38,7 @@ func run():
 	_spawn_coordinates = spawn_coordinates
 	
 func spawn_player():	
+	print('spawning player %s' % get_instance_id())
 	var sb = starter_base.instantiate()
 	Global.world_root.add_child(sb)
 	sb.global_position= _spawn_coordinates

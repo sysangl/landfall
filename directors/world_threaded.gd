@@ -195,7 +195,7 @@ func chunk_generation_finished(chunk:Chunk):
 	nav_region.add_child(chunk)
 	rendered_chunk.emit()
 	_chunks_to_generate -= 1
-	print("%s chunks to go" % _chunks_to_generate)
+	#print("%s chunks to go" % _chunks_to_generate)
 	if _chunks_to_generate == 0:
 		baking_nav_mesh.emit()
 		nav_region.bake_navigation_mesh()

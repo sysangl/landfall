@@ -6,7 +6,7 @@ class_name GameRoot
 
 func _ready() -> void:
 	Global.game_root = self
-	Global.directors_loaded.connect(func(): Global.spawn_player.emit())
+	Global.directors_loaded.connect(_on_directors_loaded)
 	print('initialising Directors')
 	
 	var ls = loading_screen.instantiate()
@@ -44,7 +44,8 @@ func _ready() -> void:
 		func(): return entity_list.map(func(entity):return entity.id)
 	)
 
-
+func _on_directors_loaded():
+	Global.spawn_player.emit()
 
 func _give_player_item(resource_id:String, amount:int):
 	if Global.player.node:
@@ -118,6 +119,7 @@ func _chunk_boundaries():
 	LimboConsole.print_line("[debug toggle_chunk_boundaries] toggled")
 
 func _exit_tree() -> void:
+	Global.directors_loaded.disconnect(_on_directors_loaded)
 	LimboConsole.unregister_command("give")
 	LimboConsole.unregister_command("cheats instant_build")
 	LimboConsole.unregister_command("cheats no_build_requirements")
