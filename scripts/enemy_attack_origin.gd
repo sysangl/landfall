@@ -15,7 +15,7 @@ class_name EnemyAttackOrigin
 @export_flags_3d_physics var collision_mask = 0
 
 
-
+var _target
 var cooldown_timer := Timer.new()
 
 func _ready():
@@ -25,7 +25,15 @@ func _ready():
 	add_child(cooldown_timer)
 	if attack_component:
 		attack_component.attack.connect(_attack)
+		attack_component.update_target.connect(_update_target)
+		
 
+func _process(delta: float) -> void:
+	if _target:
+		look_at(_target.global_position, Vector3.UP, true)
+
+func _update_target(target:Node3D):
+	_target = target
 
 func _attack():
 	if cooldown_timer.time_left == 0.0:

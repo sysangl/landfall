@@ -2,6 +2,7 @@ extends Area3D
 class_name AttackComponent
 
 signal attack
+signal update_target(target:Node3D)
 
 var target
 
@@ -16,19 +17,22 @@ func _get_closest_target():
 		target = candidate_targets[0]
 	else:
 		target = null
+	update_target.emit(target)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if target:
 		attack.emit()
 
 func _on_body_enter(body:Node3D):
-	if !target:
-		if body is Structure and body.is_in_group("player_structures"):
+	if body is Player:
+		target = body
+	elif !target:
+		if (body is Structure and body.is_in_group("player_structures")):
 			target = body
-		elif body is Player:
-			target = body
+	update_target.emit(target)
 
 func _on_body_exit(body):
 	if body == target:
 		target = null
 		_get_closest_target()
+	update_target.emit(target)
