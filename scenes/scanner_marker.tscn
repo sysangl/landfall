@@ -1,25 +1,20 @@
 [gd_scene format=3 uid="uid://cevn8y5r28tno"]
 
 [ext_resource type="Script" uid="uid://ce26nnymmj0jv" path="res://scenes/scanner_marker.gd" id="1_kkwmf"]
+[ext_resource type="Shader" uid="uid://2qxreuysno86" path="res://assets/materials/scanner_marker.gdshader" id="1_lim28"]
 
-[sub_resource type="Gradient" id="Gradient_n40hc"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0.7465555, 0.20349917, 0.9999997, 1)
-metadata/_snap_enabled = true
-metadata/_snap_count = 2
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kkwmf"]
+render_priority = 0
+shader = ExtResource("1_lim28")
+shader_parameter/colour = Color(1, 0, 1, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_n40hc"]
-gradient = SubResource("Gradient_n40hc")
-fill = 2
-fill_from = Vector2(0.5, 0.5)
-metadata/_snap_enabled = true
+[sub_resource type="SphereMesh" id="SphereMesh_klosm"]
+material = SubResource("ShaderMaterial_kkwmf")
+radius = 0.2
+height = 0.4
 
-[node name="ScannerMarker" type="Sprite3D" unique_id=329444363]
+[node name="ScannerMarker" type="MeshInstance3D" unique_id=1895616675]
 cast_shadow = 0
 ignore_occlusion_culling = true
-billboard = 1
-transparent = false
-no_depth_test = true
-texture = SubResource("GradientTexture2D_n40hc")
+mesh = SubResource("SphereMesh_klosm")
 script = ExtResource("1_kkwmf")
