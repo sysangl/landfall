@@ -175,9 +175,6 @@ render_target_update_mode = 4
 [node name="Node3D" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=2069929717]
 script = ExtResource("2_ij7vn")
 
-[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=396574336]
-transform = Transform3D(0.90307564, 0.065452635, 0.42446482, 3.5595575e-09, 0.98831904, -0.15239918, -0.42948157, 0.13762799, 0.89252687, 0.8942698, 0.52760005, 3.0926893)
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=256492323]
 mesh = SubResource("PlaneMesh_klosm")
 
@@ -235,6 +232,11 @@ mesh = SubResource("BoxMesh_mns0c")
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1619921342]
 transform = Transform3D(0.6791608, 0.44848615, 0.58103424, -0.5510476, 0.8344738, 0, -0.48485786, -0.32017753, 0.81387913, 1.27768, -0.18407655, 0.24622948)
 mesh = SubResource("BoxMesh_rqbgu")
+
+[node name="Node3D" type="Node3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1265798819]
+transform = Transform3D(0.90307564, 0.06545264, 0.42446482, 3.5595575e-09, 0.98831904, -0.15239918, -0.42948157, 0.13762799, 0.89252687, 0.8942698, 0.52760005, 3.0926893)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/Node3D/Node3D" unique_id=396574336]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=484267292]
 layout_mode = 1

@@ -13,3 +13,7 @@ func _process(delta: float) -> void:
 	var v = flicker_noise.get_noise_1d(_d)
 	$OmniLight3D.light_energy = 0.2+abs(0.5*v)
 	$OmniLight3D.global_position = light_origin + Vector3(v/8,v/8,v/8)
+	
+	var mouse_pos := get_viewport().get_mouse_position()-Vector2(get_window().size)/2
+	$Node3D/Camera3D.rotation_degrees.x = -(mouse_pos.y)/500
+	$Node3D/Camera3D.rotation_degrees.y = -(mouse_pos.x)/500
