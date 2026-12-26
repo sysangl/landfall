@@ -64,10 +64,11 @@ func play_music(stream: AudioStream, fade:bool=true):
 	if fade:
 		var fade_out_tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
 		fade_out_tween.tween_property(_music_player, "volume_db", _mute_db, fade_time)
-		
 		_music_player = _music_player_1 if _music_player == _music_player_2 else _music_player_2
+		_music_player.volume_db = _mute_db
+	else:
+		_music_player.volume_db = _default_music_db
 	_music_player.stream = stream
-	_music_player.volume_db = _mute_db
 	_music_player.play()
 	
 	if fade:

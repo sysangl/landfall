@@ -18,7 +18,7 @@ func _ready() -> void:
 	database_btn.connect("pressed",_open_database)
 	desktop_btn.connect("pressed", _exit_to_desktop)
 	credits_btn.connect("pressed", _open_credits)
-	AudioManager.play_music(preload("res://assets/audio/bgm/main_menu_music.ogg"))
+	AudioManager.play_music(preload("res://assets/audio/bgm/main_menu_music.ogg"), false)
 	
 func _enter_singleplayer():
 	Global.is_in_game = true
