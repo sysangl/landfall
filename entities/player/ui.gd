@@ -19,6 +19,8 @@ class_name PlayerUI
 @onready var _world_map = $WorldMap
 @onready var _health_bar:ProgressBar = $MarginContainer/HealthBar
 
+@onready var _wave_label:=$MarginContainer/WaveLabel
+
 @export var _player_inventory_panel : Panel
 @export var _player_inventory : InventoryUI
 
@@ -62,6 +64,7 @@ func _process(_delta: float) -> void:
 	if GlobalInput.show_cursor:
 		cursor.position = get_window().get_mouse_position()
 	_coordinates_display.text = str(round(Global.player.node.global_position))
+	_wave_label.text = "Wave spawns in %s" % int(Global.enemy_wave_director.wave_timer.time_left)
 
 func _on_damage():
 	_health_bar.value = Global.player.health_component.health

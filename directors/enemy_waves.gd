@@ -1,5 +1,5 @@
 extends Director
-class_name EnemyWaves
+class_name EnemyWavesDirector
 
 signal spawned_wave(enemy_count:int, wave_count:int)
 
@@ -13,6 +13,7 @@ var wave_timer := Timer.new()
 @export var wave_wait:float = 90
 
 func _ready() -> void:
+	Global.enemy_wave_director = self
 	priority = 1
 	wave_timer.autostart = false
 	wave_timer.one_shot = false

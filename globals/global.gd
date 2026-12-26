@@ -18,6 +18,7 @@ var objectives_director: ObjectivesDirector
 var objectives_target:int = -1
 var objectives_current:int = 0
 var environment_director: EnvironmentDirector
+var enemy_wave_director:EnemyWavesDirector
 
 enum ViewModes {
 	NORMAL,
